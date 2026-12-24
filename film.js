@@ -66,7 +66,7 @@ vWp=(modelMatrix*wq).xyz;}`);
  m.customProgramCacheKey=()=>JSON.stringify([f.ub,m.defines,f.vp,f.vb,f.fp,f.fc,f.fo]);return m}
 /* packed coloured models */
 const BK={};const b64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
-async function bload(n){if(BK[n])return BK[n];const d=(await(await fetch('a/'+n+'.b.json')).json())[0];
+async function bload(n){if(BK[n])return BK[n];const d=(await(await fetch('a/'+n+'.b.json?u=2')).json())[0];
  /* U: one mesh with material marks per vertex; three levels of detail share the same vertices */
  const N=d.V,P=new Uint16Array(b64(d.P)),A=new Int8Array(b64(d.M)),K=new Uint8Array(b64(d.C)),p=new Float32Array(N*3),nn=new Int8Array(N*4),c=new Uint16Array(N*4);for(let i=0;i<N;i++){for(let j=0;j<3;j++){p[i*3+j]=P[i*3+j]/65535*d.ex[j]+d.lo[j];nn[i*4+j]=A[i*3+j];const k=K[i*3+j]/255;c[i*4+j]=k*k*65535}c[i*4+3]=65535}
  const at={position:new THREE.BufferAttribute(p,3),normal:new THREE.BufferAttribute(nn,4,true),color:new THREE.BufferAttribute(c,4,true),ms:new THREE.BufferAttribute(new Uint8Array(b64(d.S)),4,true)};if(d.T)at.uv=new THREE.BufferAttribute(new Float32Array(b64(d.T)),2);if(d.I){at.skinIndex=new THREE.BufferAttribute(new Uint8Array(b64(d.I)),4);at.skinWeight=new THREE.BufferAttribute(new Uint8Array(b64(d.W)),4,true)}
