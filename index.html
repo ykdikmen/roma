@@ -46,7 +46,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 #hr{margin:auto 0 12px;background:var(--teal);color:#fff;font-weight:800;padding:8px 16px;border-radius:12px;max-width:100%}#hr:not([hidden])+#menu{margin-top:0}#spd p{margin:0 0 4px;display:flex;justify-content:flex-end;align-items:center;gap:12px}#rk{font:800 34px/1 Figtree,system-ui,sans-serif;color:#ffcf3a}#spd #ol{display:flex;gap:5px;margin:0}#ol u{width:17px;height:24px;border-radius:4px;background:linear-gradient(#e8b23a 0 24%,#fff6e2 24% 30%,#3f7f4a 30% 72%,#fff6e2 72% 78%,#e8b23a 78%);box-shadow:0 2px 0 #0005}.pop.cnt{font-size:clamp(90px,17vw,190px);color:#fff;top:-40px;animation-duration:.95s}.pop.tip{text-align:center;line-height:1.5}
 .pin{position:fixed;left:0;top:0;background:#2a1a1ccc;color:#fff;font-weight:700;font-size:14px;border-radius:16px;padding:4px 12px;white-space:nowrap;pointer-events:none}.pin.big_{background:var(--paper);color:var(--ink);font-size:18px;font-weight:800;border-radius:22px;padding:6px 16px 6px 6px;box-shadow:0 5px 0 #0004}.pin b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;margin-right:9px}#card #net .kb{margin:8px 0 0;font-size:14px;opacity:.85}
 #menu{margin-top:auto;display:flex;flex-direction:column;gap:9px;width:min(100%,330px)}
-#menu button{text-align:left;font-size:20px;font-weight:800;min-height:52px;padding:10px 20px;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 #0004;transition:transform .14s,background .14s}#menu button:first-child{background:var(--red);color:#fff;font-size:24px;min-height:64px}
+#menu button{text-align:left;font-size:20px;font-weight:800;min-height:52px;padding:10px 20px;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 #0004;transition:transform .14s,background .14s}#menu button:first-child{background:var(--red);color:#fff;font-size:24px;min-height:64px}#menu button:nth-child(2){background:var(--teal);color:#fff;font-size:22px;min-height:58px}
 #menu button:hover,#menu button:focus-visible{transform:translateX(12px);background:#ffcf3a;color:var(--ink);filter:none;outline:none;box-shadow:0 4px 0 #0004}
 #ttl .ft{display:flex;gap:14px;align-items:center;margin-top:16px;color:#fff;font-weight:700}#ttl .ft span:empty{display:none}
 #pan{position:fixed;inset:0;background:#2a1020b0;display:grid;place-items:center;padding:16px;overflow:auto;touch-action:pan-y}#pan .pc{background:var(--paper);border-radius:22px;padding:22px 24px;width:min(100%,560px);max-height:100%;overflow:auto;touch-action:pan-y;box-shadow:0 18px 60px #0007}#pan .pc.wide{width:min(100%,1080px)}
@@ -73,7 +73,10 @@ button.b2{background:var(--paper);color:var(--ink)}
 #pts{position:fixed;right:max(3vw,16px);top:calc(env(safe-area-inset-top,0px) + 198px);display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}#pts span{display:flex;gap:8px;align-items:center;background:var(--paper);border-radius:12px;padding:5px 12px 5px 8px;font-weight:700;font-size:15px}#pts i{width:16px;height:16px;border-radius:50%}#pts i.gl{width:22px;height:26px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M5 13h12l-6 13z' fill='%23e6a860'/%3E%3Ccircle cx='8' cy='10' r='5.4' fill='%23ff8fac'/%3E%3Ccircle cx='14' cy='9.6' r='5' fill='%239fd8a6'/%3E%3Ccircle cx='11' cy='5.6' r='4.8' fill='%23ffeec4' stroke='%23e8cf96' stroke-width='.6'/%3E%3C/svg%3E") center/contain no-repeat}#pts b{font-weight:800;font-size:18px;color:var(--red)}
 .nm{position:fixed;left:0;top:0;background:var(--paper);color:var(--ink);font-weight:800;font-size:14px;border-radius:10px;padding:3px 10px;pointer-events:none;white-space:nowrap}
 #card:has(#net){display:flex;flex-direction:column}#card:has(#net)>.row{order:4}#net{order:3;margin-bottom:14px;border:2px solid #2a1a1c22;border-radius:14px;padding:12px 14px}#net h3{margin:0 0 8px;font-size:17px}#card #ns{margin:10px 0 0;font-size:15px}#net input{font:700 16px Figtree,system-ui,sans-serif;min-height:46px;border:2px solid #2a1a1c33;border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);width:150px;-webkit-user-select:text;user-select:text}#net #lnk{flex:1 1 220px;font-weight:600}#net #rc{width:96px;letter-spacing:.12em;text-transform:uppercase}
-.big small a{color:#ffcf3a}.cine #map,.cine #pts{opacity:0}
+.big small a{color:#ffcf3a}.cine #map,.cine #pts,.cine #pops{opacity:0}
+.bb{position:fixed;left:0;top:0;background:#fff;color:var(--ink);font:700 21px/1.1 'Oleo Script',Georgia,serif;border-radius:16px;padding:7px 14px 8px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 0 #0003}.bb::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-top:10px solid #fff;border-bottom:0}
+#now{position:fixed;left:50%;top:17%;transform:translateX(-50%);text-align:center;color:#fff;pointer-events:none;text-shadow:0 2px 10px #2a1020cc,0 2px 0 #2a102066;animation:nowi 3.4s both}#now small{display:block;font:700 15px Figtree,system-ui,sans-serif}#now b{font:700 clamp(30px,4.6vw,56px)/1.05 'Oleo Script',Georgia,serif;white-space:nowrap}@keyframes nowi{0%{opacity:0;transform:translate(-50%,16px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+#real em{display:block;font-style:normal;font-weight:500;font-size:14px;margin-top:3px}
 .bar_{position:fixed;left:0;right:0;height:0;background:#150a10;transition:height .55s;pointer-events:none}.bar_.t{top:0}.bar_.b{bottom:0}.cine .bar_{height:7.5vh}
 #pos{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s;pointer-events:none}#fla,#fade{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}#fla{background:#fff}#fade{background:#160a0e}
 @media(max-width:1120px) and (min-width:761px){#spd{bottom:calc(env(safe-area-inset-bottom,0px) + 78px)}}
@@ -90,6 +93,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div class="ui" id="top" hidden><div id="route"></div><button id="lang" class="b2"></button><button id="mnu" class="b2"><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 <svg id="map" viewBox="-101 -34 121 80" hidden aria-hidden="true"><path id="riv" fill="none" stroke="#6fa3a8" stroke-width="5"/><path id="road" fill="none" stroke="#2a1a1c" stroke-width="1.6"/><g fill="#0e5058"><circle cx="0" cy="0" r="3.4"/><circle cx="-53" cy="28" r="3.4"/><circle cx="-88" cy="-12" r="3.4"/></g><circle id="dot" r="3.2" fill="#c0202a" stroke="#fff"/></svg>
 <div id="pts" hidden></div><div id="pops"></div><div id="spl"></div><div id="spd" hidden><p><em id="rk"></em><span id="ol"></span></p><b id="spn">0</b><span>km/h</span><div><i id="tb"></i></div></div>
+<div id="now" hidden><small></small><b></b></div>
 <div class="ui" id="say" role="status" hidden><p></p></div>
 <div id="stick" hidden><span></span></div>
 <div id="tpad" hidden></div><div class="ui" id="ctl" hidden></div>
@@ -99,15 +103,19 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
 <script src="lib/three.min.js"></script>
-<script src="film.js?v=1798141174"></script>
-<script src="assets.js?v=1798141174"></script>
-<script src="core.js?v=1798141174"></script>
-<script src="world.js?v=1798141174"></script>
-<script src="detail.js?v=1798141174"></script>
-<script src="people.js?v=1798141174"></script>
-<script src="actors.js?v=1798141174"></script>
+<script src="film.js?v=1798142146"></script>
+<script src="assets.js?v=1798142146"></script>
+<script src="core.js?v=1798142146"></script>
+<script src="world.js?v=1798142146"></script>
+<script src="detail.js?v=1798142146"></script>
+<script src="people.js?v=1798142146"></script>
+<script src="actors.js?v=1798142146"></script>
+<script src="src/effects/particles.js?v=1798142146"></script>
+<script src="src/effects/glow.js?v=1798142146"></script>
+<script src="src/audio/melody.js?v=1798142146"></script>
+<script src="src/environment/street.js?v=1798142146"></script>
 <script src="lib/mqtt.min.js"></script>
-<script src="net.js?v=1798141174"></script>
-<script src="game.js?v=1798141174"></script>
+<script src="net.js?v=1798142146"></script>
+<script src="game.js?v=1798142146"></script>
 
 </body></html>

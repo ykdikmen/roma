@@ -1,0 +1,16 @@
+/* soft film glow around the sun, lamps, headlights and turbo flames. The picture is drawn to the screen as before (sharp and smoothed), then a quarter-size copy is blurred and laid over it */
+const GLOW=(()=>{let R,T,A=[],Q,cam,W=0,H=0,ok=1;const m={},v=new THREE.Vector2(0,0),VS='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
+ const sh=(f,un,o={})=>new THREE.ShaderMaterial({uniforms:un,vertexShader:VS,fragmentShader:'varying vec2 u;'+f,depthTest:false,depthWrite:false,toneMapped:false,...o});
+ const init=r=>{R=r;ok=R.capabilities.isWebGL2;cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  m.br=sh('uniform sampler2D t;uniform vec2 p;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i-(i/2)*2)-.5,float(i/2)-.5)*2.;vec3 q=texture2D(t,u+o*p).rgb;float l=max(q.r,max(q.g,q.b));c+=q*smoothstep(.88,1.02,l)*l;}gl_FragColor=vec4(c*.25,1.);}',{t:{value:null},p:{value:new THREE.Vector2()}});
+  m.bl=sh('uniform sampler2D t;uniform vec2 p;void main(){vec3 c=texture2D(t,u).rgb*.227;c+=(texture2D(t,u+p*1.385).rgb+texture2D(t,u-p*1.385).rgb)*.316;c+=(texture2D(t,u+p*3.231).rgb+texture2D(t,u-p*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}',{t:{value:null},p:{value:new THREE.Vector2()}});
+  /* screen blend keeps the highlights from burning out; edges fall off a little like an old lens */
+  m.mix=sh('uniform sampler2D a,b;uniform float k;void main(){vec3 c=texture2D(a,u).rgb*.55+texture2D(b,u).rgb*.75;gl_FragColor=vec4(c*vec3(1.06,.96,.84)*k,1.);}',{a:{value:null},b:{value:null},k:{value:1}},{transparent:true,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcColorFactor});
+  Q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m.br);Q.frustumCulled=false};
+ const rt=(w,h)=>new THREE.WebGLRenderTarget(Math.max(1,w),Math.max(1,h),{depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
+ const size=(w,h)=>{W=w;H=h;T&&T.dispose();A.forEach(q=>q.dispose());T=new THREE.FramebufferTexture(w,h,THREE.RGBAFormat);T.minFilter=T.magFilter=THREE.LinearFilter;A=[rt(w>>2,h>>2),rt(w>>2,h>>2),rt(w>>3,h>>3),rt(w>>3,h>>3)]};
+ const pass=(mt,to)=>{Q.material=mt;R.setRenderTarget(to);R.render(Q,cam)};
+ return{init,draw(k){if(!ok||!R)return;const c=R.domElement;if(c.width!=W||c.height!=H)size(c.width,c.height);const ac=R.autoClear,sm=R.shadowMap.autoUpdate;R.autoClear=false;R.shadowMap.autoUpdate=false;try{R.copyFramebufferToTexture(v,T);
+   m.br.uniforms.t.value=T;m.br.uniforms.p.value.set(1/W,1/H);pass(m.br,A[0]);const b=m.bl.uniforms;for(let i=0;i<2;i++){b.t.value=A[0].texture;b.p.value.set((1+i)/A[0].width,0);pass(m.bl,A[1]);b.t.value=A[1].texture;b.p.value.set(0,(1+i)/A[0].height);pass(m.bl,A[0])}
+   b.t.value=A[0].texture;b.p.value.set(1.5/A[2].width,0);pass(m.bl,A[2]);for(let i=0;i<2;i++){b.t.value=A[2].texture;b.p.value.set(0,(1.5+i)/A[2].height);pass(m.bl,A[3]);b.t.value=A[3].texture;b.p.value.set((1.5+i)/A[2].width,0);pass(m.bl,A[2])}
+   m.mix.uniforms.a.value=A[0].texture;m.mix.uniforms.b.value=A[2].texture;m.mix.uniforms.k.value=k;pass(m.mix,null)}catch(e){ok=0;console.warn('glow off',e)}R.setRenderTarget(null);R.autoClear=ac;R.shadowMap.autoUpdate=sm}}})();

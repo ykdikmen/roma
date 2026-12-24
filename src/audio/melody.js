@@ -1,0 +1,3 @@
+/* a little fanfare on the real Vespa horn: our own tune, one toot per note */
+const HORN_TUNES=[[[1,.10],[1.26,.10],[1.5,.10],[1.26,.10],[1.5,.10],[2,.34]],[[1.5,.12],[1.5,.12],[1.26,.12],[1.5,.24],[1,.30]],[[1,.08],[1.12,.08],[1.26,.08],[1.5,.22],[1.26,.08],[1.5,.32]]];
+function hornTune(ac,buf,out,vol,k,rate=1){if(!ac||!buf)return;let t=ac.currentTime+.01;for(const[r,l]of HORN_TUNES[k%HORN_TUNES.length]){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.playbackRate.value=r*rate;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.setValueAtTime(vol,t+l*.8);g.gain.linearRampToValueAtTime(0,t+l);s.connect(g).connect(out);s.start(t,.12);s.stop(t+l+.02);t+=l+.025}}
