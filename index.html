@@ -26,7 +26,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 #ctl button{box-shadow:0 2px 0 #0005}#ctl .hot{background:#ffcf3a;color:var(--ink)}#ctl .pad{min-width:64px;font-size:20px}
 #stick{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 82px);width:116px;height:116px;border-radius:50%;background:#fffaf055;border:2px solid #fffaf0cc;touch-action:none;display:grid;place-items:center}
 #stick span{width:50px;height:50px;border-radius:50%;background:var(--paper);box-shadow:0 2px 0 #0005}
-#tags button,#bub{position:fixed;left:0;top:0}
+#tags button,#bub{position:fixed;left:0;top:0}#bub,.nm,.bb{transform-origin:50% 100%;will-change:transform}
 #tags button{min-height:36px;padding:5px 12px;font-size:14px;background:#2a1a1ccc;color:#fff;border-radius:18px;white-space:nowrap}#tags button.on{background:#ffcf3a;color:var(--ink)}
 #bub{background:#fff;border-radius:14px;padding:8px 14px;text-align:center;pointer-events:none;white-space:nowrap;box-shadow:0 3px 0 #0003}#bub b{display:block;font-weight:800;font-size:17px}#bub span{font-size:14px;color:#5d484a}
 #box{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;justify-content:center}
@@ -103,19 +103,21 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
 <script src="lib/three.min.js"></script>
-<script src="film.js?v=1798142146"></script>
-<script src="assets.js?v=1798142146"></script>
-<script src="core.js?v=1798142146"></script>
-<script src="world.js?v=1798142146"></script>
-<script src="detail.js?v=1798142146"></script>
-<script src="people.js?v=1798142146"></script>
-<script src="actors.js?v=1798142146"></script>
-<script src="src/effects/particles.js?v=1798142146"></script>
-<script src="src/effects/glow.js?v=1798142146"></script>
-<script src="src/audio/melody.js?v=1798142146"></script>
-<script src="src/environment/street.js?v=1798142146"></script>
+<script src="film.js?v=1798144767"></script>
+<script src="assets.js?v=1798144767"></script>
+<script src="core.js?v=1798144767"></script>
+<script src="world.js?v=1798144767"></script>
+<script src="detail.js?v=1798144767"></script>
+<script src="people.js?v=1798144767"></script>
+<script src="actors.js?v=1798144767"></script>
+<script src="src/render/shade.js?v=1798144767"></script>
+<script src="src/effects/particles.js?v=1798144767"></script>
+<script src="src/effects/glow.js?v=1798144767"></script>
+<script src="src/audio/melody.js?v=1798144767"></script>
+<script src="src/physics/bodies.js?v=1798144767"></script>
+<script src="src/environment/street.js?v=1798144767"></script>
 <script src="lib/mqtt.min.js"></script>
-<script src="net.js?v=1798142146"></script>
-<script src="game.js?v=1798142146"></script>
+<script src="net.js?v=1798144767"></script>
+<script src="game.js?v=1798144767"></script>
 
 </body></html>

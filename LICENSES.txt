@@ -1,4 +1,5 @@
 three.js r147 (MIT, three.js authors)
+Rapier 0.21 physics engine (Apache-2.0, Dimforge)
 MQTT.js 5.10.1 (MIT, MQTT.js contributors)
 Vespa model based on "vespa primavera sprint" by ndnosleep, CC BY 4.0, simplified and recoloured
 Movements: Microsoft Rocketbox (MIT). Bust, cannon: Poly Haven (CC0). Sounds: Freesound and Kenney (CC0). Music rendered with FluidR3 (CC BY 3.0).

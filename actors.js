@@ -1,11 +1,22 @@
 /* ---------- cars ---------- */
 const CARC=['#a9d4c4','#e8604a','#f6efe0','#f2c24e','#7fb0d0','#c8d8b0','#f0a07a','#9ab8c8'],CAR=['c500','c500','chatch','chatch','c500','cvan'];
-const CM={};function carMat(n,c){const k=n=='paint'?'p'+c:n;return CM[k]||(CM[k]=n=='paint'?film({color:c?C(c):C('#ffffff')},{gloss:1.4,rim:.3}):n=='glass'?M.glass:n=='chrome'||n=='mirror'?M.chrome:n=='head'||n=='lamp'?M.head:n=='tail'?M.tail:n=='seat'?M.leather:n=='dark'?film({},{gloss:.35,rim:.25}):film({},{rim:.2}))}
-function bmesh(n,c,o={}){const G=new THREE.Group();for(const{n:k,g}of BK[n].g){const m=new THREE.Mesh(g,carMat(k,c));m.castShadow=!/glass|lamp|head|tail|mirror/.test(k);m.receiveShadow=true;m.name=k;G.add(m)}return G}
+const CM={};function uMat(c){return CM[c||'']||(CM[c||'']=uber(c?C(c):null))}
+/* everything that moves: near and far shapes, and an even lighter one that only the shadow pass sees */
+const DYN=new Set();function lodMesh(G,m,far=16,K=THREE.Mesh){const o=new K(G[0],m);o.G=G;o.far=far;o.castShadow=o.receiveShadow=true;DYN.add(o);return o}
+function bmesh(n,c,far){const G=lods(BK[n]),o=lodMesh(G,uMat(c),far);o.name=n;return o}
 function carInto(B){const t=pick(CAR);PC.push([B.T.clone(),t,pick(CARC)])}
 function makeCar(i){const t=['chatch','ctaxi','c500','cvan','c500','chatch'][i%6],g=bmesh(t,t=='ctaxi'?'#fbf6ea':t=='cvan'?'#8fc0dc':CARC[(i*3+1)%CARC.length]);g.L=BK[t].L;return g}
 /* many copies of a packed model, tinted per copy */
-function binst(n,L,par,cast=true){const by={};L.forEach(q=>{const e=q[0].elements;(by[Math.floor(e[12]/90)+','+Math.floor(e[14]/90)]||=[]).push(q)});for(const k in by){const Q=by[k];for(const{n:p,g}of BK[n].g){if(p=='stand0')continue;const h=new THREE.BufferGeometry();h.index=g.index;h.attributes=g.attributes;const m=new THREE.InstancedMesh(h,carMat(p,''),Q.length),b=new THREE.Box3(),v=V(0,0,0);Q.forEach(([x,,c],i)=>{m.setMatrixAt(i,x);m.setColorAt(i,p=='paint'?C(c):WHITE);b.expandByPoint(v.setFromMatrixPosition(x))});h.boundingSphere=new THREE.Sphere(b.getCenter(V(0,0,0)),b.getSize(v).length()/2+3);m.frustumCulled=true;m.castShadow=cast&&/paint|rubber|dark|seat|black/.test(p);m.receiveShadow=true;m.name=n+':'+p;cullAdd(m,/chrome|mirror|lamp|tail|head/.test(p)?70:190);par.add(m)}}}
+function binst(n,L,par,cast=true){const by={};L.forEach(q=>{const e=q[0].elements;(by[Math.floor(e[12]/90)+','+Math.floor(e[14]/90)]||=[]).push(q)});for(const k in by){const Q=by[k],b=new THREE.Box3(),v=V(0,0,0);Q.forEach(([x])=>b.expandByPoint(v.setFromMatrixPosition(x)));const sp=new THREE.Sphere(b.getCenter(V(0,0,0)),b.getSize(v).length()/2+3),G=lods(BK[n],BK[n].at,sp);instM(G,uMat(''),Q.map(q=>q[0]),Q.map(q=>C(q[2])),n,190,par,cast)}}
+/* instanced copies with the same three levels, chosen by distance to the whole cluster */
+const NEAR=[],NK=new Map(),NM=new THREE.Matrix4(),N0=new THREE.Matrix4().makeScale(0,0,0);
+function instM(G,mt,L,cols,name,far,par,cast=true){const m=new THREE.InstancedMesh(G[1],mt,L.length);L.forEach((x,i)=>{m.setMatrixAt(i,x);m.setColorAt(i,cols?cols[i]:WHITE)});m.G=G;m.castShadow=cast;m.receiveShadow=true;m.name=name;cullAdd(m,far);par.add(m);
+ /* the few copies right next to the camera are drawn in full by a small shared mesh */
+ let k=NK.get(G[0].attributes);if(!k){const n=new THREE.InstancedMesh(G[0],mt,6);n.setColorAt(0,WHITE);n.G=G;n.count=0;n.castShadow=n.receiveShadow=true;n.frustumCulled=false;n.name=name+'*';n.free=1;DYN.add(n);n.lv=-1;NK.set(G[0].attributes,k={n,on:[]});par.add(n)}
+ NEAR.push({m,L,cols,k});return m}
+function nearTick(p,z){for(const[,k]of NK)k.w=[];for(const c of NEAR){const s=c.m.geometry.boundingSphere,o=c.k;if(Math.hypot(s.center.x-p.x,s.center.z-p.z)-s.radius>16*z)continue;c.L.forEach((x,i)=>{const e=x.elements,d=(e[12]-p.x)**2+(e[14]-p.z)**2;if(d<(12*z)**2)o.w.push([d,c,i])})}
+ for(const[,k]of NK){k.w.sort((a,b)=>a[0]-b[0]);k.w.length=Math.min(6,k.w.length);const id=k.w.map(q=>q[1].m.id+'.'+q[2]).sort().join();if(id==k.id)continue;k.id=id;for(const[,c,i]of k.on){c.m.setMatrixAt(i,c.L[i]);c.m.instanceMatrix.needsUpdate=true}k.on=k.w;k.n.count=k.w.length;k.n.visible=k.w.length>0;k.w.forEach(([,c,i],j)=>{c.m.setMatrixAt(i,N0);c.m.instanceMatrix.needsUpdate=true;k.n.setMatrixAt(j,c.L[i]);k.n.setColorAt(j,c.cols?c.cols[i]:WHITE)});k.n.instanceMatrix.needsUpdate=k.n.instanceColor.needsUpdate=true}}
+
 /* ---------- sky, light, colour of the hour ---------- */
 const AZ=V(-.83,0,-.56).normalize();
 const HOUR=[{e:24,z:'#3d86dc',m:'#8fcaf4',h:'#fff0d2',s:'#ffe9c4',i:2.65,f:'#dfe6f0',a:1.02,al:'#9db8f0',g:'#d8a888',cl:'#fffdf6',cs:'#dde5f7',l:.1},{e:11,z:'#4d8fd4',m:'#f2cfae',h:'#ffd28c',s:'#ffd298',i:2.8,f:'#f6d6b4',a:1.26,al:'#c0c0de',g:'#e6a878',cl:'#fff0cc',cs:'#e2b6b4',l:.5},{e:4.4,z:'#4f6cc6',m:'#f0a4a6',h:'#ffb04a',s:'#ffb870',i:2.75,f:'#efb8a0',a:1.24,al:'#c0acd0',g:'#ec9468',cl:'#ffcf96',cs:'#bd84b0',l:1.3},{e:1.6,z:'#3a4ca4',m:'#e07e98',h:'#ff9450',s:'#ff9c6a',i:1.9,f:'#b8809a',a:1.04,al:'#9488dc',g:'#c47a78',cl:'#ffa880',cs:'#94609a',l:2.6}].map(o=>{const q={...o};for(const k of['z','m','h','s','f','al','g','cl','cs'])q[k]=C(o[k]);return q});
