@@ -74,18 +74,23 @@ errors anywhere in that path.
 ## Directory layout
 
 ```
-index.html          HTML shell, all CSS (inline, single <style>), the <script> load order
+index.html          HTML shell, all CSS (inline, single <style>), the <script> load order, the <script type="importmap"> for the one lazy ES-module dependency
 a/                   baked assets: packed binary models (*.b.json), webp textures, mp3 audio, json manifests
-lib/                 vendored third-party libs: three.min.js, rapier.js (WASM physics), mqtt.min.js
+lib/                 vendored third-party libs: three.min.js (classic global build, loaded always), rapier.js (WASM physics), mqtt.min.js,
+                     three.module.js + GLTFLoader.js (ES-module build of the same three.js, loaded lazily — see AssetLoader below)
 film.js              core shader system: film()/uber() material factory, packed-model (BK) loader, Person-less skinning glue
 assets.js            texture/material loader for the OTHER packed-model format (AS registry, amesh/ainst)
 core.js              colour & procedural-texture helpers, the Bld geometry builder, instancing (Inst) + culling (CULL)
-src/environment/road.js   NEW: the route spline (RP/PS/at/sNear/hw/narrow), the heightfield terrain (makeTerrain/gy), ribbon()
-src/render/sky.js         NEW: hour-of-day sky dome shader, HOUR keyframe table, distance-fog ShaderChunk patch
+src/core/AssetLoader.js   NEW: lazy .glb loader for future public/models/ drop-ins (ASSET.glb(url)), see below
+src/environment/road.js   the route spline (RP/PS/at/sNear/hw/narrow), the heightfield terrain (makeTerrain/gy), ribbon()
+src/render/sky.js         hour-of-day sky dome shader, HOUR keyframe table, distance-fog ShaderChunk patch
 world.js             monuments, houses, street rows, trees/plants, buildWorld() generator that assembles the whole city
+src/environment/EnvironmentSpawner.js  NEW: the small-object population pass of buildWorld() — far-city filler, tree
+                     scatter, street lamps, parked vehicles, crowd NPCs, the Colosseum-square terrace dressing
 detail.js            road paint/decals, street furniture, signs, gates, a second batch of monuments, detailGeos()
 people.js            Person class: skinned, bone-animated characters (riders, pedestrians), helmet()
 actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade, DYN set + lodMesh for all moving meshes
+src/entities/BikePhysics.js  NEW: the suspension-pitch visual add-on (nose dips/lifts under braking/acceleration) — see below
 net.js               the standalone (outside claude.ai) multiplayer transport: public MQTT relays, same API as the in-Claude room
 game.js              the orchestrator: renderer/scene setup, driving physics, UI/DOM wiring, input, scoring, cinematics,
                      multiplayer glue, audio mixing, screenshot/video capture, boot() sequencing — the biggest file by far
@@ -94,14 +99,17 @@ src/environment/street.js  interactive street dressing: pigeons, cafe tables/cra
 src/render/shade.js        two-layer shadow renderer (static scenery baked once, movers redrawn every frame) + LOD ticking
 src/effects/particles.js   pooled GPU point-sprite particles (dust, smoke, sparks, feathers)
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
+src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's initR()) + the #vig vignette overlay, see below
 src/audio/melody.js        the horn fanfare sequencer
 ```
 
-`src/` is the (partial) product of an ongoing modularization. Physics,
-two environment pieces (road/terrain and interactive street props), and two
-render pieces (shadows and sky) are out. **`world.js`, `detail.js` and the
-material system in `core.js`/`film.js` are not** — see "What's still a
-monolith, and why" below before attempting to split them.
+`src/` is the (partial) product of an ongoing modularization. Physics, three
+environment pieces (road/terrain, interactive street props, the small-object
+spawn pass), two render/effects pieces (shadows, sky, post-processing), one
+entity piece (the bike-physics visual add-on) and the asset loader are out.
+**`world.js`'s own monument construction, `detail.js` and the material
+system in `core.js`/`film.js` are not** — see "What's still a monolith, and
+why" below before attempting to split them.
 
 ## The big shared systems (read this before touching rendering/world code)
 
@@ -183,6 +191,50 @@ without it (falls still happen, just with the simpler pre-physics motion
 code path in `game.js`'s `tumble()`/`pose()`/`fallOff()` guarded by
 `BODY.ok`). Don't assume Rapier is present.
 
+**Loading an ES-module library without a bundler (`src/physics/bodies.js`,
+`src/core/AssetLoader.js`)** — this is the project's standard trick when a
+third-party piece is only published as an ES module (Rapier's WASM
+bindings, three.js's `GLTFLoader`): don't convert the whole game to
+modules, just `import()` the one file, lazily, from inside a function body
+(dynamic `import()` is legal in a plain classic `<script>`; it's only a
+*static* `import` statement that would need `type="module"`). `bodies.js`
+does `await import(new URL('lib/rapier.js', document.baseURI).href)` the
+first time physics is actually needed. `AssetLoader.js` does the same for
+`lib/GLTFLoader.js`. The one piece of global setup this needs is the
+`<script type="importmap">` in `index.html`'s `<head>`, which points
+`GLTFLoader.js`'s bare `import ... from 'three'` at `lib/three.module.js`
+— a second, ES-module build of the *same* three.js version as
+`lib/three.min.js` (see `LICENSES.txt`; it's one dependency, one licence
+line, two build artifacts). Both extra files are vendored, never fetched
+from a CDN, and both are large (three.module.js is ~1.2 MB, GLTFLoader.js
+~100 KB) but **lazy** — nothing imports them until `ASSET.glb(url)` is
+actually called, so they cost nothing until the game actually uses a
+dropped-in `.glb`. To add a model: put the file under `public/models/`,
+then call `ASSET.glb('public/models/yourfile.glb')` from inside a function
+body (never at top level); it resolves to the loaded `THREE.Group`, or
+`null` if the load failed — check for `null` the same way callers check
+`BODY.ok`, don't assume it always succeeds.
+
+**Game-feel add-ons that stay separate from `drive()`
+(`src/entities/BikePhysics.js`, `src/effects/PostProcessing.js`)** — FOV
+widening with speed, the camera's lean into corners, the Vespa model's own
+lean, exhaust smoke, and the `#spl` speed-line overlay all already existed
+in `game.js`/`src/effects/particles.js` before these two files; don't
+re-invent them. `BikePhysics.js`'s `BIKE.pitch(v, vel, d)` is the one
+genuinely new, self-contained visual add-on — a small suspension-style
+nose dip under braking / lift under acceleration, keyed per rider's Vespa
+`Group` (via a `WeakMap`, so it needs no change to the shared rider state
+objects) and added into `setV()`'s existing `rotateX` in one line.
+`PostProcessing.js`'s `POST.tick(vel, turbo, on)` is called from `hud()`
+and drives `#vig`, a DOM vignette overlay — the same technique the game
+already uses for `#fla`/`#fade`/`#spl` — rather than a WebGL post pass,
+because a real `EffectComposer` is built from ES-module addons and this
+project deliberately has no bundler to resolve their imports (ACES Filmic
+tone mapping itself, also added in this pass, is a native
+`renderer.toneMapping` setting and needs no composer at all). Both files
+are additive hooks, not replacements: the real arcade physics and the real
+bloom (`GLOW` in `src/effects/glow.js`) are untouched.
+
 **Terse style is intentional, not accidental.** This is a shipped,
 from-scratch (no bundler/minifier) web game; the author hand-writes already
 near-minified code to keep payload size down and because the whole codebase
@@ -197,27 +249,52 @@ change; a diff should be reviewable against what it actually changes.
 
 The user-facing goal is four domains: **physics**, **road generation**,
 **environment details**, **shader/lighting**. Physics and road generation
-are now real, independent files (see above). The other two are only
-*partly* separated, on purpose — the remaining pieces are much larger and
-far more tightly interwoven, so splitting them blind is a good way to
+are real, independent files. Environment details and shader/lighting are
+only *partly* separated, on purpose — the remaining pieces are much larger
+and far more tightly interwoven, so splitting them blind is a good way to
 silently break the game. Do this as its own careful, tested pass:
 
 - **Environment details.** `src/environment/street.js` (interactive
-  pigeons/café furniture/cones/alarms) is already separate. The bulk —
-  monument-by-monument city construction (`world.js`'s `colosseum()`,
+  pigeons/café furniture/cones/alarms) and, as of this pass,
+  `src/environment/EnvironmentSpawner.js` (the small-object *population*
+  of the city — far-city filler, tree scatter, lamps, parked vehicles,
+  crowd NPCs, the Colosseum-square terrace dressing) are separate. The
+  monument-by-monument *construction* — `world.js`'s `colosseum()`,
   `constantine()`, `vittoriano()`, `fontanone()`, `house()`/`row()`, tree
-  generation, and `detail.js`'s road decals, signs, gates, `hercules()`/
-  `portunus()`/`marcellus()`/`trajan()`/`castel()` etc.) — still lives in
-  those two files, driven by one big generator, `buildWorld()` in
-  `world.js`, which both files' functions are called from in a fixed
-  sequence (it `yield`s progress fractions between stages so `boot()` can
-  show a loading bar — see the `for (const k of buildWorld(scene))` loop
-  in `game.js`). Splitting this safely means preserving: the yield points
-  (and their progress fractions, cosmetic but user-visible), the
-  `B.r = '...'` region-tagging discipline (affects shadow/culling
-  batching), and the fact that `detail.js`'s functions are *called from
-  inside* `world.js`'s `buildWorld()`/`details()`, not after it — i.e. they
-  are not two independent passes, they're interleaved by call order.
+  *geometry* (`treeGeos()`), and `detail.js`'s road decals, signs, gates,
+  `hercules()`/`portunus()`/`marcellus()`/`trajan()`/`castel()` etc. —
+  still lives in those two files, driven by one big generator,
+  `buildWorld()` in `world.js`, which both files' functions are called
+  from in a fixed sequence (it `yield`s progress fractions between stages
+  so `boot()` can show a loading bar). `EnvironmentSpawner.js`'s
+  `spawnStreetLife(B, sc)` is itself a generator, delegated into with
+  `yield* spawnStreetLife(B, sc)` at the exact point its code used to sit,
+  so it keeps the same two yield points (`.92`, `.95`) at the same
+  progress fractions — follow that pattern (a `yield*`-delegated generator,
+  not a plain function) for any further slice of `buildWorld()`, since the
+  loading-bar fractions are cosmetic but user-visible. The remaining
+  construction functions are not split further because `detail.js`'s
+  functions are *called from inside* `world.js`'s `buildWorld()`/
+  `details()`, not after it — i.e. they are not independent passes, they're
+  interleaved by call order, and their local closures (`cafe()`, `row()`,
+  `house()` etc.) read `world.js`'s own module-level state (`WALL`, `I`,
+  `PLACE`, `PL_`).
+- **`drive()` and the UI/DOM wiring in `game.js` stay where they are, on
+  purpose.** `drive()` is the real arcade vehicle physics (speed, grip,
+  drift, ramps, falls) and the UI code (`hud()`, `pop()`, `score()`,
+  `lab()`/`labs()`, the menu/panel DOM) is the HUD/menu wiring — both were
+  candidates for `BikePhysics.js`/`UIManager.js` in this pass, and both were
+  left alone after reading them in full: every line reaches into shared
+  mutable state (`cars`, `OIL`, scoring, sound, `netK`/`netZ` multiplayer
+  sync, `pts`, `BUB` speech bubbles, `LQ` label queues...) with no clean
+  boundary the way `road.js`'s or `sky.js`'s code had one. Extracting them
+  would mean threading a dozen-plus globals through as parameters/callbacks
+  — a real refactor, not a move, and one wrong wire breaks collisions,
+  scoring or multiplayer silently. If this is tackled, do it as its own
+  pass: first list every global `drive()`/the UI functions read or write
+  (`grep -n` each), decide which become parameters vs. stay shared module
+  state, then move and test — don't do it opportunistically alongside other
+  changes.
 - **Shader/lighting.** `src/render/shade.js` (shadow rendering) and the new
   `src/render/sky.js` (sky dome + fog) are out. The core material system —
   `film()`/`uber()` in `film.js`, and `makeMaterials()`/`tx()`/`ptx()`/
@@ -249,6 +326,21 @@ above before considering it done.
 
 ## Other things worth knowing
 
+- **The golden-hour arc is already the design, not a bug to "fix".** The
+  game already sweeps through a full day-into-sunset arc on every ride:
+  `frame()`'s main loop calls
+  `hour(S<SA?S/SA*.95:S<SB?lerp(.95,2,...):lerp(2,2.92,...))` every frame
+  while `sc=='ride'`, mapping route position `S` (not wall-clock time) to a
+  position in `HOUR`'s 4-keyframe table (dawn → midday-warm → dusk → deep
+  dusk, see `src/render/sky.js`), so the ride always ends in a warm,
+  low-sun light over Rome, whatever leg or how fast you ride. The title
+  screen starts near-dawn (`hour(.15)`); the guided tour's flyover and
+  cutscenes explicitly push toward dusk (`hour(2.9*...)`). The house/wall
+  palette (`WALL` in `world.js`) is already warm terracotta/ochre tones.
+  **Don't "correct" the lighting or palette toward neutral/midday colours**
+  — warm and golden is the intended look, reinforced in this pass by ACES
+  Filmic tone mapping and the `#vig` vignette (`src/effects/PostProcessing.js`),
+  not introduced by it.
 - **Localization.** Everything user-facing is bilingual (English/Turkish).
   The `T(en, tr)` helper (returns a thunk) and `L(en, tr)` (returns the
   current-language string immediately) are used everywhere strings appear;
