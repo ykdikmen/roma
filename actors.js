@@ -22,7 +22,7 @@ const AZ=V(-.83,0,-.56).normalize();
 const HOUR=[{e:24,z:'#3d86dc',m:'#8fcaf4',h:'#fff0d2',s:'#ffe9c4',i:2.65,f:'#dfe6f0',a:1.02,al:'#9db8f0',g:'#d8a888',cl:'#fffdf6',cs:'#dde5f7',l:.1},{e:11,z:'#4d8fd4',m:'#f2cfae',h:'#ffd28c',s:'#ffd298',i:2.8,f:'#f6d6b4',a:1.26,al:'#c0c0de',g:'#e6a878',cl:'#fff0cc',cs:'#e2b6b4',l:.5},{e:4.4,z:'#4f6cc6',m:'#f0a4a6',h:'#ffb04a',s:'#ffb870',i:2.75,f:'#efb8a0',a:1.24,al:'#c0acd0',g:'#ec9468',cl:'#ffcf96',cs:'#bd84b0',l:1.3},{e:1.6,z:'#3a4ca4',m:'#e07e98',h:'#ff9450',s:'#ff9c6a',i:1.9,f:'#b8809a',a:1.04,al:'#9488dc',g:'#c47a78',cl:'#ffa880',cs:'#94609a',l:2.6}].map(o=>{const q={...o};for(const k of['z','m','h','s','f','al','g','cl','cs'])q[k]=C(o[k]);return q});
 const cu=()=>({value:C('#000')}),skyU={zen:cu(),mid:cu(),hor:cu(),sun:cu(),cl:cu(),cs:cu(),fg:cu(),sd:FU.sd,uT:FU.uT,tx:{value:null},lo:{value:0},ngt:FU.night};
 function makeSky(){{AS.left++;const d=()=>{AS.left--},t=new THREE.TextureLoader().load('a/clouds.webp',d,undefined,d);t.wrapS=THREE.RepeatWrapping;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;t.premultiplyAlpha=false;skyU.tx.value=t}
- const m=new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,depthTest:false,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 d;uniform vec3 zen,mid,hor,sun,cl,cs,fg,sd;uniform float uT,lo,ngt;uniform sampler2D tx;
+ const m=new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=(projectionMatrix*modelViewMatrix*vec4(position,1.)).xyww;gl_Position.z*=.999999;}',fragmentShader:`varying vec3 d;uniform vec3 zen,mid,hor,sun,cl,cs,fg,sd;uniform float uT,lo,ngt;uniform sampler2D tx;
  float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
  void main(){vec3 v=normalize(d);float el=asin(clamp(v.y,-1.,1.))/1.5708,az=atan(v.z,v.x);float a=max(dot(normalize(v.xz+1e-5),normalize(sd.xz)),0.),c=max(dot(v,sd),0.);float y=max(el,0.);
   vec3 hz=mix(mix(mid,zen,.12+.22*lo),hor,pow(a*.5+.5*smoothstep(-.3,1.,dot(normalize(v.xz+1e-5),normalize(sd.xz))),1.6));vec3 k=mix(hz,mid,smoothstep(0.,.20,y));k=mix(k,zen,smoothstep(.10,.62,y));k+=hor*(pow(c,6.)*.22+pow(c,40.)*.35);
@@ -35,7 +35,7 @@ function makeSky(){{AS.left++;const d=()=>{AS.left--},t=new THREE.TextureLoader(
   #include <tonemapping_fragment>
   #include <encodings_fragment>
   gl_FragColor.rgb+=(h(gl_FragCoord.xy*.37)-.5)*.012;}`});m.toneMapped=true;
- const s=new THREE.Mesh(new THREE.SphereGeometry(100,48,32),m);s.frustumCulled=false;s.renderOrder=-10;return s}
+ const s=new THREE.Mesh(new THREE.SphereGeometry(100,48,32),m);s.frustumCulled=false;s.renderOrder=10;/* last of the solid things: only the free sky gets painted */return s}
 /* air: distance goes soft and lavender, golden towards the sun */
 THREE.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying float vFogDepth;varying vec3 vFW;\n#endif';THREE.ShaderChunk.fog_vertex='#ifdef USE_FOG\nvFogDepth=-mvPosition.z;vFW=(vec4(mvPosition.xyz,0.)*viewMatrix).xyz;\n#endif';
 THREE.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying float vFogDepth;varying vec3 vFW;uniform float fogDensity;\n#endif';

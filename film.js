@@ -2,6 +2,11 @@
 const FU={eL:{value:new THREE.Vector2(.9,.35)},sd:{value:new THREE.Vector3(0,1,0)},sc:{value:new THREE.Color(1,1,1)},zc:{value:new THREE.Color(.3,.5,.9)},hc:{value:new THREE.Color(1,.8,.6)},gc:{value:new THREE.Color(.5,.4,.3)},rc:{value:new THREE.Color(1,.8,.6)},uT:{value:0},ex:{value:1},night:{value:0}};
 THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',`vec3 CustomToneMapping(vec3 c){c*=toneMappingExposure;
  float m=max(c.r,max(c.g,c.b))+1e-4,k=m*(1.+m*.055)/(1.+m*.62),q=smoothstep(.55,2.6,m);vec3 a=c/m;a=mix(a,vec3(1.),q*.20);a*=k;a=pow(a,vec3(1.06));float l=dot(a,vec3(.3,.59,.11));a=mix(vec3(l),a,1.04);a+=vec3(.012,.007,.022)*(1.-smoothstep(0.,.3,l));return clamp(a,0.,1.);}`);
+/* soft shadow edge from nine texel reads instead of sixteen: the same look, almost half the reading */
+{const c=THREE.ShaderChunk.shadowmap_pars_fragment,a=c.indexOf('vec2 texelSize',c.indexOf('defined( SHADOWMAP_TYPE_PCF_SOFT )')),b=c.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )');THREE.ShaderChunk.shadowmap_pars_fragment=c.slice(0,a)+`vec2 st_=shadowCoord.xy*shadowMapSize;vec2 f=fract(st_);ivec2 b_=ivec2(floor(st_));float z_=shadowCoord.z;
+#define SHT(X,Y) step(z_,unpackRGBAToDepth(texelFetch(shadowMap,b_+ivec2(X,Y),0)))
+shadow=((SHT(-1,-1)*(1.-f.x)+SHT(0,-1)+SHT(1,-1)*f.x)*(1.-f.y)+(SHT(-1,0)*(1.-f.x)+SHT(0,0)+SHT(1,0)*f.x)+(SHT(-1,1)*(1.-f.x)+SHT(0,1)+SHT(1,1)*f.x)*f.y)*.25;
+`+c.slice(b)}
 /* ramped diffuse */
 THREE.ShaderChunk.lights_lambert_pars_fragment=THREE.ShaderChunk.lights_lambert_pars_fragment.replace('float dotNL = saturate( dot( geometry.normal, directLight.direction ) );','float dw=dot(geometry.normal,directLight.direction);float dotNL=clamp((dw+WRAP)/(1.+WRAP),0.,1.);dotNL=mix(dotNL,smoothstep(.02,.62,dotNL),.5);');
 const FP=`uniform vec3 fSd,fSc,fZc,fHc,fGc,fRc;uniform float fNight;varying vec3 vWp;
