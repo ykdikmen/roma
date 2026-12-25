@@ -430,6 +430,9 @@ above before considering it done.
   cells: three roses, one garden flower; crossed cards in the Roseto between
   Circo Massimo and the Aventine, and in the orange garden), `a/segn.webp`
   (four signs, kept off the bridges) and `a/menu.webp` (`STREET.board()`).
+  `cafe.glb` (table with checked cloth, chair) replaces shape and material of all
+  `tab`/`cha` meshes and, through `STREET.dress()`, of the ones that fly.
+  `a/cross.webp` is the lit cross hung beside every `I.shop5` (farmacia).
   `M.rub` is the rubble core seen at the broken ends of Ponte Rotto.
 - **Passers-by (`pglb()` in `people.js`, `latePeople()` in `game.js`).**
   `people.glb` holds nine realistic people `n0`-`n8`, one mesh each (near

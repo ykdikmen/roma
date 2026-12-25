@@ -40,7 +40,7 @@ function* spawnStreetLife(B,sc){
 }
 /* baked models that arrive after the city is playable: the real park bench takes the place of the boxy ones (same meshes, new shape and material), weeds grow along the kerbs and wall feet, scanned PX Vespas stand on the pavements, a railing runs along the parks and the pigeons get real feathers. Nothing waits for them, and without them the old look stays. */
 const FIAT=[];
-async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi]=await Promise.all(['bench','weeds','px','fence','pigeon','pine','gate','fiat'].map(k=>ASSET.glb('public/models/'+k+'.glb'))),n=sc.children.length,one=g=>{let r=null;g&&g.traverse(q=>{if(q.isMesh)r=q});return r};
+async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi,ca]=await Promise.all(['bench','weeds','px','fence','pigeon','pine','gate','fiat','cafe'].map(k=>ASSET.glb('public/models/'+k+'.glb'))),n=sc.children.length,one=g=>{let r=null;g&&g.traverse(q=>{if(q.isMesh)r=q});return r};
  be&&be.traverse(q=>{if(!q.isMesh)return;const m=film({map:q.material.map,vertexColors:false});for(const o of sc.children)if(o.name=='bench'){const s=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=q.geometry.clone();o.geometry.boundingSphere=s;o.material=m}});
  if(we){let sd=11;const r=(a,b)=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return a+(b-a)*sd/4294967296},G=[],K=[0,1,2].map(()=>new Inst(120,48));let mp;we.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});
   const m=film({map:mp,vertexColors:false,alphaTest:.45,side:THREE.DoubleSide},{wrap:.5}),put=(s,o,z)=>{const p=at(s,o),y=narrow(s)>.3?p.y+.06:p.y+.16;K[Math.floor(r(0,2.999))].add(p.x,y,p.z,r(0,6.28),z)};
@@ -56,9 +56,11 @@ async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi]=await Promise.all(
  {const q=one(pi);q&&STREET.bird(q.geometry,q.material.map)}
  {const q=one(fe);if(q){const K=new Inst(160,260),w=(a,b,o)=>{for(let s=a;s<b;s+=3){const p=at(s,o),e=at(s+3,o);if(inHole(p.x,p.z)||inHole(e.x,e.z))continue;K.add(p.x,Math.min(gy(p.x,p.z),gy(e.x,e.z)),p.z,Math.atan2(e.x-p.x,e.z-p.z),1,1,Math.hypot(e.x-p.x,e.z-p.z)/3)}};
   w(SG0+8,SG1-8,-8.6);K.n='fence';K.build(sc,q.geometry,film({map:q.material.map,vertexColors:false}))}}
+ /* trattoria furniture: laid table with a checked cloth and wooden chairs, for the terraces and for what flies when hit */
+ if(ca){const g={};let mp;ca.traverse(q=>{if(q.isMesh){g[q.name]=q.geometry;mp=q.material.map}});if(g.table&&g.chair){const m=film({map:mp,vertexColors:false});for(const o of sc.children){const q=o.name=='tab'?g.table:o.name=='cha'?g.chair:0;if(q){const n=new THREE.BufferGeometry();n.index=q.index;n.attributes=q.attributes;n.boundingSphere=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=n;o.material=m}}STREET.dress('table',g.table,m);STREET.dress('chair',g.chair,m)}}
  /* old Fiat 500s in the parking bays: two-tone, yellow with a suitcase, the little pick-up */
  if(fi){const G=[];let mp;fi.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});const m=film({map:mp,vertexColors:false},{gloss:.3,rim:.12}),K=G.map(()=>new Inst(200,190));FIAT.forEach((t,i)=>K[i%3].mat(t));K.forEach((k,i)=>{k.n='fiat';k.build(sc,G[i],m)})}
- {const tex=f=>new Promise(r=>new THREE.TextureLoader().load('a/'+f+'.webp',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=4;r(t)},undefined,()=>r(null))),[le,gr,ro,sg,mn]=await Promise.all(['leaf','grass','rose','segn','menu'].map(tex));
+ {const tex=f=>new Promise(r=>new THREE.TextureLoader().load('a/'+f+'.webp',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=4;r(t)},undefined,()=>r(null))),[le,gr,ro,sg,mn,cr]=await Promise.all(['leaf','grass','rose','segn','menu','cross'].map(tex));
   if(gr)M.grass.map=gr;if(mn)STREET.board(mn);
   /* laurel, as in the real hedges: a box cut out of the leafy middle of the picture, loose sprigs along its edges */
   if(le){M.leaf.map=le;let sd=5;const r=(a,b)=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return a+(b-a)*sd/4294967296},p=[],n=[],u=[],c=[],ix=[],quad=(P,N,U,k)=>{const b=p.length/3;P.forEach((v,i)=>{p.push(...v);n.push(...N);u.push(...U[i]);const w=k*lerp(.55,1.12,clamp(v[1]/.66,0,1));c.push(w,w,w)});ix.push(b,b+1,b+2,b,b+2,b+3)},mid=()=>{const x=r(.23,.31),y=r(.23,.31),d=.46,q=[[x,y],[x+d,y],[x+d,y+d],[x,y+d]],k=Math.floor(r(0,3.99));return q.map((_,i)=>q[(i+k)%4])};
@@ -73,6 +75,14 @@ async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi]=await Promise.all(
    for(let r=0;r<13;r++)for(let i=0;i<58;i++){if(i%12>9)continue;const p=vp(257+i*1.45,-16-r*2.8),q=at(sNear(p.x,p.z));if(Math.hypot(p.x-q.x,p.z-q.z)>31.5&&free(p.x,p.z,-3))K[(r+Math.floor(i/12))%3].add(p.x,gy(p.x,p.z)-.05,p.z,i*2.4,.85+(i*7%5)*.07)}
    for(const b of[-5.9,5.9])for(let a=10;a<68;a+=1.6)if(a<32||a>43){const p=gp(a,b);K[3].add(p.x,25.4,p.z,a*2.1,.5+(a*3%2)*.08)}
    K.forEach((k,i)=>{k.n='rose';k.build(sc,card(i),m,false)})}
+  /* the lit cross every farmacia hangs over the pavement: faces along the street, on an arm from the wall */
+  if(cr){const R=.43,w=.155,X=[[-w,-R],[w,-R],[w,-w],[R,-w],[R,w],[w,w],[w,R],[-w,R],[-w,w],[-R,w],[-R,-w],[-w,-w]],b=new Bld(),uv=(g,f)=>{const P=g.attributes.position,U=g.attributes.uv;for(let i=0;i<U.count;i++)U.setXY(i,...(f?[.5+P.getX(i)/.86*.99,.5+P.getY(i)/.86*.99]:[.02,.02]));return g};
+   for(const s of[0,Math.PI])b.add('s',uv(new THREE.ShapeGeometry(new THREE.Shape(X.map(v=>new THREE.Vector2(...v)))),1),mx4(0,0,0,s).multiply(mx4(0,0,.075,0)),'#ffffff',[1,1]);
+   X.forEach((p,i)=>{const q=X[(i+1)%12],dx=q[0]-p[0],dy=q[1]-p[1],g=uv(new THREE.PlaneGeometry(.15,Math.hypot(dx,dy)).rotateY(Math.PI/2));b.add('s',g,new THREE.Matrix4().makeTranslation((p[0]+q[0])/2,(p[1]+q[1])/2,0).multiply(new THREE.Matrix4().makeRotationZ(Math.atan2(dy,dx)-Math.PI/2)),'#ffffff',[1,1])});
+   b.add('s',uv(new THREE.BoxGeometry(.3,.05,.05).translate(.57,0,0)),null,'#ffffff',[1,1]);
+   const K=new Inst(200,260),m=film({map:cr});m.emissiveMap=cr;m.emissive=C('#ffffff');m.emissiveIntensity=.55;
+   for(const c in I.shop5.k)for(const[t]of I.shop5.k[c]){const e=t.elements,p=V(e[12],e[13],e[14]),x=V(e[0],e[1],e[2]).normalize(),z=V(e[8],e[9],e[10]).normalize();p.addScaledVector(x,1.5).addScaledVector(z,.56);K.add(p.x,p.y+2.02,p.z,Math.atan2(z.x,z.z)+Math.PI/2,1)}
+   K.n='cross';K.build(sc,b.geo('|s'),m)}
   /* the signs of any Italian street, on the right of the road */
   if(sg){const full=[];for(const k of['bin','naso','boll','bike','kio','stop','bench','lampP','sign','tl','cat'])for(const c in I[k].k)for(const[m]of I[k].k[c])full.push([m.elements[12],m.elements[14],k=='kio'||k=='stop'?3:.8]);
    const geo=k=>{const b=new Bld(),x=k%2*.5,y=k<2?.5:0,g=k<2?new THREE.CircleGeometry(.3,22):new THREE.PlaneGeometry(.56,.56),U=g.attributes.uv;for(let i=0;i<U.count;i++)U.setXY(i,x+.008+U.getX(i)*.484,y+.008+U.getY(i)*.484);b.add('s',g,mx4(0,2.35,.045,0),'#ffffff',[1,1]);const q=(k<2?new THREE.CircleGeometry(.3,22):new THREE.PlaneGeometry(.56,.56)).rotateY(Math.PI),W=q.attributes.uv,c=new THREE.CylinderGeometry(.03,.03,2.7,7).translate(0,1.35,0),X=c.attributes.uv;for(let i=0;i<W.count;i++)W.setXY(i,.004,.996);for(let i=0;i<X.count;i++)X.setXY(i,.004,.996);b.add('s',q,mx4(0,2.35,.035,0),'#ffffff',[1,1]);b.add('s',c,null,'#ffffff',[1,1]);return b.geo('|s')},K=[0,1,2,3].map(()=>new Inst(240,150)),m=film({map:sg});
