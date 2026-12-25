@@ -16,12 +16,26 @@ const TRAF=(()=>{let mat,bar,glowT,sir=null;const PAT=[],lerpV=(a,b,k)=>a+(b-a)*
  const flash=(g,on,t)=>g.lamps.forEach((m,i)=>{const k=on&&Math.sin(t*19)>0&&(Math.sin(t*7.5)>0)==!!i;m.material.emissiveIntensity=k?3:.2;m.glow.visible=k});
  /* one shared shape and texture per model, any number of vehicles */
  const model=async(url,L,W)=>{const s=await ASSET.glb(url);let q=null;s&&s.traverse(o=>{if(o.isMesh)q=o});if(!q)return null;const m=film({map:q.material.map,vertexColors:false},{gloss:.18,rim:.2});return()=>{const g=lodMesh([q.geometry,q.geometry,q.geometry],m);g.L=L;g.W=W;return g}};
- return{init(glow){glowT=glow},patrol,
+ /* the open red Fiat 500 of the real tour: the game's own 500 with everything above the belt line and the door openings cut away, then windscreen, seats, rope and picnic basket put in */
+ let jo;function jolly(){if(!jo){const d=BK.c500,P=d.at.position,cut=(i,j,k)=>{const y=(P.getY(i)+P.getY(j)+P.getY(k))/3,z=(P.getZ(i)+P.getZ(j)+P.getZ(k))/3,x=Math.abs(P.getX(i)+P.getX(j)+P.getX(k))/3;return y>.86&&z<.62||x>.5&&y>.5&&z>-.62&&z<.40};
+   jo=lods({ix:d.ix.map(X=>{const q=[];for(let i=0;i<X.count;i+=3){const a=X.getX(i),b=X.getX(i+1),c=X.getX(i+2);if(!cut(a,b,c))q.push(a,b,c)}return new THREE.BufferAttribute(new Uint16Array(q),1)}),at:d.at,sp:d.sp});
+   const b=new Bld(),R_='#a80f16',W='#f2ead8',S='solid',ro='#c9ab78',ck='#a87440';
+   b.bx(S,0,.26,-.12,1.18,.05,1.35,'#3a2a26');for(const s of[-1,1]){b.bx(S,s*.60,.26,-.11,.10,.26,1.05,R_);b.bx(S,s*.60,.52,-.11,.12,.025,1.05,'#c8161e');
+    b.tube(S,[[s*.58,.80,.62],[s*.53,1.10,.40],[s*.50,1.24,.31]],.026,R_,8,6);
+    /* front seats */b.bx(S,s*.29,.36,.02,.46,.17,.46,R_);b.bx(S,s*.29,.5,-.24,.46,.44,.11,R_,0,-.2);b.bx(S,s*.29,.86,-.30,.44,.07,.12,W,0,-.2);for(let i=0;i<5;i++)b.bx(S,s*.29-.17+i*.085,.54,-.175,.012,.34,.02,'#7c0a10',0,-.2);
+    b.tube(S,[[s*.645,.72,.38],[s*.66,.585,.14],[s*.66,.55,-.08],[s*.66,.60,-.34],[s*.645,.74,-.58]],.021,ro,14,6);b.sp(S,s*.665,.55,-.08,.05,.045,.055,ro,8);}
+   b.tube(S,[[-.50,1.24,.31],[0,1.26,.33],[.50,1.24,.31]],.026,R_,8,6);b.tube(S,[[-.57,.82,.62],[0,.84,.70],[.57,.82,.62]],.022,'#3a3a3c',8,5);
+   b.bx(S,0,.40,-.60,1.08,.16,.36,R_);b.bx(S,0,.52,-.80,1.08,.40,.10,R_,0,-.16);b.bx(S,0,.88,-.85,1.08,.06,.12,W,0,-.16);b.bx(S,0,.70,.52,1.12,.16,.12,W);
+   b.add(S,new THREE.TorusGeometry(.17,.013,6,20),new THREE.Matrix4().makeRotationX(-.45).setPosition(.29,.80,.34),W);b.tube(S,[[.29,.80,.34],[.29,.70,.50]],.016,W,3,5);
+   /* wicker basket on the tail */b.bx(S,0,.83,-1.10,.56,.20,.32,ck);for(let i=0;i<4;i++)b.bx(S,0,.85+i*.048,-1.10,.575,.012,.335,i%2?'#c2905a':'#8a5a2e');b.bx(S,0,1.03,-1.10,.60,.03,.36,'#b9854c');b.bx(S,.16,.99,-.93,.16,.12,.02,'#ffffff');
+   jo.in=b.geo('|solid');const g=new Bld();g.add(S,new THREE.PlaneGeometry(1.02,.50),new THREE.Matrix4().makeRotationX(-.58).setPosition(0,1.02,.47),'#a9c4cf');jo.gl=g.geo('|solid')}
+  const g=lodMesh(jo,uMat('#c4121a'));g.name='jolly';g.L=1.6;const m=new THREE.Mesh(jo.in,M.solid),w=new THREE.Mesh(jo.gl,jo.gm||(jo.gm=film({transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false},{gloss:1.6})));m.castShadow=m.receiveShadow=true;g.add(m,w);return g}
+ return{init(glow){glowT=glow},patrol,jolly,
   /* the downloaded ones join the pool when they arrive: the game never waits for them */
   async load(scene,pool){const[ape,bus]=await Promise.all([model('public/models/ape.glb',1.38,.72),model('public/models/bus.glb',5.2,1.32)]);const add=g=>{g.visible=false;scene.add(g);pool.splice(Math.floor(Math.random()*(pool.length+1)),0,g)};
    if(ape)for(let i=0;i<3;i++)add(ape());if(bus)add(bus());
    const still=[],put=(g,s,o,r)=>{const p=at(s,o);g.position.set(p.x,p.y+.17,p.z);g.rotation.y=p.ry+r;scene.add(g);still.push(g)};
-   put(patrol(),PL-44,7.1,.12);put(patrol(),62,-7.1,2.95);if(ape){put(ape(),sNear(-15,106),7.2,.1);put(ape(),SB+110,-7.2,3.05)}SHADE.fix(still)},
+   put(patrol(),PL-44,7.1,.12);/* at the stops of the real tour: by the Fontanone, under Garibaldi, by the Colosseum */put(jolly(),sNear(-903,10)+5,-7.0,.5);put(jolly(),sNear(30,-98),7.0,2.7);{const g=jolly();g.position.set(-866,38.02,-108);g.rotation.y=.9;scene.add(g);still.push(g)}put(patrol(),62,-7.1,2.95);if(ape){put(ape(),sNear(-15,106),7.2,.1);put(ape(),SB+110,-7.2,3.05)}SHADE.fix(still)},
   /* lamps and siren; the chase itself: other cars pull over, the patrol sits on your tail until you shake it off, reach the narrow lanes or get stopped */
   chase(o){if(!o.m.cc||o.dir<0||o.run!=null||narrow(o.s)>.2)return 0;o.run=13;o.slow=0;return 1},
   tick(d,t,cars,S,O,vel,ev){for(const g of PAT)if(g.visible)flash(g,0,t);let near=null;

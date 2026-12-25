@@ -434,6 +434,23 @@ above before considering it done.
   serve a fake `lib/mqtt.min.js` with Playwright's `route()` whose `connect()`
   uses a `BroadcastChannel`, open two pages in one context and override
   `document.hidden`, or the page in the back stops stepping.
+- **Surfaces.** `a/p_*.webp` are baked from CC0 scans; `ptx()` loads them with
+  a `?u=` query, so bump that number when a texture file changes. `wx(k,q)` in
+  `makeMaterials()` adds rain streaks and stains from the wall's own texture.
+  Shop fronts are `M.shop0`-`M.shop5` (bar, gelateria, trattoria, ...), one
+  `Inst` each. `M.marbleW` is the clean marble of the Fontanone.
+- **The tour's red open Fiat 500** is `TRAF.jolly()`: the packed `BK.c500` cut
+  open above the belt line plus seats, rope and basket. It stands at the
+  tour's stops. The owner's tour photos show guests' faces: use them only as
+  reference, never commit them.
+- **Place facts, tips, difficulty (`game.js`).** `FACT[i]` belongs to `NOW[i]`
+  (same order) and shows under the place name in a race; check a fact before
+  changing it. `tips()` shows each first-race tip once ever (`rv_tip` bitmask).
+  `lv` (`rv_lv`, -3..4) makes solo rivals a little faster after a win and
+  slower after a last place. `kapAt(s)` (road.js) is the bend sharpness and
+  also places the chevron boards in `details()`.
+- **`game.js` is wrapped in one `{ }` block**, so its consts are not global: a
+  helper that `world.js`/`detail.js` need has to live in an earlier file.
 - **No pizzas.** The boxes on the Vespas were removed at the owner's request;
   the route is the owner's real tour route - don't change it.
 - **The golden-hour arc is already the design, not a bug to "fix".** The

@@ -24,6 +24,7 @@ function detailMaterials(){
  M.decal=film({map:sheet,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
  /* boards with words: 2 columns, 16 rows */
  M.words=film({map:cnv(1024,1024,x=>{x.fillStyle='#fff';x.fillRect(0,0,1024,1024);WORDS.forEach(([s,k],i)=>{const X=i%2*512,Y=Math.floor(i/2)*64,[bg,fg,ft]=WSTY[k];x.fillStyle=bg;x.fillRect(X,Y,512,64);x.strokeStyle=fg;x.lineWidth=3;if(k!='cut'&&k!='red')x.strokeRect(X+6,Y+6,500,52);x.fillStyle=fg;x.textAlign='center';let z=k=='cut'?40:36;do x.font=`${z}px ${ft}`;while(x.measureText(s).width>470&&--z>12);x.font=`700 ${z}px ${ft}`;x.fillText(s,X+256,Y+33+z*.34)})}),side:THREE.DoubleSide});
+ M.chev=film({map:cnv(128,128,x=>{x.fillStyle='#16181c';x.fillRect(0,0,128,128);x.strokeStyle='#f4f4ef';x.lineWidth=5;x.strokeRect(5,5,118,118);x.lineWidth=26;x.beginPath();x.moveTo(40,22);x.lineTo(84,64);x.lineTo(40,106);x.stroke()})},{gloss:.2});
  M.flag=film({side:THREE.DoubleSide},{wrap:.5,rim:.3,vb:'{float q_=sin(uT*4.+position.x*1.1+position.z*.9);float w_=1.-smoothstep(0.,1.,uv.x)*0.;transformed.z+=q_*.22*uv.x;transformed.x+=q_*.10*uv.x;}'});
  M.lawn=film({map:ptx('p_gra',5),color:C('#dcecae')},{rim:.3,wrap:.4});
 }
@@ -59,6 +60,8 @@ function castel(B){const c='#dcb48a';B.bx('stone',0,0,0,76,11,76,c);for(const[x,
 function severus(B){constantine(B)}
 /* ---------- everything together ---------- */
 function details(B,sc){const asp=s=>{const c=[[0,sNear(118,10)],[SA-150,sNear(-590,392)],[TR0-30,SB+60],[sNear(-255,-143),PL]];return!c.some(q=>s>=q[0]&&s<q[1])},wet=s=>{const p=at(s);return rd(p.x,p.z)<38};
+ /* chevron boards on the outside of the sharp bends, as on real Italian roads */
+ for(let s=60,l=-99;s<PL-60;s+=3){const k=kapAt(s);if(Math.abs(k)<.021||s-l<45||narrow(s)>.4||wet(s))continue;l=s;for(let j=0;j<3;j++){const z=s+j*5,o=-Math.sign(k)*(hw(z)+1.5),p=at(z,o);B.r='st'+Math.floor(z/300);B.loc(p.x,p.y+.05,p.z,p.ry,()=>{B.cy('metal',0,0,0,.035,.035,1.0,6,'#8d9196');B.bx('solid',0,.72,.05,.98,.98,.03,'#5a5e63');const g=new THREE.PlaneGeometry(.96,.96);if(k<0)g.rotateZ(Math.PI);g.rotateY(Math.PI);g.type='sign';B.add('chev',g,new THREE.Matrix4().setPosition(0,1.21,0),'#ffffff',[1,1])})}}
  /* road surface */
  for(let s=8;s<PL-6;s+=30){const e=Math.min(s+30.4,PL-6),m=s+15,A=asp(m);B.r='st'+Math.floor(s/300);if(narrow(m)<.3&&!wet(m)){for(const q of[-1,1]){if(A)ribbon(B,'sam',s,e,q>0?4.38:-4.98,q>0?4.98:-4.38,.058,'#d8d2cc');ribbon(B,'solid',s,e,q*4.28-(q>0?.12:0),q*4.28+(q>0?0:.12),A?.066:.07,A?'#efe6d6':'#d8cec4')}}}
  let ls=0;for(let s=20;s<PL-20;s+=rr(6,12)){B.r='st'+Math.floor(s/300);const n=narrow(s),w=hw(s)-.9,A=asp(s),k=rr();if(wet(s)){if(k<.3)dec(B,2,s,rr(-3,3),2.4,2.4,rr(6));continue}
@@ -70,7 +73,7 @@ function details(B,sc){const asp=s=>{const c=[[0,sNear(118,10)],[SA-150,sNear(-5
  for(const[a,b,q]of[[sNear(65,-89),sNear(50,96),-1],[sNear(-605,-172)+20,sNear(-400,-150),1],[sNear(-815,-222)+20,sNear(-705,-195)-20,-1]])for(let s=a;s<b-5.4;s+=5.4){B.r='st'+Math.floor(s/300);const o=(x,y)=>q>0?[x,y]:[-y,-x];ribbon(B,'solid',s,s+5.4,...o(3.02,3.13),.068,'#2f62a8');ribbon(B,'solid',s,s+.11,...o(3.13,4.9),.068,'#2f62a8')}
  /* crossings with lights */
  const cross=[34,sNear(100,62),sNear(-60,108),sNear(-140,224)-8,sNear(-320,240),TR0-34,sNear(-690,-191),sNear(-520,-163),sNear(-330,-146),PL-58];for(const s of cross){B.r='st'+Math.floor(s/300);for(let o=-4;o<4.2;o+=.98)dec(B,11,s,o,.92,3.4);for(const q of[-1,1]){dec(B,11,s-q*3.1,q*2.2,.6,3.9,Math.PI/2,'#ffffff');const p=at(s-q*2.6,q*5.5);I.tl.add(p.x,p.y+.17,p.z,p.ry+(q>0?Math.PI:0),1)}}
- /* tram rails by the Colosseum */B.r='st0';for(const c of[-2.4,2.0])for(const q of[-.72,.72]){ribbon(B,'solid',9,sNear(118,10),c+q-.10,c+q+.10,.062,'#6a6474');ribbon(B,'solid',9,sNear(118,10),c+q-.035,c+q+.035,.069,'#d2ccd6')}
+ /* tram rails by the Colosseum */B.r='st0';for(const c of[-2.4,2.0])for(const q of[-.72,.72]){ribbon(B,'solid',9,sNear(118,10),c+q-.10,c+q+.09,.062,'#4a4846');ribbon(B,'solid',9,sNear(118,10),c+q-.035,c+q+.03,.069,'#a09c96')}
  /* turbo strips on the road */
  const bs=[[95,1.6],[330,-1.8],[505,1.8],[690,-1.5],[790,1.6],[SA+90,1.8],[SA+170,-1.6],[TR0-60,1.8],[TR0+90,-.6],[TR1-20,.7],[TR1+70,-1.5],[SB-150,1.6],[SB+90,1.5],[SB+200,-1.7],[SB+330,1.6],[SB+450,-1.6],[SB+570,1.6],[PL-190,-1.5],[PL-110,1.5]];for(const[s,o]of bs){BOOST.push([s,o]);B.r='st'+Math.floor(s/300);dec(B,7,s,o,1.9,2.3,0,'#ffffff',.09);dec(B,7,s+2.2,o,1.9,2.3,0,'#ffffff',.09)}
  gate(B,15,17);gate(B,SA-24,24);gate(B,SB-26,25);
@@ -78,7 +81,7 @@ function details(B,sc){const asp=s=>{const c=[[0,sNear(118,10)],[SA-150,sNear(-5
  gate(B,PL-32,18);
  /* green verges, hedges and railings: no more bare sand beside the road */
  const ver=(a,b,q,w=9,h=1)=>{for(let s=a;s<b;s+=60){const e=Math.min(b,s+60);B.r='vg'+Math.floor(s/240);strip(B,'lawn',s,e,q*8.05,q*(8.05+w),'#ffffff')}if(h)for(let s=a+1;s<b-1;s+=2.25){const p=at(s,q*8.75);if(!wet(s))I.hedge.add(p.x,gy(p.x,p.z),p.z,p.ry,1)}};
- ver(sNear(-118,130)+4,sNear(-140,224)+4,1,14,1);ver(sNear(-118,130)+4,sNear(-140,224),-1,9,0);ver(sNear(-175,250),sNear(-360,242),1,8);ver(sNear(-175,250),sNear(-330,241),-1,8,0);ver(sNear(-492,374)+6,sNear(-590,392),1,11);ver(sNear(-492,374)+6,sNear(-590,392),-1,11);ver(sNear(-255,-143),PL-88,1,11);ver(sNear(-230,-138),PL-88,-1,9);ver(sNear(-690,380),TR0-30,1,7,0);
+ ver(sNear(-118,130)+4,sNear(-140,224)+4,1,14,1);ver(sNear(-118,130)+4,sNear(-140,224),-1,9,0);ver(sNear(-175,250),sNear(-360,242),1,8);ver(sNear(-175,250),sNear(-330,241),-1,8,0);ver(sNear(-492,374)+6,sNear(-590,392),1,11);ver(sNear(-492,374)+6,sNear(-590,392),-1,11);ver(sNear(-255,-143),PL-88,1,11);ver(sNear(-230,-138),PL-88,-1,9);ver(sNear(-690,380),TR0-30,1,7,0);ver(sNear(114,24),sNear(56,94),1,8);for(let s=22;s<112;s+=30)strip(B,'lawn',s,s+30,-44,-10.6,'#ffffff');
  /* furniture */
  const side=(s,q,o=6.2)=>{const p=at(s,q*o);return[p.x,p.y+.17,p.z,p.ry+(q>0?-Math.PI/2:Math.PI/2)]};
  for(let s=26,i=0;s<PL-20;s+=rr(17,26),i++){if(wet(s)||wet(s+4)||narrow(s)>.2)continue;const q=i%2?1:-1,k=rr();if(k<.34)I.bin.add(...side(s,q,5.75),1);else if(k<.44)I.naso.add(...side(s,q,7.0),1);else if(k<.60)for(let j=0;j<5;j++)I.boll.add(...side(s+j*1.7,q,5.4),1);else if(k<.70){for(let j=0;j<4;j++){const a=side(s+j*.7,q,6.6);I.bike.add(a[0],a[1],a[2],a[3]+.25,1,1,1,C(pick(['#d8342c','#2a8f96','#f2c24a','#4a7eb0'])))}}else if(k<.76)I.stop.add(...side(s,q,6.9),1)}

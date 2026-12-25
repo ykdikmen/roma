@@ -16,13 +16,13 @@ const rx=z=>-640+20*Math.sin(z/130),rd=(x,z)=>Math.abs(x-rx(z));
 const GA={x:-486,z:292,ux:-.943,uz:-.332},gp=(a,b)=>({x:GA.x+GA.ux*a-GA.uz*b,z:GA.z+GA.uz*a+GA.ux*b});/* b>0 is to the right when facing the balcony */
 const gau=(x,z,cx,cz,r0,r1)=>1-sst(r0,r1,Math.hypot(x-cx,z-cz));
 function base(x,z){let h=0;h=Math.max(h,20*gau(x,z,-235,95,35,95)+0);h=Math.max(h,24*gau(x,z,-500,290,70,150));const dz=Math.max(0,Math.max(-190-z,z-60)),dx=Math.abs(x+905);h=Math.max(h,36*(1-sst(35,150,Math.hypot(dx,dz*1.1))));h=Math.max(h,9*gau(x,z,-325,-45,20,60));h+=(fb(x/600+9,z/600+9,8,3)-.5)*1.2;return h}
-const flats=[[0,0,100,0],[-540,290,60,25.5],[-878,-120,44,38],[-930,12,24,34],[-320,-92,46,.5],[-795,205,20,1]];
+const flats=[[0,0,100,0],[-540,290,60,25.5],[-878,-120,44,38],[-930,12,24,34],[-320,-92,46,.5],[-795,205,20,1],[-405,203,38,3]/* Piazza Bocca della Verità */];
 const TX0=-1260,TZ0=-780,TC=6,TW=252,TH=212;let HF;
 const parkK=(x,z)=>clamp(Math.max(gau(x,z,-205,-82,40,72),gau(x,z,-530,376,20,60)*.9,gau(x,z,-235,100,85,115),gau(x,z,-255,190,60,140)*(z>165&&z<232?1:0)+0,Math.abs(x+255)<125&&z>150&&z<236?1:0,gau(x,z,-505,290,95,135),1-sst(110,150,Math.hypot(Math.abs(x+905),Math.max(0,Math.max(-190-z,z-60))))));
 function makeTerrain(par){
  const n=(TW+1)*(TH+1);HF=new Float32Array(n);const D=new Float32Array(n).fill(99),Y=new Float32Array(n);
  for(const p of PS){const i0=Math.floor((p.x-TX0)/TC),j0=Math.floor((p.z-TZ0)/TC);for(let j=j0-6;j<=j0+7;j++)for(let i=i0-6;i<=i0+7;i++){if(i<0||j<0||i>TW||j>TH)continue;const d=Math.hypot(TX0+i*TC-p.x,TZ0+j*TC-p.z),k=j*(TW+1)+i;if(d<D[k]){D[k]=d;Y[k]=p.y}}}
- const g=new THREE.PlaneGeometry(TW*TC,TH*TC,TW,TH).rotateX(-Math.PI/2),P=g.attributes.position,uv=g.attributes.uv,aP=new Float32Array(n),col=new Float32Array(n*3),cu=C('#8a8076'),cg=C('#c3cf8c'),cd=C('#d8c49a'),cp=C('#8f867a'),q=new THREE.Color();
+ const g=new THREE.PlaneGeometry(TW*TC,TH*TC,TW,TH).rotateX(-Math.PI/2),P=g.attributes.position,uv=g.attributes.uv,aP=new Float32Array(n),col=new Float32Array(n*3),cu=C('#9a9288'),cg=C('#d6dcb4'),cd=C('#d9cba6'),cp=C('#8f8a82'),q=new THREE.Color();
  for(let j=0,k=0;j<=TH;j++)for(let i=0;i<=TW;i++,k++){const x=TX0+i*TC,z=TZ0+j*TC;let h=base(x,z);
   if(Math.abs(x+255)<140&&z>140&&z<245)h=lerp(h,-2.2,(1-sst(92,125,Math.abs(x+255)))*(1-sst(18,32,Math.abs(z-190))));
   for(const[a,b,r,y]of flats)h=lerp(h,y-.05,1-sst(r,r+22,Math.hypot(x-a,z-b)));
@@ -39,3 +39,5 @@ function gy(x,z){const u=(x-TX0)/TC,v=(z-TZ0)/TC,i=clamp(Math.floor(u),0,TW-1),j
 /* strip along the route between two lateral offsets */
 function ribbon(B,mat,s0,s1,o1,o2,dy,col='#ffffff',dy2=dy){const a=B.m[B.r+'|'+mat]||(B.m[B.r+'|'+mat]={mat,r:B.r,p:[],n:[],u:[],c:[],i:[]}),c=C(col),n=Math.max(1,Math.round((s1-s0)/1.5)),vert=o1===o2||(typeof o1=='function'&&dy!=dy2);
  for(let i=0;i<=n;i++){const s=lerp(s0,s1,i/n),f=o=>typeof o=='function'?o(s):o,b=a.p.length/3;for(const[o,y]of[[f(o1),dy],[f(o2),dy2]]){const p=at(s,o);a.p.push(p.x,p.y+y,p.z);if(vert)a.n.push(p.tz*(f(o1)>0?1:-1),.2,-p.tx*(f(o1)>0?1:-1));else a.n.push(0,1,0);a.u.push(o+(vert?y:0),s);a.c.push(c.r,c.g,c.b)}if(i<n){if(vert&&f(o1)<0)a.i.push(b,b+2,b+1,b+1,b+2,b+3);else a.i.push(b,b+1,b+2,b+1,b+3,b+2)}}}
+/* how sharply the route bends at s: positive turns right */
+const kapAt=s=>{const a=at(s-3),b=at(s+3);return Math.atan2(a.tx*b.tz-a.tz*b.tx,a.tx*b.tx+a.tz*b.tz)/6};
