@@ -419,7 +419,9 @@ above before considering it done.
   parked Vespas in four colours by a shader line that recolours only the red,
   `fence.glb` is the railing along Via di San Gregorio, `pigeon.glb` replaces
   the bird of `street.js` through `STREET.bird()` (its last 16 points are the
-  wings). `a/crk.webp` replaces cells 2 and 3 of the decal sheet
+  wings). `pine.glb` + `a/pine.webp` replace shape and needles of all `I.pine`
+  meshes in place (near, far and trunk; the painted pine stays if it fails to
+  load), `gate.glb` is one iron gate leaf, 1 m wide, hinge at x=0. `a/crk.webp` replaces cells 2 and 3 of the decal sheet
   (broken asphalt). Baked meshes have no vertex colours: `vertexColors:false`.
 - **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
   `SOC` only draws; `game.js` owns the state. Names go through `setNick()`
@@ -462,7 +464,13 @@ above before considering it done.
   can see (only those get windows); `trastevere(B)` adds the basilica, fountain
   and paving, `wall_(s,q)` finds the real house wall for anything hung on it. The
   ride's line stands twice: `RP` in `road.js` and `TL` in `bake.py`, keep them
-  equal and bake again after a change. The
+  equal and bake again after a change.  **River:** `bank(z)` gives the two banks, `rd(x,z)` is 27.5 at the wall, more on
+  land; use these, not `rx(z)`. The banks are 55 m apart in the compressed part and
+  open to the real 130 m at Ponte Palatino (`BANK`, knots on whole tens). There
+  `tiberIsland(B,sc)` builds the bridge, Ponte Rotto and Tiber Island with its two
+  old bridges. The island keeps its real outline (`REAL.i`, houses of kind `I`) but
+  is turned 25 degrees and 112 m of the long hospital are cut out (`im()` in
+  `bake.py`, which also prints the points used by hand). The
   rest of the loop has the real order of places but a compressed layout: up to
   the garden gate (`SA`), down to Piazza Bocca della Verità, Ponte Palatino
   (`PSU`), Lungotevere (`LU0/LU1`), Trastevere, the climb, the square of the
@@ -496,6 +504,9 @@ above before considering it done.
 - **Surfaces.** `a/p_*.webp` are baked from CC0 scans; `ptx()` loads them with
   a `?u=` query, so bump that number when a texture file changes. `wx(k,q)` in
   `makeMaterials()` adds rain streaks and stains from the wall's own texture.
+  `M.block` is the
+  limestone of river walls, piers and Ponte Rotto; `M.door` is one double door,
+  tinted, so give it uv 0..1.
   Shop fronts are `M.shop0`-`M.shop5` (bar, gelateria, trattoria, ...), one
   `Inst` each. `M.marbleW` is the clean marble of the Fontanone.
 - **The tour's red open Fiat 500** is `TRAF.jolly()`: the packed `BK.c500` cut

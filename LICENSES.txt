@@ -10,6 +10,10 @@ public/models/bench.glb: from "Realistic Park Bench | Game Environment Prop" by 
 public/models/weeds.glb: from "Undergrowth pack (lowpoly, game-ready)" by LOLIPOP (sketchfab.com/lolipop_1707), CC BY 4.0, regrouped
 public/models/px.glb: from "Vespa px125" by alban (sketchfab.com/alban), CC BY 4.0, simplified, number plate removed, recoloured in the game
 public/models/pigeon.glb: from "Pigeon" by kenchoo (sketchfab.com/kenchoo), CC BY 4.0, simplified, wings added
+public/models/pine.glb, a/pine.webp: from "Umbrella pine" by Alwoke (sketchfab.com/alwoke78), CC BY 4.0, simplified
+public/models/gate.glb: from "Door_ Doors" by adventurer (sketchfab.com/ahmagh2e), CC BY 4.0, simplified and recoloured
+a/p_doo.webp house doors: from "Door_Wooden_Old" by Mehdi Shahsavan (sketchfab.com/ahmagh2e), CC BY 4.0, turned into a small picture
+a/p_blk.webp river walls: from "Limestone Wall | Tile Texture" by CATholic (sketchfab.com/CATholic), CC BY 4.0, joints recoloured
 public/models/fence.glb: rebuilt with the surfaces of "Old Sidewalk" by GilbertoMartini (sketchfab.com/GilbertoMartini), CC BY 4.0
 a/p_*.webp wall, brick and stone surfaces: made from Poly Haven scans (CC0) by Rob Tuytel and Charlotte Baglioni; grass, gravel, roof and bark generated
 src/environment/real.js building outlines, trees and walls: (c) OpenStreetMap contributors, via Overture Maps Foundation, Open Database License (ODbL) 1.0, openstreetmap.org/copyright
