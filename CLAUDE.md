@@ -409,7 +409,8 @@ above before considering it done.
   patrol holds ~9 m behind you, and it ends by outrunning it, time, the
   narrow lanes (`lost`) or by stopping (`stop`). The siren is synthesised.
 - **Road surface.** The carriageway uses `M.asf` (asphalt) and `M.sam`
-  (sampietrini), built by `road()` in `core.js`; wheel tracks and gutter dirt
+  (sampietrini, straight rows of square basalt setts as in the owner's videos,
+  baked from a CC BY model; `M.cobble` shares it), built by `road()` in `core.js`; wheel tracks and gutter dirt
   come from the ribbon's metric uv, so only use them with `ribbon()`.
 - **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
   `SOC` only draws; `game.js` owns the state. Names go through `setNick()`
