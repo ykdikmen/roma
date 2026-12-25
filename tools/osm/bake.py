@@ -115,6 +115,42 @@ for r in rd('land'):
         p=(r['g'].x+DX,r['g'].y+DZ);e=shapely.Point(p)
         if p[0]<-712 and p[1]>243 and 4.6<e.distance(TL)<60 and not any(o['g'].contains(e) for o in tr):TT.append(p)
 T+=TT;print('trees there',len(TT));out+=tr
+# Tiber Island: its real quay and houses, turned 25 degrees to lie along the game's river; IC metres are taken out of the long hospital
+TH=math.radians(25);PV=(-1067,122);PG=(-583,203);TA=(-1080,58);UA=(-.87,-.493);IC=(150,262)
+def im(p,c=True):
+    x,z=p
+    if c:
+        t=(x-TA[0])*UA[0]+(z-TA[1])*UA[1];q=min(max(t-IC[0],0),IC[1]-IC[0]);x-=UA[0]*q;z-=UA[1]*q
+    x-=PV[0];z-=PV[1];return(PG[0]+x*math.cos(TH)-z*math.sin(TH),PG[1]+x*math.sin(TH)+z*math.cos(TH))
+isl=[q for r in rd('land') if r['n']=='Isola Tiberina' for q in polys(r['g'])][0].intersection(shapely.box(-1352,-200,-1000,200))
+QY=shapely.Polygon([im(p) for p in isl.exterior.coords]).buffer(0).simplify(1);QY=max(polys(QY),key=lambda q:q.area);ib=[]
+for b in rd('b'):
+    for q in polys(b['g']):
+        if not isl.buffer(3).contains(q.centroid) or q.area<25 or b['class']=='roof':continue
+        p=shapely.Polygon([im(c) for c in q.exterior.coords]).buffer(0).simplify(.6)
+        for g in polys(p):
+            if g.area<20:continue
+            P=list(g.exterior.coords)[:-1];P=P if g.exterior.is_ccw else P[::-1]
+            n=b['n'];h=23 if 'Caetani' in n else 15 if 'Fatebene' in n or 'Calibita' in n else 14 if 'Bartolomeo' in n else 12 if 'Oratorio' in n else 8.5
+            ib.append(dict(g=g,P=P,h=h,k='I',n=n))
+PLT=shapely.unary_union([o['g'] for o in ib]+[shapely.Polygon([im(c) for c in [(-1207,-55),(-1162,-28),(-1176,-8),(-1200,-20),(-1236,-24),(-1262,-40),(-1215,-62)]]).buffer(0)]).buffer(4,join_style='mitre').buffer(-1.5).intersection(QY.buffer(-1.5)).simplify(1);PLT=max(polys(PLT),key=lambda q:q.area)
+EY=[(-505-i*8,198+i*.53) for i in range(19)]+[(-684,240),(-686,280)]
+for o in ib:
+    v=''
+    for i,p in enumerate(o['P']):
+        q=o['P'][(i+1)%len(o['P'])];l=math.dist(p,q);n=((q[1]-p[1])/l,-(q[0]-p[0])/l);k=0
+        for t in(.25,.75):
+            m=(p[0]+(q[0]-p[0])*t+n[0]*.7,p[1]+(q[1]-p[1])*t+n[1]*.7)
+            for e in EY:
+                D=(e[0]-m[0],e[1]-m[1])
+                if k or D[0]*n[0]+D[1]*n[1]<=.1*math.hypot(*D):continue
+                r=shapely.LineString([m,e]);k=not any(w['h']>=o['h']-1 and w['g'].buffer(-.4).intersects(r) for w in ib)
+        v+='1' if k else '0'
+    V.append(v)
+out+=ib;ring=lambda g:(lambda c:c if g.exterior.is_ccw else c[::-1])(list(g.exterior.coords)[:-1])
+print('island',len(ib),round(QY.area),[round(v) for v in QY.bounds],[(o['n'][:14],[round(x) for x in o['g'].centroid.coords[0]]) for o in ib if o['n']])
+PT={k:[round(v,1) for v in im(p)] for k,p in dict(cestW=(-1243,54),cestE=(-1221,-22),fabW=(-1178,-73),fabE=(-1134,-123),camp=(-1158.5,-22),front=(-1171,-19.5),weirA=(-1192,24),weirB=(-1168,68)).items()};print(PT)
 f=lambda P:[round(v*10) for p in P for v in p]
-js="/* Real streets: building outlines, trees and walls between the Colosseum and the Circus Maximus (b, t, w) and in Trastevere (kinds t and C in b, with v: which of their walls can be seen from the ride), baked from OpenStreetMap data (Overture Maps, ODbL). Decimetres in the game's own frame; the middle of long straights is cut out. Not hand-edited. */\nconst REAL={b:"+json.dumps([[o['k'],round(o['h'],1),*f(o['P'])] for o in out],separators=(',',':'))+",\nv:"+json.dumps(V,separators=(',',':'))+",\nt:"+json.dumps(f(T),separators=(',',':'))+",\nw:"+json.dumps([f(p) for p in W],separators=(',',':'))+"};\n"
+js="/* Real streets: building outlines, trees and walls between the Colosseum and the Circus Maximus (b, t, w) and in Trastevere (kinds t and C in b, with v: which of their walls can be seen from the ride) and of Tiber Island (kind I, also with v; i: quay and platform), baked from OpenStreetMap data (Overture Maps, ODbL). Decimetres in the game's own frame; the middle of long straights is cut out. Not hand-edited. */\nconst REAL={b:"+json.dumps([[o['k'],round(o['h'],1),*f(o['P'])] for o in out],separators=(',',':'))+",\nv:"+json.dumps(V,separators=(',',':'))+",\nt:"+json.dumps(f(T),separators=(',',':'))+",\nw:"+json.dumps([f(p) for p in W],separators=(',',':'))+",\ni:"+json.dumps([f(ring(QY)),f(ring(PLT))],separators=(',',':'))+"};\n"
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/environment/real.js'),'w').write(js);print('bytes',len(js))
+IB=ib

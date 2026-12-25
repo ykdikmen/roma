@@ -462,7 +462,13 @@ above before considering it done.
   can see (only those get windows); `trastevere(B)` adds the basilica, fountain
   and paving, `wall_(s,q)` finds the real house wall for anything hung on it. The
   ride's line stands twice: `RP` in `road.js` and `TL` in `bake.py`, keep them
-  equal and bake again after a change. The
+  equal and bake again after a change.  **River:** `bank(z)` gives the two banks, `rd(x,z)` is 27.5 at the wall, more on
+  land; use these, not `rx(z)`. The banks are 55 m apart in the compressed part and
+  open to the real 130 m at Ponte Palatino (`BANK`, knots on whole tens). There
+  `tiberIsland(B,sc)` builds the bridge, Ponte Rotto and Tiber Island with its two
+  old bridges. The island keeps its real outline (`REAL.i`, houses of kind `I`) but
+  is turned 25 degrees and 112 m of the long hospital are cut out (`im()` in
+  `bake.py`, which also prints the points used by hand). The
   rest of the loop has the real order of places but a compressed layout: up to
   the garden gate (`SA`), down to Piazza Bocca della Verità, Ponte Palatino
   (`PSU`), Lungotevere (`LU0/LU1`), Trastevere, the climb, the square of the
