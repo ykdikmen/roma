@@ -423,6 +423,23 @@ above before considering it done.
   meshes in place (near, far and trunk; the painted pine stays if it fails to
   load), `gate.glb` is one iron gate leaf, 1 m wide, hinge at x=0. `a/crk.webp` replaces cells 2 and 3 of the decal sheet
   (broken asphalt). Baked meshes have no vertex colours: `vertexColors:false`.
+  `fiat.glb` holds three old Fiat 500s (one a pick-up); every third parking bay
+  leaves its place in `FIAT` for them (empty bay if the file fails). Pictures
+  loaded there too: `a/leaf.webp` (laurel; replaces the map of `M.leaf` and,
+  with a new shape, all `hedge` meshes), `a/grass.webp`, `a/rose.webp` (four
+  cells: three roses, one garden flower; crossed cards in the Roseto between
+  Circo Massimo and the Aventine, and in the orange garden), `a/segn.webp`
+  (four signs, kept off the bridges) and `a/menu.webp` (`STREET.board()`).
+  `M.rub` is the rubble core seen at the broken ends of Ponte Rotto.
+- **Passers-by (`pglb()` in `people.js`, `latePeople()` in `game.js`).**
+  `people.glb` holds nine realistic people `n0`-`n8`, one mesh each (near
+  triangles first, then far: `userData.n`), one shared 1536x1536 picture. `n0`-
+  `n5` carry the game's 22 bones and were turned offline into the bind pose of
+  `c1`/`c4`, so all clips fit; `n6`-`n8` have no bones and only stand. They load
+  after the city: every third place of `NPC` waits for them in `LATE`, and
+  `n0`-`n5` join `pedPool`. Two are scans of real people: their faces are
+  softened on purpose, keep it so. Ready Player Me avatars (`Wolf3D_*`
+  materials) are non-commercial whatever the download page says: don't use.
 - **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
   `SOC` only draws; `game.js` owns the state. Names go through `setNick()`
   (any `<input data-nm="1|2|3">`), `nameOf(p)` works for you, local players,

@@ -44,7 +44,7 @@ function realTown(B){let vi=0;
  /* Porta Capena: the park on the outside of the bend */
  for(let i=0;i<60;i++){const x=rr(20,170),z=rr(370,590);if(realK(x,z)>.6&&free(x,z,1)&&!inHole(x,z))I[i%4?'pine':'cyp'].add(x,gy(x,z)-.1,z,i,rr(.85,1.3))}
  /* the city rose garden */
- for(let r=0;r<7;r++)for(let i=0;i<17;i++){const p=vp(258+i*5,-17-r*5.4);if(free(p.x,p.z,-3))(i%3==r%3?I.flowerR:i%5==1?I.flower:I.bush).add(p.x,gy(p.x,p.z)+.25,p.z,r+i,.7+(i*7+r)%4*.1)}
+ 
  /* the Meta Sudans, a ring in the ground between the Arch and the Colosseum */
  B.r='col';B.cy('brick',159,0,-62,8,8,.14,40,'#e0c4a0');B.cy('pave',159,.02,-62,6.9,6.9,.15,40,'#efe6d8');B.cy('brick',159,.02,-62,2.6,2.6,.3,28,'#d8b890')}
 /* the square of the Fontanone, after the owner's own tour videos and the real plan: setts from the basin to a white balustrade over the city, the red house with its pale quoins, palms below the wall, a hedge on the way up */
@@ -91,8 +91,8 @@ function tiberIsland(B,sc){const T='#e2d0ac',L_='#efe2c6',W0=-11;
   for(let y=0;y<2;y++)B.bx('metal',0,Y-1.6-y*2,0,W,.16,.4,G);
   for(const x of[-46,-15.4,15.4,46]){B.bx('block',x,W0,0,4,Y-4-W0,15,'#ecdcbc');B.bx('stone',x,Y-4.4,0,5,.5,16.4,L_);for(const s of[-1,1]){B.cy('block',x,W0,s*7.6,2,2.3,Y-4.6-W0,14,T);B.cy('stone',x,Y-4.7,s*7.6,.3,2.2,1,14,L_)}}for(const s of[-1,1])B.bx('block',s*70,W0,0,10,Y-.6-W0,14.6,T)})}
  /* Ponte Rotto */B.r='isl';B.loc(-579,1.5,176.5,-.12,()=>{const y0=W0,c='#ecd8b2';B.aw('block',0,y0,0,27,13.4,8.4,[[0,17,11.4]],c,0,22);B.bx('stone',0,2.1,0,27.6,.5,9.2,'#e4d2ac');for(const s of[-1,1]){B.cy('block',s*11,y0,4,2.2,2.6,8.4,8,'#cdb48a');B.cy('block',s*11,y0,-4,2.2,2.6,8.4,8,'#cdb48a');for(const e of[-1,1]){B.aw('stone',s*11,-1.7,e*4.26,3.3,3.5,.3,[[0,1.7,2.8]],'#e0cca4',0,8);B.bx('solid',s*11,-1.7,e*4.2,1.7,2.5,.2,'#4a3c2c');/* the winged dragons of 1575 */B.sp('stone',s*6.2,.7,e*4.3,1.05,.5,.16,'#efe0bf',10);B.sp('stone',s*7.4,1.05,e*4.3,.36,.34,.16,'#efe0bf',8)}
-   for(let i=0;i<4;i++)B.bx('block',s*(13.2+i*.7),y0,(i-1.5)*1.9,2.6,9.5-i*1.7+(i%2)*1.6,2.1,'#c6ac82',i*.3)}
-  for(const[x,z,h]of[[-11,2,1.3],[-9,-2.6,.8],[10.5,1.4,1.1],[12,-2,1.7],[3,3.6,.6]])B.bx('block',x,2.5,z,1.9,h,1.6,'#ccb48a',x);for(let i=0;i<22;i++){const x=(i-10.5)*1.22,z=Math.sin(i*2.3)*3.1;put(i%4?I.grass:I.bush,B,mx4(x,2.55,z,i,0,i%4?1.5:.8))}for(const[x,z]of[[-8,4.5],[5,4.5],[9.5,-4.5]])put(I.ivy,B,mx4(x,1.6,z,z>0?0:Math.PI,0,1.5))});
+   /* where it broke off, the rubble core of the Roman masons shows */for(let i=0;i<4;i++)B.bx('rub',s*(13.2+i*.7),y0,(i-1.5)*1.9,2.6,9.5-i*1.7+(i%2)*1.6,2.1,'#f2e2c8',i*.3)}
+  for(const[x,z,h]of[[-11,2,1.3],[-9,-2.6,.8],[10.5,1.4,1.1],[12,-2,1.7],[3,3.6,.6]])B.bx('rub',x,2.5,z,1.9,h,1.6,'#f2e2c8',x);for(let i=0;i<22;i++){const x=(i-10.5)*1.22,z=Math.sin(i*2.3)*3.1;put(i%4?I.grass:I.bush,B,mx4(x,2.55,z,i,0,i%4?1.5:.8))}for(const[x,z]of[[-8,4.5],[5,4.5],[9.5,-4.5]])put(I.ivy,B,mx4(x,1.6,z,z>0?0:Math.PI,0,1.5))});
  /* the island: a low travertine quay all round, and the old town on its wall above */
  const poly=(P,y0,y1,m,mt,c,ct)=>{const s=new THREE.Shape(P.map(p=>new THREE.Vector2(p[0]+620,-p[1])));B.add(mt,new THREE.ShapeGeometry(s).rotateX(-Math.PI/2),mx4(-620,y1,0,0),ct);P.forEach((p,i)=>{const q=P[(i+1)%P.length],l=Math.hypot(q[0]-p[0],q[1]-p[1]);B.bx(m,(p[0]+q[0])/2,y0,(p[1]+q[1])/2,l+.35,y1-y0+.02,.5,c,Math.atan2(q[1]-p[1],-(q[0]-p[0])))})};
  const[Q,H]=REAL.i.map(a=>Array.from({length:a.length/2},(_,i)=>[a[i*2]/10,a[i*2+1]/10]));poly(Q,W0,-4.3,'block','pave','#d6c6a2','#e6dac0');poly(H,-4.4,1.5,'block','cobble','#d2bc94','#e8e2d8');
