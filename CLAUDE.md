@@ -93,6 +93,7 @@ actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade,
 src/entities/BikePhysics.js  NEW: the suspension-pitch visual add-on (nose dips/lifts under braking/acceleration) — see below
 src/entities/Traffic.js     Carabinieri patrols (livery shader, lamps, siren, chase), the city bus and the Ape (public/models/*.glb) — see below
 src/multiplayer/Social.js   drawing for playing together: live standings, name tags, map dots, reactions, gelato-on-screen, podium, souvenir — see below
+src/ui/Powers.js            the power icons, the coin on the road and the slots on the screen (only draws) — see "Riding screen..." below
 net.js               the standalone (outside claude.ai) multiplayer transport: public MQTT relays, same API as the in-Claude room
 game.js              the orchestrator: renderer/scene setup, driving physics, UI/DOM wiring, input, scoring, cinematics,
                      multiplayer glue, audio mixing, screenshot/video capture, boot() sequencing — the biggest file by far
@@ -424,9 +425,31 @@ above before considering it done.
   the finishing order. Reactions are a fixed list (`SOC.EMO`) sent as an index
   into `WORDS_`: append to that array, never reorder it, and keep it a fixed
   list - the open room is full of strangers, so no free-text chat.
-- **Attacks.** Kick, oil, `lob()` (gelato, 2 points, can be dodged), `tip()`
-  (Carabinieri on the leader, 8 points; `o.tg` on the patrol car is the rider
-  it is after), horn (`startle()`). Online each is a counter in the sender's
+- **Riding screen and controls (`src/ui/Powers.js` + `game.js`).** The game is
+  mostly played on **iPhones in Safari**: check every change at 393x659 and
+  375x553 (Safari's bars take the rest), in landscape, and with notch insets.
+  The screen is deliberately almost empty, after the racing game Blur: place
+  top left (`#rac`, only the riders next to you in `#pts`), powers (`#pw`),
+  speed. Don't add permanent buttons; rare things go into the `···` drawer
+  (`more_`, built by `ctl()`), the photo button only shows up near a landmark.
+  `opt.full` brings back map and full list (`body.slim` is its absence).
+  **Powers:** each human holds up to three in `p.pw` (letters `o g e c`: oil,
+  gelato, espresso, Carabinieri), `pw[0]` is in hand. `use(p)` fires it, and
+  kicks instead when `beside(p)`; `swap(p)` turns to the next. Coins stand on
+  `TIN`, `pkOf(i)` says which kind (only espresso when nobody else rides).
+  Rivals (`p.ai`) have only `p.oil`; always go through `has()`/`spend()`.
+  **Steering:** `steer()`. On phones the gas is automatic and a finger moves
+  `K.gl`, the wanted place across the road in metres; the Vespa goes there and
+  stays (no lanes). `opt.str` = 1 gives ◀ ▶ buttons, `opt.ag` automatic gas on
+  a computer. Keys: Space use, Q next power, Shift turbo (shared keyboard:
+  M/N, E/R, O/P). Tests can set `__g.K.gl`, `__g.Me.pw` and call `__g.use()`.
+- **iPhone specifics.** No Fullscreen API: `manifest.webmanifest` and the
+  `apple-*` metas make "Add to Home Screen" open full screen. Sound may only
+  restart on `touchend`. `touchstart` is cancelled on the canvas while riding
+  (edge swipe back). `Q0` is 1 on iOS, `tune()` steps down when needed.
+- **Attacks.** Kick, oil, `lob()` (gelato, can be dodged), `tip()`
+  (Carabinieri on the leader; `o.tg` on the patrol car is the rider
+  it is after), horn (`startle()`). Oil, gelato and Carabinieri cost a power, not points. Online each is a counter in the sender's
   presence (`a:[n,kind,peer,o]`); the *target's* machine decides whether it
   hit and answers with `ak:[n,peer,kind]`, which pays the attacker.
   `company()` holds the slipstream, side-by-side and high-five rewards.
