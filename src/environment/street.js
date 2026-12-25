@@ -41,4 +41,6 @@ const STREET=(()=>{const FL=[],KN=[],POOL={},AL=[],R_=Math.random;let sc,H={},bi
   /* parked cars complain when you brush past */
   if(on&&t-last>5){const p=riders[0];if(p.vel>20||p.wb>.5){const h=at(p.S,p.O);for(const q of PC){const e=q[0].elements,dx=e[12]-h.x,dz=e[14]-h.z;if(dx*dx+dz*dz<7.5&&!q.al){q.al=1;last=t;const a=AL.find(a=>a.t<=0);if(a){a.t=4.2;[[1.75],[-1.75]].forEach(([z],i)=>a.L[i].position.set(0,.62,z).applyMatrix4(q[0]));H.play('s_alarm',.8,1,{x:e[12],y:e[13],z:e[14]});H.alarm()}break}}}}
   for(const a of AL){if(a.t>0)a.t-=d;const v=a.t>0&&Math.sin(a.t*11)>0;a.L.forEach(s=>s.visible=v)}}
- return{init,tick,reset,KN,FL}})();
+ /* the scanned pigeon: the last 16 points are its wings, tucked away while it walks */
+ function bird(G,map){const N=G.attributes.position.count,w=new Float32Array(N);for(let i=N-16;i<N;i++)w[i]=G.attributes.position.getX(i);G.setAttribute('wg',new THREE.BufferAttribute(w,1));G.setAttribute('fp',bfp);bm.geometry=G;bm.material=film({map,vertexColors:false,side:THREE.DoubleSide},{rim:.25,wrap:.4,vp:'attribute float wg;attribute vec2 fp;',vb:'if(abs(wg)>.001){transformed=mix(vec3(0.,.13,0.),transformed,fp.x);transformed.x*=.8;transformed.y+=abs(wg)*fp.x*sin(uT*38.+fp.y)*1.1;}'});for(let i=0;i<birds.length;i++)bm.setColorAt(i,new THREE.Color().setScalar(.85+R_()*.5));bm.instanceColor.needsUpdate=true}
+ return{init,tick,reset,bird,KN,FL}})();

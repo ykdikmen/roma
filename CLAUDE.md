@@ -415,7 +415,11 @@ above before considering it done.
 - **Late scenery (`lateScenery()` in `EnvironmentSpawner.js`).** `bench.glb`
   swaps shape and material of the `I.bench` meshes in place, `weeds.glb` (three
   clumps) goes along kerbs and wall feet; both load after the city is playable
-  and may be missing. `a/crk.webp` replaces cells 2 and 3 of the decal sheet
+  and may be missing. `px.glb` (scanned PX 125, number plate painted out) gives
+  parked Vespas in four colours by a shader line that recolours only the red,
+  `fence.glb` is the railing along Via di San Gregorio, `pigeon.glb` replaces
+  the bird of `street.js` through `STREET.bird()` (its last 16 points are the
+  wings). `a/crk.webp` replaces cells 2 and 3 of the decal sheet
   (broken asphalt). Baked meshes have no vertex colours: `vertexColors:false`.
 - **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
   `SOC` only draws; `game.js` owns the state. Names go through `setNick()`

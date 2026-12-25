@@ -35,11 +35,21 @@ function* spawnStreetLife(B,sc){
   for(let i=0;i<7;i++){const a=-.8+i*.27;if(i==3)continue;I['umb'+i%2].add(-882+Math.cos(a)*27,38,-120+Math.sin(a)*27,0,1);I.tab.add(-882+Math.cos(a)*27+.7,38,-120+Math.sin(a)*27,0,1);I.cha.add(-882+Math.cos(a)*27+.7,38,-120+Math.sin(a)*27-.6,0,1);I.cha.add(-882+Math.cos(a)*27+.7,38,-120+Math.sin(a)*27+.6,3.14,1)}
  }
 }
-/* baked models that arrive after the city is playable: the real park bench takes the place of the boxy ones (same meshes, new shape and material), and weeds grow along the kerbs and wall feet. Nothing waits for them, and without them the old look stays. */
-async function lateScenery(sc){const[be,we]=await Promise.all([ASSET.glb('public/models/bench.glb'),ASSET.glb('public/models/weeds.glb')]),n=sc.children.length;
+/* baked models that arrive after the city is playable: the real park bench takes the place of the boxy ones (same meshes, new shape and material), weeds grow along the kerbs and wall feet, scanned PX Vespas stand on the pavements, a railing runs along the parks and the pigeons get real feathers. Nothing waits for them, and without them the old look stays. */
+async function lateScenery(sc){const[be,we,vx,fe,pi]=await Promise.all(['bench','weeds','px','fence','pigeon'].map(k=>ASSET.glb('public/models/'+k+'.glb'))),n=sc.children.length,one=g=>{let r=null;g&&g.traverse(q=>{if(q.isMesh)r=q});return r};
  be&&be.traverse(q=>{if(!q.isMesh)return;const m=film({map:q.material.map,vertexColors:false});for(const o of sc.children)if(o.name=='bench'){const s=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=q.geometry.clone();o.geometry.boundingSphere=s;o.material=m}});
  if(we){let sd=11;const r=(a,b)=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return a+(b-a)*sd/4294967296},G=[],K=[0,1,2].map(()=>new Inst(120,48));let mp;we.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});
   const m=film({map:mp,vertexColors:false,alphaTest:.45,side:THREE.DoubleSide},{wrap:.5}),put=(s,o,z)=>{const p=at(s,o),y=narrow(s)>.3?p.y+.06:p.y+.16;K[Math.floor(r(0,2.999))].add(p.x,y,p.z,r(0,6.28),z)};
   for(let s=14;s<PL-14;s+=r(1.2,5)){const q=r(0,1)<.5?-1:1,c=at(s);if(rd(c.x,c.z)<38||s>CV&&s<PL-120&&r(0,1)<.6)continue;const N=narrow(s);if(N>.05&&N<.95)continue;if(N>.5)put(s,q*(hw(s)+r(.02,.12)),r(.4,.7));else put(s,q*(r(0,1)<.45?5+r(.03,.12):7.85+r(0,.12)),r(.5,.95))}
   K.forEach((k,i)=>{k.n='weed';k.build(sc,G[i],m,false)})}
+ {const q=one(pi);q&&STREET.bird(q.geometry,q.material.map)}
+ {const q=one(fe);if(q){const K=new Inst(160,260),w=(a,b,o)=>{for(let s=a;s<b;s+=3){const p=at(s,o),e=at(s+3,o);if(inHole(p.x,p.z)||inHole(e.x,e.z))continue;K.add(p.x,Math.min(gy(p.x,p.z),gy(e.x,e.z)),p.z,Math.atan2(e.x-p.x,e.z-p.z),1,1,Math.hypot(e.x-p.x,e.z-p.z)/3)}};
+  w(SG0+8,SG1-8,-8.6);K.n='fence';K.build(sc,q.geometry,film({map:q.material.map,vertexColors:false}))}}
+ /* one scan, four paints: only what is red in the picture takes the new colour */
+ {const q=one(vx);if(q){const full=[];for(const k of['bin','naso','boll','bike','kio','stop','bench','lampP','sign','tl','cat'])for(const c in I[k].k)for(const[m]of I[k].k[c])full.push([m.elements[12],m.elements[14],k=='kio'||k=='stop'?3:1.1]);
+  const K=['','.62,.56,.42','.10,.23,.22','.05,.10,.24'].map(c=>[new Inst(200,120),film({map:q.material.map,vertexColors:false},{gloss:.25,rim:.15,fc:c&&`{vec3 c_=diffuseColor.rgb;float r_=smoothstep(.45,.8,(c_.r-max(c_.g,c_.b))/(c_.r+.02))*smoothstep(.03,.12,c_.r);diffuseColor.rgb=mix(c_,vec3(${c})*(c_.r*1.9+.05),r_);}`})]);const D=new Bld();
+  const busy=[62,PL-44,sNear(-903,10)+5,E_(30,-100),E_(-15,109),SB+110];
+  for(let s=70,i=0;s<PL-30;s+=62,i++){const c=at(s);if(narrow(s)>.05||rd(c.x,c.z)<44||busy.some(b=>Math.abs(b-s)<12)||s>SA-40&&s<SA+24)continue;for(let j=0;j<2+i%3;j++){const g=i%2?1:-1,z=s+j*1.05,p=at(z,g*6.05);if(full.some(f=>Math.hypot(f[0]-p.x,f[1]-p.z)<f[2]+.35))continue;K[(i*3+j*j+(j>>1))%4][0].add(p.x,p.y+.17,p.z,p.ry-g*(1.95+Math.sin(z*7)*.08),1);D.r='px'+Math.floor(s/300);dec(D,15,z,g*6.05,.95,2.3,g*1.95,'#ffffff',.18);dec(D,15,z,g*6.05,.6,2.0,g*1.95,'#ffffff',.182)}}
+  sc.add(D.group(false));
+  K.forEach(([k,m])=>{k.n='px';k.build(sc,q.geometry,m)})}}
  SHADE.fix(sc.children.slice(n))}
