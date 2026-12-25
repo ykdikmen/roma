@@ -419,7 +419,9 @@ above before considering it done.
   parked Vespas in four colours by a shader line that recolours only the red,
   `fence.glb` is the railing along Via di San Gregorio, `pigeon.glb` replaces
   the bird of `street.js` through `STREET.bird()` (its last 16 points are the
-  wings). `a/crk.webp` replaces cells 2 and 3 of the decal sheet
+  wings). `pine.glb` + `a/pine.webp` replace shape and needles of all `I.pine`
+  meshes in place (near, far and trunk; the painted pine stays if it fails to
+  load), `gate.glb` is one iron gate leaf, 1 m wide, hinge at x=0. `a/crk.webp` replaces cells 2 and 3 of the decal sheet
   (broken asphalt). Baked meshes have no vertex colours: `vertexColors:false`.
 - **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
   `SOC` only draws; `game.js` owns the state. Names go through `setNick()`
@@ -502,6 +504,9 @@ above before considering it done.
 - **Surfaces.** `a/p_*.webp` are baked from CC0 scans; `ptx()` loads them with
   a `?u=` query, so bump that number when a texture file changes. `wx(k,q)` in
   `makeMaterials()` adds rain streaks and stains from the wall's own texture.
+  `M.block` is the
+  limestone of river walls, piers and Ponte Rotto; `M.door` is one double door,
+  tinted, so give it uv 0..1.
   Shop fronts are `M.shop0`-`M.shop5` (bar, gelateria, trattoria, ...), one
   `Inst` each. `M.marbleW` is the clean marble of the Fontanone.
 - **The tour's red open Fiat 500** is `TRAF.jolly()`: the packed `BK.c500` cut

@@ -38,12 +38,19 @@ function* spawnStreetLife(B,sc){
  }
 }
 /* baked models that arrive after the city is playable: the real park bench takes the place of the boxy ones (same meshes, new shape and material), weeds grow along the kerbs and wall feet, scanned PX Vespas stand on the pavements, a railing runs along the parks and the pigeons get real feathers. Nothing waits for them, and without them the old look stays. */
-async function lateScenery(sc){const[be,we,vx,fe,pi]=await Promise.all(['bench','weeds','px','fence','pigeon'].map(k=>ASSET.glb('public/models/'+k+'.glb'))),n=sc.children.length,one=g=>{let r=null;g&&g.traverse(q=>{if(q.isMesh)r=q});return r};
+async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga]=await Promise.all(['bench','weeds','px','fence','pigeon','pine','gate'].map(k=>ASSET.glb('public/models/'+k+'.glb'))),n=sc.children.length,one=g=>{let r=null;g&&g.traverse(q=>{if(q.isMesh)r=q});return r};
  be&&be.traverse(q=>{if(!q.isMesh)return;const m=film({map:q.material.map,vertexColors:false});for(const o of sc.children)if(o.name=='bench'){const s=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=q.geometry.clone();o.geometry.boundingSphere=s;o.material=m}});
  if(we){let sd=11;const r=(a,b)=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return a+(b-a)*sd/4294967296},G=[],K=[0,1,2].map(()=>new Inst(120,48));let mp;we.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});
   const m=film({map:mp,vertexColors:false,alphaTest:.45,side:THREE.DoubleSide},{wrap:.5}),put=(s,o,z)=>{const p=at(s,o),y=narrow(s)>.3?p.y+.06:p.y+.16;K[Math.floor(r(0,2.999))].add(p.x,y,p.z,r(0,6.28),z)};
   for(let s=14;s<PL-14;s+=r(1.2,5)){const q=r(0,1)<.5?-1:1,c=at(s);if(rd(c.x,c.z)<38||s>CV&&s<PL-120&&r(0,1)<.6)continue;const N=narrow(s);if(N>.05&&N<.95)continue;if(N>.5)put(s,q*(hw(s)+r(.02,.12)),r(.4,.7));else put(s,q*(r(0,1)<.45?5+r(.03,.12):7.85+r(0,.12)),r(.5,.95))}
   K.forEach((k,i)=>{k.n='weed';k.build(sc,G[i],m,false)})}
+ /* the real umbrella pine takes the place of the painted one: same spots, its own trunk, needles from its own twig */
+ if(pn){const g={};pn.traverse(q=>{if(q.isMesh)g[q.name]=q.geometry});const mp=await new Promise(r=>new THREE.TextureLoader().load('a/pine.webp',r,undefined,()=>r(null)));
+  if(mp&&g.trunk&&g.near&&g.far){mp.encoding=THREE.sRGBEncoding;mp.flipY=true;mp.anisotropy=4;for(const k in g){const P=g[k].attributes.position,N=g[k].attributes.normal,c=[];for(let i=0;i<P.count;i++){const y=P.getY(i);if(k=='trunk')c.push(...(y>6?[.86,.68,.56]:[.80,.70,.62]));else{const v=lerp(.52,1.12,sst(8.6,11.9,y)*.6+sst(-.6,.9,N.getY(i))*.4);c.push(v*lerp(.84,1.05,v),v,v*.95)}}g[k].setAttribute('color',new THREE.Float32BufferAttribute(c,3))}
+   M.needle.map=mp;for(const o of sc.children)if(o.name=='pine'||o.name=='pineL'){const q=o.material==M.bark?g.trunk:o.name=='pineL'?g.far:g.near,s=o.geometry.boundingSphere,n=new THREE.BufferGeometry();n.index=q.index;n.attributes=q.attributes;n.boundingSphere=s;o.geometry.dispose();o.geometry=n}SHADE.redo()}}
+ /* wrought iron gates: shut in Vignola's portal under the Palatine, open at the Orange Garden */
+ {const q=one(ga);if(q){const K=new Inst(160,190),leaf=(x,y,z,ry,w,h)=>K.add(x,y,z,ry,w,h/1.662,w);const s=sNear(98,133),p=at(s,14),a=p.ry-Math.PI/2,y=gy(p.x,p.z)+.02;for(const e of[-1,1])leaf(p.x+Math.cos(a)*1.8*e,y,p.z-Math.sin(a)*1.8*e,a+(e>0?Math.PI:0),1.8,3.5);
+  for(const b of[-3.45,3.45]){const p=gp(6.3,b);leaf(p.x,25.55,p.z,-Math.atan2(GA.uz,GA.ux),3,4.6)}K.n='gate';K.build(sc,q.geometry,film({color:'#1d201f',vertexColors:false},{gloss:.1}))}}
  {const q=one(pi);q&&STREET.bird(q.geometry,q.material.map)}
  {const q=one(fe);if(q){const K=new Inst(160,260),w=(a,b,o)=>{for(let s=a;s<b;s+=3){const p=at(s,o),e=at(s+3,o);if(inHole(p.x,p.z)||inHole(e.x,e.z))continue;K.add(p.x,Math.min(gy(p.x,p.z),gy(e.x,e.z)),p.z,Math.atan2(e.x-p.x,e.z-p.z),1,1,Math.hypot(e.x-p.x,e.z-p.z)/3)}};
   w(SG0+8,SG1-8,-8.6);K.n='fence';K.build(sc,q.geometry,film({map:q.material.map,vertexColors:false}))}}
