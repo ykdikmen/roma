@@ -372,6 +372,32 @@ above before considering it done.
 
 ## Other things worth knowing
 
+- **Street life (`game.js`'s `cars`/`peds`, `detail.js`'s washing lines).**
+  Traffic (`cars`, spawned/recycled in `ride()`) already drove both ways
+  with full collision against the rider before this pass; the only new
+  piece is organic lane-changing - each car carries a `lcT` countdown and,
+  on expiry, a 45% chance of picking a new lateral target (`lt`) within its
+  own side of the road (checked against nearby same-direction cars first),
+  eased into over a few seconds in the same loop that advances `o.s`.
+  Vehicle variety (hatchback/taxi/sedan/**van**) was already there via
+  `makeCar()`. Ambient walking pedestrians (`pedPool`/`peds`, ticked by
+  `pedsTick()`, called from `ride()`) are new: a small pool (capped by `Q`,
+  the quality tier) of ordinary `c1`-`c6` `Person` rigs spawned ahead of
+  the player on the sidewalk and recycled behind it, exactly like `cars`/
+  `pool` - they reuse `goAnim()`, the same walk-cycle call the player's own
+  on-foot mode already drives, so no new animation code was needed. They
+  don't collide with anything (decorative, like the pre-existing static
+  crowd in `NPC`/`placeModels()` - just in motion instead of frozen).
+  Pigeons already scattered when the Vespa got close (`src/environment/
+  street.js`) before this pass - nothing changed there. Clotheslines
+  (`detail.js`, inside `details()`, right after the street-name marble
+  plaques) are genuinely new geometry: a sagging `B.tube()` rope strung
+  facade-to-facade across the Trastevere narrow stretch (`TR0`-`TR1`),
+  with a few tinted `B.bx()` panels hung along it for shirts/sheets -
+  static, no cloth sim, matching the project's low-poly/flat-shaded style.
+  Balconies with flower pots and café umbrellas were already dense
+  throughout (`I.balc`/`I.flower`/`I.umb0`/`I.umb1` in `world.js`); this
+  pass didn't touch their tuned spawn probabilities.
 - **The golden-hour arc is already the design, not a bug to "fix".** The
   game already sweeps through a full day-into-sunset arc on every ride:
   `frame()`'s main loop calls

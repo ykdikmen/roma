@@ -87,6 +87,13 @@ function details(B,sc){const asp=s=>{const c=[[0,sNear(118,10)],[SA-150,sNear(-5
  const SG=[[70,1,[0,1]],[sNear(108,30),1,[1,7]],[sNear(-60,107),1,[0,1,2]],[sNear(-140,200),1,[1,2]],[sNear(-350,243),1,[2,3]],[SA+40,1,[3,4]],[sNear(-560,396),1,[3,19]],[TR0-46,1,[3,4]],[TR1+30,1,[4,7]],[SB-70,1,[4]],[SB+60,1,[7,5]],[sNear(-700,-194)-8,1,[19,5]],[sNear(-590,-170)-6,1,[5,0]],[sNear(-350,-148),1,[6,0]],[sNear(-215,-136),1,[6,0]]];for(const[s,q,L]of SG){if(wet(s))continue;const a=at(s,q*5.6);B.r='st'+Math.floor(s/300);B.loc(a.x,a.y+.17,a.z,a.ry+Math.PI,()=>{B.cy('metal',0,0,0,.045,.055,2.4+L.length*.5,8,'#8a8794');L.forEach((n,i)=>{const y=2.3+(L.length-1-i)*.5+.22;B.bx('solid',0,y-.23,.045,2.2,.46,.05,WSTY[WORDS[n][1]][0]);board(B,n,0,y,.075,2.12,.40);B.add('solid',new THREE.CylinderGeometry(.001,.23,.26,3,1).rotateZ(Math.PI/2),mx4(-1.22,y,.045,0,0,[1,1.75,.12]),WSTY[WORDS[n][1]][0])})})}
  /* marble street names, washing-line lanes */
  for(let s=TR0+24,i=0;s<TR1-10;s+=27,i++){const q=i%2?1:-1,a=at(s,q*(hw(s)+.27));B.r='tra';B.loc(a.x,a.y+3.35,a.z,a.ry+(q>0?-Math.PI/2:Math.PI/2),()=>{B.bx('solid',0,-.22,0,1.5,.44,.05,'#fbf6ea');board(B,8+i%4,0,0,.035,1.44,.38)})}
+ /* actual washing lines: a sagging rope strung facade-to-facade, hung shirts/sheets */
+ for(let s=TR0+14,i=0;s<TR1-14;s+=rr(14,23),i++){if(wet(s))continue;const h=rr(3.4,4.8),L=at(s,-(hw(s)+.3)),R=at(s,hw(s)+.3),ry=Math.atan2(R.x-L.x,R.z-L.z);
+  const p0=[L.x,L.y+h,L.z],p2=[R.x,R.y+h,R.z],p1=[(p0[0]+p2[0])/2,(p0[1]+p2[1])/2-.3,(p0[2]+p2[2])/2];
+  B.r='tra';B.tube('solid',[p0,p1,p2],.016,'#4a3a2e',6,4);
+  const n=Math.floor(rr(2,5));
+  for(let k=0;k<n;k++){const t=(k+.5)/n,x=lerp(p0[0],p2[0],t),z=lerp(p0[2],p2[2],t),y=lerp(p0[1],p2[1],t)-Math.sin(t*Math.PI)*.3-.28;
+   B.bx('solid',x,y,z,rr(.24,.38),rr(.32,.48),.018,pick(['#fbf6ea','#e8dcc6','#c9566e','#4a7eb0','#f4b62e','#8a8794','#5a9a6a']),ry+rr(-.12,.12))}}
  /* piazza around the Colosseum: travertine ring and basalt rays */
  B.r='col';{const ring=(r0,r1,mat,col,y)=>{const g=new THREE.RingGeometry(r0,r1,72,1).rotateX(-Math.PI/2);g.type='Plane';B.add(mat,g,mx4(0,y,0,0,0,[80,1,66]),col)};ring(1.0,1.155,'pave','#efe6d8',.03);ring(1.155,1.17,'solid','#8f8794',.036);ring(1.06,1.068,'solid','#a49a9c',.036);for(let i=0;i<40;i++){const a=i/40*6.2832,x=Math.cos(a),z=Math.sin(a),l=(1.155-1.0)*Math.hypot(x*80,z*66);B.bx('solid',x*80*1.078,.026,z*66*1.078,.35,.012,l,'#a49a9c',Math.atan2(x*80,z*66))}
   for(let i=0;i<72;i++){const a=i/72*6.2832,x=Math.cos(a)*80*1.13,z=Math.sin(a)*66*1.13;I.boll.add(x,.03,z,0,1.25)}
