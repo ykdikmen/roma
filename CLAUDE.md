@@ -454,7 +454,15 @@ above before considering it done.
   owner wants the real route with real details, one stretch at a time. Done:
   start to Bocca della Verità (Colosseum, Via di San Gregorio, Porta Capena,
   Via del Circo Massimo). There, streets keep their real shape and width and
-  only the middle of long straights is cut out (the owner agreed to that). The
+  only the middle of long straights is cut out (the owner agreed to that). Also
+  done, one to one and uncut: Trastevere, from Via della Lungaretta (`TR0`) over
+  Piazza di Santa Maria (`SM0`-`SM1`) to Piazza Sant'Egidio (`TR1`), then up like
+  Via Garibaldi. Game metres there = metres from the Colosseum + (933, 255). Its
+  houses are kinds `t`/`C` in `REAL.b`, with `REAL.v` telling which walls the ride
+  can see (only those get windows); `trastevere(B)` adds the basilica, fountain
+  and paving, `wall_(s,q)` finds the real house wall for anything hung on it. The
+  ride's line stands twice: `RP` in `road.js` and `TL` in `bake.py`, keep them
+  equal and bake again after a change. The
   rest of the loop has the real order of places but a compressed layout: up to
   the garden gate (`SA`), down to Piazza Bocca della Verità, Ponte Palatino
   (`PSU`), Lungotevere (`LU0/LU1`), Trastevere, the climb, the square of the
