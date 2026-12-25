@@ -74,6 +74,47 @@ for r in rd('infrastructure'):
         if d<8.6 or d>95 or shapely.Point(m).distance(shapely.Point(CX,CZ))<110:continue
         W.append(P)
 print('trees',len(T),'walls',len(W))
+# Trastevere: from Via della Lungaretta over Piazza di Santa Maria to Piazza Sant'Egidio, one to one, only moved. TL is the ride there (road.js) in game metres
+DX,DZ=933,255
+TL=shapely.LineString([(-686,290),(-690,306),(-698,317),(-709,321.6),(-722,321.2),(-734,320.2),(-770,317.6),(-794,316.2),(-811,314.6),(-825,311.8),(-842,309.3),(-865,308),(-890,306.2),(-910,303.8),(-930,301.9),(-949,301.2),(-962,301.6),(-973,299),(-981,290),(-985,275),(-990,255),(-997,232),(-1006,208),(-1003,182)])
+sq=shapely.Point(-882,328).buffer(40);tr=[]
+for b in rd('b'):
+    for q in polys(b['g']):
+        c=q.centroid
+        if q.area<14 or (b['n']=='Basilica di Santa Maria in Trastevere') or (-1857<c.x<-1843 and 72<c.y<95):continue # the basilica is built by hand
+        q=shapely.transform(q.simplify(.5),lambda a:a+[DX,DZ]);c=q.centroid;d=q.distance(TL)
+        if c.x>-712 or c.y<243 or d>34 and not q.intersects(sq) or d>12 and q.area<40:continue
+        if d<3.75: # the lanes are a little wider than the real ones, so that two Vespas fit
+            i=shapely.shortest_line(TL,q).coords;m=math.dist(*i)
+            if m<.05:print('on the road',b['n'],round(c.x),round(c.y),round(q.intersection(TL).length,1))
+            e=TL.interpolate(TL.project(c));l=math.dist((e.x,e.y),(c.x,c.y));u=((c.x-e.x)/l,(c.y-e.y)/l)
+            for k in range(28):
+                if q.distance(TL)>=3.75:break
+                q=shapely.transform(q,lambda a:a+[u[0]*.25,u[1]*.25])
+            if q.distance(TL)<3.6:print('dropped',b['n'],round(q.distance(TL),1),round(c.x),round(c.y),round(q.area));continue
+        P=list(q.exterior.coords)[:-1]
+        if not q.exterior.is_ccw:P=P[::-1]
+        tr.append(dict(g=shapely.Polygon(P),P=P,h=b['height'] or (b['num_floors'] or 0)*3.6 or 0,k='C' if b['class']=='church' else 't',n=b['n']))
+S=shapely.STRtree([o['g'] for o in tr]);eye=[TL.interpolate(i*5) for i in range(int(TL.length/5)+1)];V=[];see=0
+for j,o in enumerate(tr): # which walls can be seen from the ride: 1 seen, 0 not
+    v=''
+    for i,p in enumerate(o['P']):
+        q=o['P'][(i+1)%len(o['P'])];l=math.dist(p,q);n=((q[1]-p[1])/l,-(q[0]-p[0])/l);k=0
+        for t in(.2,.5,.8):
+            m=(p[0]+(q[0]-p[0])*t+n[0]*.7,p[1]+(q[1]-p[1])*t+n[1]*.7)
+            for e in eye:
+                D=(e.x-m[0],e.y-m[1])
+                if k or math.hypot(*D)>75 or D[0]*n[0]+D[1]*n[1]<=.12*math.hypot(*D):continue
+                r=shapely.LineString([m,(e.x,e.y)]);k=not any(tr[w]['g'].buffer(-.3).intersects(r) for w in S.query(r))
+        v+='1' if k else '0';see+=k*l
+    V.append(v)
+print('Trastevere',len(tr),'walls seen',round(see),'m',[(o['k'],o['n'],[round(x) for x in o['g'].centroid.coords[0]]) for o in tr if o['n']])
+TT=[]
+for r in rd('land'):
+    if r['class']=='tree' and r['g'].geom_type=='Point':
+        p=(r['g'].x+DX,r['g'].y+DZ);e=shapely.Point(p)
+        if p[0]<-712 and p[1]>243 and 4.6<e.distance(TL)<60 and not any(o['g'].contains(e) for o in tr):TT.append(p)
+T+=TT;print('trees there',len(TT));out+=tr
 f=lambda P:[round(v*10) for p in P for v in p]
-js="/* Real streets: building outlines, trees and walls between the Colosseum and the Circus Maximus, baked from OpenStreetMap data (Overture Maps, ODbL). Decimetres in the game's own frame; the middle of long straights is cut out. Not hand-edited. */\nconst REAL={b:"+json.dumps([[o['k'],round(o['h'],1),*f(o['P'])] for o in out],separators=(',',':'))+",\nt:"+json.dumps(f(T),separators=(',',':'))+",\nw:"+json.dumps([f(p) for p in W],separators=(',',':'))+"};\n"
+js="/* Real streets: building outlines, trees and walls between the Colosseum and the Circus Maximus (b, t, w) and in Trastevere (kinds t and C in b, with v: which of their walls can be seen from the ride), baked from OpenStreetMap data (Overture Maps, ODbL). Decimetres in the game's own frame; the middle of long straights is cut out. Not hand-edited. */\nconst REAL={b:"+json.dumps([[o['k'],round(o['h'],1),*f(o['P'])] for o in out],separators=(',',':'))+",\nv:"+json.dumps(V,separators=(',',':'))+",\nt:"+json.dumps(f(T),separators=(',',':'))+",\nw:"+json.dumps([f(p) for p in W],separators=(',',':'))+"};\n"
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/environment/real.js'),'w').write(js);print('bytes',len(js))

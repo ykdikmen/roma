@@ -32,7 +32,7 @@ function detailMaterials(){
 }
 const WSTY={road:['#1f5aa8','#ffffff','Figtree,Arial,sans-serif'],tour:['#7a4326','#fff6e6','Figtree,Arial,sans-serif'],via:['#f4eee2','#3a3038','Georgia,serif'],cut:['#ece0c8','#7a6a50','Georgia,serif'],red:['#c4161c','#fff6e6','Georgia,serif'],grn:['#2f6a50','#fff6e6','Georgia,serif']};
 const WORDS=[['COLOSSEO','tour'],['CIRCO MASSIMO','tour'],['GIARDINO DEGLI ARANCI','tour'],['TRASTEVERE','road'],['GIANICOLO','tour'],['PIAZZA VENEZIA','road'],['FORI IMPERIALI','tour'],['CENTRO','road'],['VIA DELLA LUNGARETTA','via'],['VICOLO DEL MORO','via'],['VIA DELLA SCALA','via'],['PIAZZA DI S. MARIA','via'],['EDICOLA','grn'],['SENATVS POPVLVSQVE ROMANVS','cut'],['PATRIAE VNITATI','cut'],['CIVIVM LIBERTATI','cut'],['HELLO VESPA ROMA','red'],['PARTENZA','red'],['ARRIVO','red'],['LUNGOTEVERE','road'],['VIA GARIBALDI','via'],['PAVLVS QVINTVS PONTIFEX MAXIMVS','cut'],['IMP CAES CONSTANTINO MAXIMO','cut'],['GELATO','red'],['AVENTINO','red'],['GIANICOLO','red']];
-const RAMP=[[178,-1.6],[372,1.7],[596,-1.4],[762,1.5],[SA+122,-1.7],[TR0-88,-1.5],[TR1+92,1.6],[SB-196,-1.5],[SB+142,1.6],[VAT+40,1.6],[CV+32,-1.6],[sNear(-470,-160),1.6],[PL-232,1.6],[PL-150,-1.7]];
+const RAMP=[[178,-1.6],[372,1.7],[596,-1.4],[762,1.5],[SA+122,-1.7],[TR0-68,-1.5],[TR1+92,1.6],[SB-196,-1.5],[SB+142,1.6],[VAT+40,1.6],[CV+32,-1.6],[sNear(-470,-160),1.6],[PL-232,1.6],[PL-150,-1.7]];
 /* a board with one line of words, facing +z */
 function board(B,i,x,y,z,w,h,ry=0,rz=0){const g=new THREE.PlaneGeometry(1,1),u=g.attributes.uv,c=i%2*.5,r=Math.floor(i/2)/16;for(let k=0;k<4;k++)u.setXY(k,c+u.getX(k)*.5,1-(r+(1-u.getY(k))/16));g.type='W';const m=new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,rz,'YXZ')),V(w,h,1));B.add('words',g,m,'#ffffff',[1,1])}
 /* a painted mark lying on the road, following its bends and slope */
@@ -93,9 +93,9 @@ function details(B,sc){const asp=s=>{const c=[[0,E_(140,22)],[TR0-30,TR1+34],[FQ
  /* direction signs */
  const SG=[[70,1,[0,1]],[E_(138,35),1,[1,7]],[E_(-60,113),1,[0,1,2]],[SG1-20,1,[1,2]],[VM1-24,1,[2,3]],[SA+40,1,[3,4]],[sNear(-470,184),-1,[3,19]],[TR0-46,1,[3,4]],[TR1+30,1,[4,7]],[SB-70,1,[4]],[SB+60,1,[7,5]],[PVE-56,1,[19,5]],[CV+2,1,[5,0]],[sNear(-350,-148),1,[6,0]],[sNear(-150,-153),1,[6,0]]];for(const[s,q,L]of SG){if(wet(s))continue;const a=at(s,q*5.6);B.r='st'+Math.floor(s/300);B.loc(a.x,a.y+.17,a.z,a.ry+Math.PI,()=>{B.cy('metal',0,0,0,.045,.055,2.4+L.length*.5,8,'#8a8794');L.forEach((n,i)=>{const y=2.3+(L.length-1-i)*.5+.22;B.bx('solid',0,y-.23,.045,2.2,.46,.05,WSTY[WORDS[n][1]][0]);board(B,n,0,y,.075,2.12,.40);B.add('solid',new THREE.CylinderGeometry(.001,.23,.26,3,1).rotateZ(Math.PI/2),mx4(-1.22,y,.045,0,0,[1,1.75,.12]),WSTY[WORDS[n][1]][0])})})}
  /* marble street names, washing-line lanes */
- for(let s=TR0+24,i=0;s<TR1-10;s+=27,i++){const q=i%2?1:-1,a=at(s,q*(hw(s)+.27));B.r='tra';B.loc(a.x,a.y+3.35,a.z,a.ry+(q>0?-Math.PI/2:Math.PI/2),()=>{B.bx('solid',0,-.22,0,1.5,.44,.05,'#fbf6ea');board(B,8+i%4,0,0,.035,1.44,.38)})}
+ for(let s=TR0+24,i=0;s<TR1-10;s+=27,i++){const q=i%2?1:-1,l=wall_(s,q);if(!l||l>7)continue;const a=at(s,q*(l-.06));B.r='tra';B.loc(a.x,a.y+3.35,a.z,a.ry+(q>0?-Math.PI/2:Math.PI/2),()=>{B.bx('solid',0,-.22,0,1.5,.44,.05,'#fbf6ea');board(B,s<SM0-30?8:s<SM1?11:10,0,0,.035,1.44,.38)})}
  /* actual washing lines: a sagging rope strung facade-to-facade, hung shirts/sheets */
- for(let s=TR0+14,i=0;s<TR1-14;s+=rr(14,23),i++){if(wet(s))continue;const h=rr(3.4,4.8),L=at(s,-(hw(s)+.3)),R=at(s,hw(s)+.3),ry=Math.atan2(R.x-L.x,R.z-L.z);
+ for(let s=TR0+14,i=0;s<TR1-14;s+=rr(14,23),i++){const wl=wall_(s,-1),wr=wall_(s,1);if(!wl||!wr||wl+wr>11)continue;const h=rr(3.4,4.8),L=at(s,-wl),R=at(s,wr),ry=Math.atan2(R.x-L.x,R.z-L.z);
   const p0=[L.x,L.y+h,L.z],p2=[R.x,R.y+h,R.z],p1=[(p0[0]+p2[0])/2,(p0[1]+p2[1])/2-.3,(p0[2]+p2[2])/2];
   B.r='tra';B.tube('solid',[p0,p1,p2],.016,'#4a3a2e',6,4);
   const n=Math.floor(rr(2,5));
