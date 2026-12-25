@@ -35,7 +35,7 @@ const TRAF=(()=>{let mat,bar,glowT,sir=null;const PAT=[],lerpV=(a,b,k)=>a+(b-a)*
   async load(scene,pool){const[ape,bus]=await Promise.all([model('public/models/ape.glb',1.38,.72),model('public/models/bus.glb',5.2,1.32)]);const add=g=>{g.visible=false;scene.add(g);pool.splice(Math.floor(Math.random()*(pool.length+1)),0,g)};
    if(ape)for(let i=0;i<3;i++)add(ape());if(bus)add(bus());
    const still=[],put=(g,s,o,r)=>{const p=at(s,o);g.position.set(p.x,p.y+.17,p.z);g.rotation.y=p.ry+r;scene.add(g);still.push(g)};
-   put(patrol(),PL-44,7.1,.12);/* at the stops of the real tour: by the Fontanone, under Garibaldi, by the Colosseum */put(jolly(),sNear(-903,10)+5,-7.0,.5);put(jolly(),sNear(30,-98),7.0,2.7);{const g=jolly();g.position.set(-866,38.02,-108);g.rotation.y=.9;scene.add(g);still.push(g)}put(patrol(),62,-7.1,2.95);if(ape){put(ape(),sNear(-15,106),7.2,.1);put(ape(),SB+110,-7.2,3.05)}SHADE.fix(still)},
+   put(patrol(),PL-44,7.1,.12);/* at the stops of the real tour: by the Fontanone, under Garibaldi, by the Colosseum */put(jolly(),sNear(-903,10)+5,-7.0,.5);put(jolly(),E_(30,-100),7.0,2.7);{const g=jolly();g.position.set(-866,38.02,-108);g.rotation.y=.9;scene.add(g);still.push(g)}put(patrol(),62,-7.1,2.95);if(ape){put(ape(),E_(-15,109),7.2,.1);put(ape(),SB+110,-7.2,3.05)}SHADE.fix(still)},
   /* lamps and siren; the chase itself: other cars pull over, the patrol sits on your tail until you shake it off, reach the narrow lanes or get stopped */
   chase(o){if(!o.m.cc||o.dir<0||o.run!=null||narrow(o.s)>.2)return 0;o.run=13;o.slow=0;return 1},
   tick(d,t,cars,S,O,vel,ev){for(const g of PAT)if(g.visible)flash(g,0,t);let near=null;

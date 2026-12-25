@@ -5,5 +5,6 @@ Vespa model based on "vespa primavera sprint" by ndnosleep, CC BY 4.0, simplifie
 public/models/ape.glb: from "1DAE10 Gilles Styns - Assisi 5 completed props" by GillesStyns (sketchfab.com/GillesStyns), CC BY 4.0, simplified
 public/models/bus.glb: from "Traffic Ai Vehicles Lowpoly" by 00amza (sketchfab.com/00amza), CC BY 4.0, simplified and recoloured
 a/p_*.webp wall, brick and stone surfaces: made from Poly Haven scans (CC0) by Rob Tuytel and Charlotte Baglioni; grass, gravel, roof and bark generated
+src/environment/real.js building outlines, trees and walls: (c) OpenStreetMap contributors, via Overture Maps Foundation, Open Database License (ODbL) 1.0, openstreetmap.org/copyright
 Movements: Microsoft Rocketbox (MIT). Bust, cannon: Poly Haven (CC0). Sounds: Freesound and Kenney (CC0). Music rendered with FluidR3 (CC BY 3.0).
 Photo credits are shown next to each photo in the game.
