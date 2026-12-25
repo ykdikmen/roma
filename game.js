@@ -5,7 +5,7 @@ const L=(e,r)=>lang=='en'?e:r,T=(e,r)=>()=>L(e,r);
 const FINX=0;let Q0=matchMedia('(pointer:coarse)').matches?2:0;let R,scene,cam,sun,hemi,sky,Q=Q0,spot,glow,smoke=[];
 const opt={mus:2,sfx:2,easy:0,q:'auto',glow:2};let best=0;try{Object.assign(opt,JSON.parse(localStorage.getItem('rv_opt')||'{}'));best=+localStorage.getItem('rv_best')||0}catch(e){}const saveO=()=>{try{localStorage.setItem('rv_opt',JSON.stringify(opt));localStorage.setItem('rv_best',best)}catch(e){}};let PHO={};
 /* ---------- renderer: straight to the screen, multisampled ---------- */
-function initR(){R=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true,powerPreference:'high-performance'});R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.info.autoReset=false;
+function initR(){R=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true,powerPreference:'high-performance'});R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.02;R.info.autoReset=false;
  scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xffffff,.00075);cam=new THREE.PerspectiveCamera(55,1,.15,3200);
  sun=new THREE.DirectionalLight(0xffffff,1);sun.castShadow=true;const s=sun.shadow.camera;s.left=s.bottom=-62;s.right=s.top=62;s.near=1;s.far=520;sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;sun.shadow.radius=2.4;scene.add(sun,sun.target);hemi=new THREE.HemisphereLight(0xffffff,0x886644,1);scene.add(hemi);
  sky=makeSky();sky.free=1;scene.add(sky);GLOW.init(R);PFX.init(scene);
@@ -17,7 +17,7 @@ function hour(k){if(Math.abs(k-hr)<.004)return;hr=k;const i=Math.min(HOUR.length
  m('z',skyU.zen.value);m('m',skyU.mid.value);m('h',skyU.hor.value);m('s',skyU.sun.value);m('cl',skyU.cl.value);m('cs',skyU.cs.value);m('f',skyU.fg.value);const e=n('e')*Math.PI/180;FU.sd.value.copy(AZ).multiplyScalar(Math.cos(e)).setY(Math.sin(e)).normalize();skyU.lo.value=clamp(k);
  m('s',sun.color);sun.intensity=n('i');const le=Math.max(n('e'),10)*Math.PI/180;sun.dir=AZ.clone().multiplyScalar(Math.cos(le)).setY(Math.sin(le));scene.fog.color.copy(skyU.fg.value);m('al',hemi.color);m('g',hemi.groundColor);hemi.groundColor.multiplyScalar(.55);hemi.intensity=n('a');
  FU.sc.value.copy(sun.color).multiplyScalar(sun.intensity);FU.zc.value.copy(skyU.zen.value);FU.hc.value.copy(skyU.hor.value);m('g',FU.gc.value);FU.rc.value.copy(sun.color).lerp(skyU.hor.value,.4);const l=n('l');FU.night.value=clamp((l-1.2)/1.4);glow.material.color.copy(skyU.sun.value).multiplyScalar(lerp(.55,.95,clamp(k/2)));
- M.lamp.emissiveIntensity=.5+l*.8;M.lit.emissiveIntensity=.15+l*.5;M.shop.emissiveIntensity=.12+l*.28;M.far.emissiveIntensity=Math.max(0,l-.4)*.42;M.head.emissiveIntensity=.35+l*.4;M.tail.emissiveIntensity=.25+l*.35;FU.eL.value.set(.35+l*.4,.25+l*.35);spot.intensity=Math.max(0,l-1)*1.5}
+ M.lamp.emissiveIntensity=.5+l*.8;M.lit.emissiveIntensity=.15+l*.5;M.shop.emissiveIntensity=.12+l*.28;for(let i=0;i<6;i++)M['shop'+i].emissiveIntensity=.05+l*.26;M.far.emissiveIntensity=Math.max(0,l-.4)*.42;M.head.emissiveIntensity=.35+l*.4;M.tail.emissiveIntensity=.25+l*.35;FU.eL.value.set(.35+l*.4,.25+l*.35);spot.intensity=Math.max(0,l-1)*1.5}
 /* ---------- actors ---------- */
 let me,gd,mv,gv,cars=[],pool=[],who='p1',EX=[];const RID=['p1','p2','p3'];
 const P={me:{x:0,y:0,z:0,ry:0,sp:0,ph:0},gd:{x:0,y:0,z:0,ry:0,sp:0,ph:0}};
