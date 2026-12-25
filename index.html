@@ -71,7 +71,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 #fly{position:fixed;right:max(16px,3vw);top:calc(env(safe-area-inset-top,0px) + 240px);width:190px;transform:rotate(4deg);animation:pop .28s var(--eo);pointer-events:none}
 #logo{width:clamp(70px,9vw,112px);height:auto;}#real{position:fixed;margin:0;right:max(20px,5vw);top:50%;width:min(31vw,350px);background:#fff;color:var(--ink);padding:12px 12px 14px;box-shadow:0 18px 60px #0008;transform:translateY(-54%) rotate(3deg);animation:drop .5s cubic-bezier(.2,1.3,.4,1)}#real img{width:100%;max-height:52vh;object-fit:cover;display:block}@keyframes drop{from{transform:translateY(-90%) rotate(-9deg) scale(1.25);opacity:0}}#pano{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;background:#000;touch-action:pan-x}#pano img{height:100%;width:auto;max-width:none;display:block;filter:sepia(.28) saturate(1.25) hue-rotate(-8deg)}#pnx{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%)}#ctl .hot2{background:#ff7a1a;color:#2a1a1c}#cred{margin-top:34px!important;font-size:14px;max-width:80ch!important;opacity:.9}
 #pts{position:fixed;right:max(3vw,16px);top:calc(env(safe-area-inset-top,0px) + 198px);display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}#pts span{display:flex;gap:8px;align-items:center;background:var(--paper);border-radius:12px;padding:5px 12px 5px 8px;font-weight:700;font-size:15px}#pts i{width:16px;height:16px;border-radius:50%}#pts i.gl{width:22px;height:26px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M5 13h12l-6 13z' fill='%23e6a860'/%3E%3Ccircle cx='8' cy='10' r='5.4' fill='%23ff8fac'/%3E%3Ccircle cx='14' cy='9.6' r='5' fill='%239fd8a6'/%3E%3Ccircle cx='11' cy='5.6' r='4.8' fill='%23ffeec4' stroke='%23e8cf96' stroke-width='.6'/%3E%3C/svg%3E") center/contain no-repeat}#pts b{font-weight:800;font-size:18px;color:var(--red)}
-.nm{position:fixed;left:0;top:0;background:var(--paper);color:var(--ink);font-weight:800;font-size:14px;border-radius:10px;padding:3px 10px;pointer-events:none;white-space:nowrap}
+.nm{position:fixed;left:0;top:0;background:var(--paper);color:var(--ink);font-weight:800;font-size:15px;border-radius:11px;padding:4px 11px;border-bottom:4px solid var(--c,#fff);box-shadow:0 3px 8px #0004;pointer-events:none;white-space:nowrap}
 #card:has(#net){display:flex;flex-direction:column}#card:has(#net)>.row{order:4}#net{order:3;margin-bottom:14px;border:2px solid #2a1a1c22;border-radius:14px;padding:12px 14px}#net h3{margin:0 0 8px;font-size:17px}#card #ns{margin:10px 0 0;font-size:15px}#net input{font:700 16px Figtree,system-ui,sans-serif;min-height:46px;border:2px solid #2a1a1c33;border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);width:150px;-webkit-user-select:text;user-select:text}#net #lnk{flex:1 1 220px;font-weight:600}#net #rc{width:96px;letter-spacing:.12em;text-transform:uppercase}
 .big small a{color:#ffcf3a}.cine #map,.cine #pts,.cine #pops{opacity:0}
 .bb{position:fixed;left:0;top:0;background:#fff;color:var(--ink);font:700 21px/1.1 'Oleo Script',Georgia,serif;border-radius:16px;padding:7px 14px 8px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 0 #0003}.bb::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-top:10px solid #fff;border-bottom:0}
@@ -83,49 +83,57 @@ button.b2{background:var(--paper);color:var(--ink)}
 @media(max-width:1180px){#say{justify-content:flex-start}#say p{max-width:min(500px,calc(94vw - 210px))}}
 @media(max-width:760px){#say{justify-content:flex-start}#say p{max-width:calc(100vw - 150px);font-size:15px}#real{width:58vw;right:16px;top:44%}#map{display:none}#pts{top:calc(env(safe-area-inset-top,0px) + 76px)}#route div span{display:none}#route div.on span{display:block;white-space:nowrap}#route div:nth-child(n+4) span{float:right}#ctl{gap:6px}#ctl button{padding:9px 12px;font-size:15px}#ctl .pad{min-width:74px}#fly{width:120px;top:calc(env(safe-area-inset-top,0px) + 170px)}#ttl{background:linear-gradient(180deg,#3a1420c0,#3a142000 40%,#3a142000 55%,#3a142066)}#menu{width:100%;gap:7px}#menu button{min-height:48px;font-size:18px}#spd{bottom:auto;right:auto;left:16px;text-align:left;top:calc(env(safe-area-inset-top,0px) + 142px)}#spd div{width:110px;margin-left:0}#spd p{justify-content:flex-start}#rk{font-size:28px}.res{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nm u,#pts u{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:800;margin-right:6px}#pts u{margin:0}#pts em{font-style:normal;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pts small{font-weight:700;font-size:12px;opacity:.65;font-variant-numeric:tabular-nums}#pts .me{background:var(--ink);color:#fff}#pts .me b{color:#ffcf3a}#pts .me u{background:#ffcf3a;color:var(--ink)}
+.bb.em{font-size:28px;padding:9px 18px 11px;border:4px solid var(--c);animation:popu2 .3s var(--eo)}
+#who{display:flex;align-items:center;gap:12px;width:min(100%,330px);margin:0 0 10px;color:#fff;font-weight:800}#who[hidden]{display:none}#hr[hidden]+#who{margin-top:auto}#who~#menu{margin-top:0}#who span{white-space:nowrap}#who input,.nin{flex:1;min-width:0;width:100%;font:800 19px Figtree,system-ui,sans-serif;min-height:48px;border:3px solid #2a1a1c22;border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}.nin{margin-bottom:12px}#who input:focus,.nin:focus{outline:3px solid #ffcf3a;outline-offset:0}
+@media(min-width:900px){.pod #box{right:auto;left:max(3vw,16px);width:min(40vw,440px);padding:0;bottom:50%;transform:translateY(50%)}.pod #map{display:none}.pod #card{max-height:80vh}.pod #pts{top:calc(env(safe-area-inset-top,0px) + 72px)}}@media(max-width:760px){#who span{display:none}#now{top:36%}#tpad:not([hidden])+#ctl{gap:5px}#tpad:not([hidden])+#ctl button{padding:6px 9px;min-height:40px;font-size:13px}#pts em{max-width:84px}#pts small{display:none}}#pts i{box-shadow:inset 0 0 0 2px #0003}#pts i.gl{box-shadow:none}
+#emo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 74px);width:min(94vw,680px)}#emo .emo{justify-content:center}.emo{display:flex;flex-wrap:wrap;gap:6px}.emo button{padding:6px 12px;min-height:46px;box-shadow:0 2px 0 #0003}.emo b{display:block;font:700 18px/1.1 'Oleo Script',Georgia,serif;color:var(--red)}.emo small{font-size:12px;font-weight:600;opacity:.8}.pod #card{display:flex;flex-direction:column}.pod #card .emo{order:5}#card .emo{margin-top:12px}#card .emo button{box-shadow:inset 0 0 0 2px #2a1a1c22}
+#ctl .pol{background:#16327c;color:#fff}#tpad #cLt{right:max(24px,env(safe-area-inset-right,0px));bottom:186px;font-size:14px}#tpad:not([hidden])~#emo{bottom:calc(env(safe-area-inset-bottom,0px) + 200px)}
+#spt{position:fixed;inset:0;pointer-events:none;overflow:hidden}#spt i{position:absolute;border-radius:52% 48% 58% 42%/46% 56% 44% 54%;box-shadow:inset -1.2vmin -1.6vmin 0 #0001,inset 1vmin 1.2vmin 0 #fff6;animation:drip 2.6s both}@keyframes drip{0%{transform:scale(.2);opacity:0}7%{transform:scale(1.12);opacity:1}12%{transform:none}60%{opacity:.96}100%{transform:translateY(34vh) scaleY(1.35);opacity:0}}
 </style></head><body>
 <canvas id="cv" aria-label="3D tour of Rome"></canvas>
 <div class="bar_ t"></div><div class="bar_ b"></div>
 <div id="tags" hidden></div>
 <div id="bub" hidden><b></b><span></span></div>
 <img id="pos" src="a/poster.webp" alt="">
-<div id="ttl"><div class="hd"><img id="logo" src="a/logo.webp" alt="Hello Vespa Roma" width="132" height="120"><h1>Roma by Vespa</h1><p id="tag"></p></div><div id="bar"><b></b></div><p id="go">Loading Rome…</p><p id="hr" hidden></p><nav id="menu"></nav><div class="ft"><span id="bst"></span><button id="lang0" class="b2">Türkçe</button></div></div>
+<div id="ttl"><div class="hd"><img id="logo" src="a/logo.webp" alt="Hello Vespa Roma" width="132" height="120"><h1>Roma by Vespa</h1><p id="tag"></p></div><div id="bar"><b></b></div><p id="go">Loading Rome…</p><p id="hr" hidden></p><label id="who" hidden><span></span><input id="whn" data-nm="1" maxlength="14" autocomplete="off" enterkeyhint="done"></label><nav id="menu"></nav><div class="ft"><span id="bst"></span><button id="lang0" class="b2">Türkçe</button></div></div>
 <div class="ui" id="top" hidden><div id="route"></div><button id="lang" class="b2"></button><button id="mnu" class="b2"><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
-<svg id="map" viewBox="-101 -34 121 80" hidden aria-hidden="true"><path id="riv" fill="none" stroke="#6fa3a8" stroke-width="5"/><path id="road" fill="none" stroke="#2a1a1c" stroke-width="1.6"/><g fill="#0e5058"><circle cx="0" cy="0" r="3.4"/><circle cx="-53" cy="28" r="3.4"/><circle cx="-88" cy="-12" r="3.4"/></g><circle id="dot" r="3.2" fill="#c0202a" stroke="#fff"/></svg>
-<div id="pts" hidden></div><div id="pops"></div><div id="vig"></div><div id="spl"></div><div id="spd" hidden><p><em id="rk"></em><span id="ol"></span></p><b id="spn">0</b><span>km/h</span><div><i id="tb"></i></div></div>
+<svg id="map" viewBox="-101 -34 121 80" hidden aria-hidden="true"><path id="riv" fill="none" stroke="#6fa3a8" stroke-width="5"/><path id="road" fill="none" stroke="#2a1a1c" stroke-width="1.6"/><g fill="#0e5058"><circle cx="0" cy="0" r="3.4"/><circle cx="-53" cy="28" r="3.4"/><circle cx="-88" cy="-12" r="3.4"/></g><g id="dots" stroke="#fff" stroke-width=".7"></g><circle id="dot" r="3.2" fill="#c0202a" stroke="#fff"/></svg>
+<div id="pts" hidden></div><div id="pops"></div><div id="vig"></div><div id="spl"></div><div id="spt" hidden></div><div id="spd" hidden><p><em id="rk"></em><span id="ol"></span></p><b id="spn">0</b><span>km/h</span><div><i id="tb"></i></div></div>
 <div id="now" hidden><small></small><b></b></div>
 <div class="ui" id="say" role="status" hidden><p></p></div>
 <div id="stick" hidden><span></span></div>
-<div id="tpad" hidden></div><div class="ui" id="ctl" hidden></div>
+<div id="tpad" hidden></div><div class="ui" id="ctl" hidden></div><div id="emo" hidden></div>
 <div class="ui" id="box" hidden><div id="card"></div></div>
 <figure id="fly" hidden><img alt=""><figcaption></figcaption></figure>
 <figure id="real" hidden><img alt=""><figcaption></figcaption></figure><div id="pano" hidden><img src="a/r_gar.webp" alt="Real photo of Rome from the Orange Garden"><button id="pnx" class="b2"></button></div><div id="fla"></div><div id="fade"></div>
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
 <script src="lib/three.min.js"></script>
-<script src="film.js?v=1798193667"></script>
-<script src="assets.js?v=1798193667"></script>
-<script src="core.js?v=1798193667"></script>
-<script src="src/core/AssetLoader.js?v=1798193667"></script>
-<script src="src/environment/road.js?v=1798193667"></script>
-<script src="src/render/sky.js?v=1798193667"></script>
-<script src="world.js?v=1798193667"></script>
-<script src="src/environment/EnvironmentSpawner.js?v=1798193667"></script>
-<script src="detail.js?v=1798193667"></script>
-<script src="people.js?v=1798193667"></script>
-<script src="actors.js?v=1798193667"></script>
-<script src="src/entities/BikePhysics.js?v=1798193667"></script>
-<script src="src/entities/Traffic.js?v=1798193667"></script>
-<script src="src/render/shade.js?v=1798193667"></script>
-<script src="src/effects/particles.js?v=1798193667"></script>
-<script src="src/effects/glow.js?v=1798193667"></script>
-<script src="src/effects/PostProcessing.js?v=1798193667"></script>
-<script src="src/audio/melody.js?v=1798193667"></script>
-<script src="src/audio/EngineSynth.js?v=1798193667"></script>
-<script src="src/physics/bodies.js?v=1798193667"></script>
-<script src="src/environment/street.js?v=1798193667"></script>
+<script src="film.js?v=1798198657"></script>
+<script src="assets.js?v=1798198657"></script>
+<script src="core.js?v=1798198657"></script>
+<script src="src/core/AssetLoader.js?v=1798198657"></script>
+<script src="src/environment/road.js?v=1798198657"></script>
+<script src="src/render/sky.js?v=1798198657"></script>
+<script src="world.js?v=1798198657"></script>
+<script src="src/environment/EnvironmentSpawner.js?v=1798198657"></script>
+<script src="detail.js?v=1798198657"></script>
+<script src="people.js?v=1798198657"></script>
+<script src="actors.js?v=1798198657"></script>
+<script src="src/entities/BikePhysics.js?v=1798198657"></script>
+<script src="src/entities/Traffic.js?v=1798198657"></script>
+<script src="src/render/shade.js?v=1798198657"></script>
+<script src="src/effects/particles.js?v=1798198657"></script>
+<script src="src/effects/glow.js?v=1798198657"></script>
+<script src="src/effects/PostProcessing.js?v=1798198657"></script>
+<script src="src/audio/melody.js?v=1798198657"></script>
+<script src="src/audio/EngineSynth.js?v=1798198657"></script>
+<script src="src/physics/bodies.js?v=1798198657"></script>
+<script src="src/environment/street.js?v=1798198657"></script>
+<script src="src/multiplayer/Social.js?v=1798198657"></script>
 <script src="lib/mqtt.min.js"></script>
-<script src="net.js?v=1798193667"></script>
-<script src="game.js?v=1798193667"></script>
+<script src="net.js?v=1798198657"></script>
+<script src="game.js?v=1798198657"></script>
 
 </body></html>
