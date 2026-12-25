@@ -33,7 +33,7 @@ for t in(20,90,170,250,289,462,520,545):R.append(mp((v0[0]+uv[0]*t,v0[1]+uv[1]*t
 L=shapely.LineString([(10,-171),(110,-182)]+R+[(-420,243),(-437,283),(-460,312)]);print('section',round(L.length),[tuple(round(v) for v in p) for p in R])
 def polys(g):return [g] if g.geom_type=='Polygon' else [q for q in getattr(g,'geoms',[]) for q in polys(q)]
 def lines(g):return [g] if g.geom_type=='LineString' else [q for q in getattr(g,'geoms',[]) for q in lines(q)]
-pal=shapely.Polygon([(-190,60),(-175,300),(-215,545),(-290,560),(-690,270),(-700,120),(-560,-60),(-250,-40)])
+pal=shapely.Polygon([(-158,40),(-158,110),(-175,300),(-215,545),(-290,560),(-690,270),(-700,120),(-560,-60),(-250,-40)])
 low=shapely.Polygon([(-350,560),(-262,560),(-262,650),(-350,690)]);out=[];col=shapely.Point(0,0).buffer(105)
 for b in rd('b'):
     for q in polys(b['g']):
