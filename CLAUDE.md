@@ -430,6 +430,9 @@ above before considering it done.
   cells: three roses, one garden flower; crossed cards in the Roseto between
   Circo Massimo and the Aventine, and in the orange garden), `a/segn.webp`
   (four signs, kept off the bridges) and `a/menu.webp` (`STREET.board()`).
+  `cafe.glb` (table with checked cloth, chair) replaces shape and material of all
+  `tab`/`cha` meshes and, through `STREET.dress()`, of the ones that fly.
+  `a/cross.webp` is the lit cross hung beside every `I.shop5` (farmacia).
   `M.rub` is the rubble core seen at the broken ends of Ponte Rotto.
 - **Passers-by (`pglb()` in `people.js`, `latePeople()` in `game.js`).**
   `people.glb` holds nine realistic people `n0`-`n8`, one mesh each (near
@@ -460,6 +463,11 @@ above before considering it done.
   kicks instead when `beside(p)`; `swap(p)` turns to the next. Coins stand on
   `TIN`, `pkOf(i)` says which kind (only espresso when nobody else rides).
   Rivals (`p.ai`) have only `p.oil`; always go through `has()`/`spend()`.
+  **Speed and camera:** the owner found the old speed (41 m/s) too fast and the
+  camera too far away; they want to feel inside Rome. Top is 24 m/s on wide roads,
+  16 in the lanes, +9/+6 with turbo, and traffic, patrols, slipstream, near miss,
+  engine and speed lines are tuned to that. The camera sits 3.3-3.5 m behind and
+  low, and follows tightly (`k=16`: a softer one falls metres behind at speed).
   **Steering:** `steer()`. On phones the gas is automatic and a finger moves
   `K.gl`, the wanted place across the road in metres; the Vespa goes there and
   stays (no lanes). `opt.str` = 1 gives ◀ ▶ buttons, `opt.ag` automatic gas on

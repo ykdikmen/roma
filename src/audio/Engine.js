@@ -16,7 +16,7 @@ const ENGINE=(()=>{let N=null,r=0;
  /* p: on, vol, d seconds, gas 0/1, vel, turbo 0..1, skid 0..1, buf [idle, drive] with their loop lengths len */
  function tick(ac,mst,p){const n=init(ac,mst),t=ac.currentTime,set=(a,v,k)=>a.setTargetAtTime(v,t,k);
   if(!n.si&&p.buf[0])n.si=loop(ac,p.buf[0],p.len[0],n.i);if(!n.sd&&p.buf[1])n.sd=loop(ac,p.buf[1],p.len[1],n.b);
-  const v=clamp(p.vel/40),to=p.on?p.gas?.30+.48*v+p.turbo*.22:.40*v:0;r+=(to-r)*Math.min(1,p.d*(to>r?1.9:1.3));
+  const v=clamp(p.vel/27),to=p.on?p.gas?.30+.48*v+p.turbo*.22:.40*v:0;r+=(to-r)*Math.min(1,p.d*(to>r?1.9:1.3));
   const m=sst(.05,.26,r),wob=1+Math.sin(t*1.7)*.006+Math.sin(t*4.3)*.004;
   set(n.g.gain,p.vol,.08);set(n.i.gain,p.on?(1-m)*.24:0,.12);set(n.b.gain,p.on?m*lerp(.46,.62,r)*(p.gas?1:.72):0,.12);
   if(n.si)set(n.si.playbackRate,lerp(.96,1.55,m)*wob,.08);if(n.sd)set(n.sd.playbackRate,lerp(.66,1.04,r)*wob,.08);

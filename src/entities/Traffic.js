@@ -40,9 +40,9 @@ const TRAF=(()=>{let mat,bar,glowT,sir=null;const PAT=[],lerpV=(a,b,k)=>a+(b-a)*
   chase(o){if(!o.m.cc||o.dir<0||o.run!=null||narrow(o.s)>.2)return 0;o.run=13;o.slow=0;return 1},
   tick(d,t,cars,S,O,vel,ev){for(const g of PAT)if(g.visible)flash(g,0,t);let near=null;
    for(const o of cars){if(!o.m.cc)continue;if(!(o.run>0)){flash(o.m,o.dir<0,t);continue}
-    /* someone was reported (o.tg): the patrol is after that rider, and staying close for 4.5 s is enough to stop them */const T=o.tg||{S,O,vel};if(!o.tg||!T.ai||!near)near=o;flash(o.m,1,t);o.run-=d;const gap=T.S-o.s;let v=clamp(T.vel+(gap-9)*1.1,gap<4?0:6,o.tg?50:47);if(gap<7)v=Math.min(v,T.vel*.9);if(o.tg&&gap<14&&gap>-5)o.ct+=d;o.v=lerpV(o.v,v,d*2.2);o.v0=o.v;
+    /* someone was reported (o.tg): the patrol is after that rider, and staying close for 4.5 s is enough to stop them */const T=o.tg||{S,O,vel};if(!o.tg||!T.ai||!near)near=o;flash(o.m,1,t);o.run-=d;const gap=T.S-o.s;let v=clamp(T.vel+(gap-9)*1.1,gap<4?0:5,o.tg?31:29);if(gap<7)v=Math.min(v,T.vel*.9);if(o.tg&&gap<14&&gap>-5)o.ct+=d;o.v=lerpV(o.v,v,d*2.2);o.v0=o.v;
     let side=T.O;for(const q of cars)if(q!=o){const g=q.s-o.s;if(q.dir>0&&g>-4&&g<34){q.lt=hw(q.s)-(q.m.W||.84)-.15;side=.2}else if(q.dir<0&&g>0&&g<40)side=Math.max(side,.7)}
-    o.lt=clamp(side,-1,hw(o.s)-1);o.slow=T.vel<8&&gap<16&&gap>0?o.slow+d:0;
+    o.lt=clamp(side,-1,hw(o.s)-1);o.slow=T.vel<6&&gap<16&&gap>0?o.slow+d:0;
     const end=o.slow>1.4||o.ct>4.5?'stop':narrow(T.S)>.4||gap>62||o.run<=0?'lost':'';if(end){o.run=0;o.v0=10;ev(end,o)}}
    sir=near;return near},
   /* two-tone siren, synthesised like the engine; w is how loud (0 stops it) */
