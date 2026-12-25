@@ -450,8 +450,11 @@ above before considering it done.
   (`PSU`), Lungotevere (`LU0/LU1`), Trastevere, the climb, the square of the
   Fontanone (`FQ`, `fontanoneSq()`), Gianicolo, St Peter's (`SP`,
   `sanPietro()`), Via della Conciliazione (`VAT`), Ponte Vittorio (`PVE`) and
-  Corso Vittorio (`CV`). The square was modelled from frames of the owner's
-  tour videos, which show guests: reference only, never commit them. The Colosseum is at `CO` (centre, half
+  Corso Vittorio (`CV`). That square and Piazza
+  Pietro d'Illiria (`santaSabina()`: mask fountain on the outside of the garden
+  wall, portico, basilica; in garden metres `gp(a,b)`, and `WK.garden.in` lets
+  you walk there) were modelled from frames of the owner's tour videos, which
+  show guests: reference only, never commit them. The Colosseum is at `CO` (centre, half
   axes at real size), not at 0,0: use `E_(x,z)` for a station given in metres
   from it. `SG0/SG1` and `VM0/VM1` are the ends of San Gregorio and Circo
   Massimo; `vc(x,z)`/`vp(t,o)` convert to and from metres along and right of
