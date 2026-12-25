@@ -104,8 +104,7 @@ src/effects/particles.js   pooled GPU point-sprite particles (dust, smoke, spark
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
 src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's initR()) + the #vig vignette overlay, see below
 src/audio/melody.js        the horn fanfare sequencer
-src/audio/EngineSynth.js  NEW: Web Audio synthesis (oscillators + noise, no mp3) for the
-                     player's own engine/skid/wind sound - see "Synthesised engine..." below
+src/audio/Engine.js         the player's own engine, wind and tyres, from two scooter recordings
 ```
 
 `src/` is the (partial) product of an ongoing modularization. Physics, three
@@ -384,19 +383,11 @@ above before considering it done.
   Balconies with flower pots and café umbrellas were already dense
   throughout (`I.balc`/`I.flower`/`I.umb0`/`I.umb1` in `world.js`); this
   pass didn't touch their tuned spawn probabilities.
-- **Synthesised engine/skid/wind audio (`src/audio/EngineSynth.js`), cobblestone
-  feel, and the Near Miss mechanic (`game.js`).** `ENGINE` is a from-scratch
-  Web Audio graph (oscillators + an in-memory noise buffer, no mp3) for the
-  *player's own* motor, skid/brake and wind - `ENGINE.init(ac,mst)` is called
-  once from `wake()`, `ENGINE.tick(ac,mst,{on,vol,rate,mix,turbo,vel,skid})`
-  every frame from `amb(d)`, replacing the two `lev('s_idle'/'s_drive',...)`
-  lines that used to pitch a looping sample via `playbackRate` - same
-  `gear`/`rate`/`mix` math as before, just driving oscillator frequency/filter
-  cutoff instead. `skid` is derived from `Me.dft`/`Me.brk` (set in `drive()`
-  alongside the existing local `dft`/`brk` flags) and `Me.sl` (oil slip).
-  Other riders' engines (`engines()`'s positional `ENG[]` pool, still
-  sample-based) are untouched - this only replaces the always-centered sound
-  of your own Vespa. **Cobblestone (sampietrini) regions and a camera/vehicle
+- **Engine sound (`src/audio/Engine.js`), cobblestone feel, and the Near Miss
+  mechanic (`game.js`).** `ENGINE` blends the recordings `s_idle` and `s_drive`
+  by revs. A Vespa is automatic: no gear steps, narrow low band, quiet. An
+  oscillator version was loud and buzzy and the owner disliked it. Other
+  riders' engines are `engines()`'s positional `ENG[]` pool. **Cobblestone (sampietrini) regions and a camera/vehicle
   vibration on them already existed before this pass** - don't rebuild them:
   `narrow(s)` (`src/environment/road.js`) already flags the old-town/
   cobblestone stretch, `cobb` (`drive()`) already softens grip there, `setV()`
@@ -467,7 +458,9 @@ above before considering it done.
   tour's stops. The owner's tour photos show guests' faces: use them only as
   reference, never commit them.
 - **Place facts, tips, difficulty (`game.js`).** `FACT[i]` belongs to `NOW[i]`
-  (same order) and shows under the place name in a race; check a fact before
+  (same order) and shows in the pause panel. While riding only the place name is
+  on screen, small, under the progress line: the owner found the big banner in
+  the middle blocked the view, don't bring it back; check a fact before
   changing it. `tips()` shows each first-race tip once ever (`rv_tip` bitmask).
   `lv` (`rv_lv`, -3..4) makes solo rivals a little faster after a win and
   slower after a last place. `kapAt(s)` (road.js) is the bend sharpness and
