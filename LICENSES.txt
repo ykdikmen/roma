@@ -4,6 +4,13 @@ MQTT.js 5.10.1 (MIT, MQTT.js contributors)
 Vespa model based on "vespa primavera sprint" by ndnosleep, CC BY 4.0, simplified and recoloured
 public/models/ape.glb: from "1DAE10 Gilles Styns - Assisi 5 completed props" by GillesStyns (sketchfab.com/GillesStyns), CC BY 4.0, simplified
 public/models/bus.glb: from "Traffic Ai Vehicles Lowpoly" by 00amza (sketchfab.com/00amza), CC BY 4.0, simplified and recoloured
+a/p_sam.webp street setts: from "Cobblestones in Rome" by Grooveholmes (sketchfab.com/Grooveholmes), CC BY 4.0, evened out and made to tile
+a/crk.webp cracks in the asphalt: from "Broken Asphalt" by burindunsmor (sketchfab.com/burindunsmor), CC BY 4.0, reduced to a small picture
+public/models/bench.glb: from "Realistic Park Bench | Game Environment Prop" by GAMICO (sketchfab.com/gamico), CC BY 4.0, simplified
+public/models/weeds.glb: from "Undergrowth pack (lowpoly, game-ready)" by LOLIPOP (sketchfab.com/lolipop_1707), CC BY 4.0, regrouped
+public/models/px.glb: from "Vespa px125" by alban (sketchfab.com/alban), CC BY 4.0, simplified, number plate removed, recoloured in the game
+public/models/pigeon.glb: from "Pigeon" by kenchoo (sketchfab.com/kenchoo), CC BY 4.0, simplified, wings added
+public/models/fence.glb: rebuilt with the surfaces of "Old Sidewalk" by GilbertoMartini (sketchfab.com/GilbertoMartini), CC BY 4.0
 a/p_*.webp wall, brick and stone surfaces: made from Poly Haven scans (CC0) by Rob Tuytel and Charlotte Baglioni; grass, gravel, roof and bark generated
 src/environment/real.js building outlines, trees and walls: (c) OpenStreetMap contributors, via Overture Maps Foundation, Open Database License (ODbL) 1.0, openstreetmap.org/copyright
 Movements: Microsoft Rocketbox (MIT). Bust, cannon: Poly Haven (CC0). Sounds: Freesound and Kenney (CC0). Music rendered with FluidR3 (CC BY 3.0).

@@ -15,16 +15,16 @@ function tx(n,m,fn,str=2,rough){
  ca.putImageData(A,0,0);cb.putImageData(B,0,0);const T=c=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/m,1/m);t.anisotropy=8;return t};
  const map=T(a),normalMap=T(b);map.encoding=THREE.sRGBEncoding;return{map,normalMap}}
 const M={};
-const texs=[];function ptx(f,m,o={}){AS.left++;const d=()=>{AS.left--},t=new THREE.TextureLoader().load('a/'+f+'.webp?u=3',d,undefined,d);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.encoding=THREE.sRGBEncoding;t.repeat.set(1/(m[0]??m),1/(m[1]??m));return t}
+const texs=[];function ptx(f,m,o={}){AS.left++;const d=()=>{AS.left--},t=new THREE.TextureLoader().load('a/'+f+'.webp?u=6',d,undefined,d);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.encoding=THREE.sRGBEncoding;t.repeat.set(1/(m[0]??m),1/(m[1]??m));return t}
 const cnv=(w,h,f,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
 function makeMaterials(){
  const p=(f,m,o,q)=>film({map:ptx(f,m),...o},q);
  /* streets catch the low sun like polished stone */
  const wet=k=>({fo:`{vec3 wv2=inverseTransformDirection(normalize(vViewPosition),viewMatrix);float lm=dot(diffuseColor.rgb,vec3(.33)),g_=pow(1.-clamp(wv2.y,0.,1.),4.)*pow(max(dot(-normalize(wv2.xz+1e-4),normalize(fSd.xz)),0.),2.);outgoingLight+=fSc*g_*smoothstep(.10,.42,lm)*${k};}`});
- M.asphalt=p('p_asp',9,{color:C('#e6dfe2')},wet('.10'));M.cobble=p('p_cob',2.5,{},wet('.30'));
+ M.asphalt=p('p_asp',9,{color:C('#e6dfe2')},wet('.10'));M.cobble=p('p_sam',2.5,{color:new THREE.Color(1.55,1.5,1.45)},wet('.30'));
  /* the carriageway: ribbon() lays its uv in metres (across, along), so wear follows the lanes - polished wheel tracks, dirt in the gutters, large stains that hide the repeat */
  const road=(f,m,trk,k,mot,c)=>p(f,m,{color:new THREE.Color(c,c,c)},{...wet(k),fc:`{float o_=abs(vUv.x*${m.toFixed(1)}),a_=texture2D(map,vUv*.09,4.).g,b_=texture2D(map,vUv.yx*.023+.37,4.).g,g_=dot(texture2D(map,vUv,9.).rgb,vec3(.333))+.001;float w_=exp(-pow((abs(o_-2.3)-.74)/.30,2.));diffuseColor.rgb*=clamp(1.+(a_/g_-1.)*${mot}+(b_/g_-1.)*${mot}*1.3,.8,1.18)*(1.+w_*${trk});diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.66,.60,.52),smoothstep(3.7,4.9,o_)*.8);}`});
- M.asf=road('p_asf',5,'-.12','.10','.7',1);M.sam=road('p_sam',2.4,'.20','.26','.8',1.3);M.pave=p('p_pav',3.6,{},wet('.10'));
+ M.asf=road('p_asf',5,'-.12','.10','.7',1);M.sam=road('p_sam',2.5,'.16','.26','.6',1.35);M.pave=p('p_pav',3.6,{},wet('.10'));
  /* rain streaks and old stains out of the wall's own texture, read again stretched and slow: no two houses weather alike */
  const wx=(k,q=1)=>({fc:`{float s_=texture2D(map,vec2(vUv.x*1.7,vUv.y*.045),1.).g,b_=texture2D(map,vUv*.13+.21,3.).g,m_=texture2D(map,vUv,9.).g;float d_=clamp((m_-s_)*${(5*q).toFixed(1)}+(m_-b_)*${(6*q).toFixed(1)},-.12,.42);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.60,.55,.48),clamp(d_,0.,1.)*${k.toFixed(2)})*(1.+max(-d_,0.)*.35);}`});
  M.plaster=p('p_pla',7,{},wx(.72));M.plasterB=p('p_plb',8,{},wx(.8));M.plasterC=p('p_pla',11,{},wx(.85));M.stone=p('p_sto',5.2,{},wx(1.1,.8));M.marble=p('p_pla',5,{color:C('#fffaf2')},wx(.42));M.marbleW=p('p_pla',5,{color:new THREE.Color(1.32,1.26,1.16)},wx(.22));M.brick=p('p_brk',3.4,{},wx(.7,.7));M.roof=p('p_roof',2.7);M.gravel=p('p_grv',4.2);M.bark=p('p_brkt',1.5);

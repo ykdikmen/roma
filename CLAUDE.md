@@ -409,8 +409,18 @@ above before considering it done.
   patrol holds ~9 m behind you, and it ends by outrunning it, time, the
   narrow lanes (`lost`) or by stopping (`stop`). The siren is synthesised.
 - **Road surface.** The carriageway uses `M.asf` (asphalt) and `M.sam`
-  (sampietrini), built by `road()` in `core.js`; wheel tracks and gutter dirt
+  (sampietrini, baked from a CC BY scan of a real street in Rome, rows across
+  the road; `M.cobble` shares it), built by `road()` in `core.js`; wheel tracks and gutter dirt
   come from the ribbon's metric uv, so only use them with `ribbon()`.
+- **Late scenery (`lateScenery()` in `EnvironmentSpawner.js`).** `bench.glb`
+  swaps shape and material of the `I.bench` meshes in place, `weeds.glb` (three
+  clumps) goes along kerbs and wall feet; both load after the city is playable
+  and may be missing. `px.glb` (scanned PX 125, number plate painted out) gives
+  parked Vespas in four colours by a shader line that recolours only the red,
+  `fence.glb` is the railing along Via di San Gregorio, `pigeon.glb` replaces
+  the bird of `street.js` through `STREET.bird()` (its last 16 points are the
+  wings). `a/crk.webp` replaces cells 2 and 3 of the decal sheet
+  (broken asphalt). Baked meshes have no vertex colours: `vertexColors:false`.
 - **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
   `SOC` only draws; `game.js` owns the state. Names go through `setNick()`
   (any `<input data-nm="1|2|3">`), `nameOf(p)` works for you, local players,
@@ -450,8 +460,11 @@ above before considering it done.
   (`PSU`), Lungotevere (`LU0/LU1`), Trastevere, the climb, the square of the
   Fontanone (`FQ`, `fontanoneSq()`), Gianicolo, St Peter's (`SP`,
   `sanPietro()`), Via della Conciliazione (`VAT`), Ponte Vittorio (`PVE`) and
-  Corso Vittorio (`CV`). The square was modelled from frames of the owner's
-  tour videos, which show guests: reference only, never commit them. The Colosseum is at `CO` (centre, half
+  Corso Vittorio (`CV`). That square and Piazza
+  Pietro d'Illiria (`santaSabina()`: mask fountain on the outside of the garden
+  wall, portico, basilica; in garden metres `gp(a,b)`, and `WK.garden.in` lets
+  you walk there) were modelled from frames of the owner's tour videos, which
+  show guests: reference only, never commit them. The Colosseum is at `CO` (centre, half
   axes at real size), not at 0,0: use `E_(x,z)` for a station given in metres
   from it. `SG0/SG1` and `VM0/VM1` are the ends of San Gregorio and Circo
   Massimo; `vc(x,z)`/`vp(t,o)` convert to and from metres along and right of
