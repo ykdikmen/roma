@@ -35,3 +35,11 @@ function* spawnStreetLife(B,sc){
   for(let i=0;i<7;i++){const a=-.8+i*.27;if(i==3)continue;I['umb'+i%2].add(-882+Math.cos(a)*27,38,-120+Math.sin(a)*27,0,1);I.tab.add(-882+Math.cos(a)*27+.7,38,-120+Math.sin(a)*27,0,1);I.cha.add(-882+Math.cos(a)*27+.7,38,-120+Math.sin(a)*27-.6,0,1);I.cha.add(-882+Math.cos(a)*27+.7,38,-120+Math.sin(a)*27+.6,3.14,1)}
  }
 }
+/* baked models that arrive after the city is playable: the real park bench takes the place of the boxy ones (same meshes, new shape and material), and weeds grow along the kerbs and wall feet. Nothing waits for them, and without them the old look stays. */
+async function lateScenery(sc){const[be,we]=await Promise.all([ASSET.glb('public/models/bench.glb'),ASSET.glb('public/models/weeds.glb')]),n=sc.children.length;
+ be&&be.traverse(q=>{if(!q.isMesh)return;const m=film({map:q.material.map,vertexColors:false});for(const o of sc.children)if(o.name=='bench'){const s=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=q.geometry.clone();o.geometry.boundingSphere=s;o.material=m}});
+ if(we){let sd=11;const r=(a,b)=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return a+(b-a)*sd/4294967296},G=[],K=[0,1,2].map(()=>new Inst(120,48));let mp;we.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});
+  const m=film({map:mp,vertexColors:false,alphaTest:.45,side:THREE.DoubleSide},{wrap:.5}),put=(s,o,z)=>{const p=at(s,o),y=narrow(s)>.3?p.y+.06:p.y+.16;K[Math.floor(r(0,2.999))].add(p.x,y,p.z,r(0,6.28),z)};
+  for(let s=14;s<PL-14;s+=r(1.2,5)){const q=r(0,1)<.5?-1:1,c=at(s);if(rd(c.x,c.z)<38||s>CV&&s<PL-120&&r(0,1)<.6)continue;const N=narrow(s);if(N>.05&&N<.95)continue;if(N>.5)put(s,q*(hw(s)+r(.02,.12)),r(.4,.7));else put(s,q*(r(0,1)<.45?5+r(.03,.12):7.85+r(0,.12)),r(.5,.95))}
+  K.forEach((k,i)=>{k.n='weed';k.build(sc,G[i],m,false)})}
+ SHADE.fix(sc.children.slice(n))}

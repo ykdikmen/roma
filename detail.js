@@ -21,6 +21,8 @@ function detailMaterials(){
   cell(x,13,x=>{for(let r=112;r>14;r-=20){const n=Math.round(r*6.283/25);for(let i=0;i<n;i++){x.save();x.translate(128,128);x.rotate((i+(r/20&1)*.5)/n*6.283);x.translate(r-8,0);x.fillStyle=pick(['#8b8985','#9c9994','#777572','#aaa59c']);x.beginPath();x.roundRect(-8,-11,16,22,4);x.fill();x.restore()}}x.fillStyle='#d8cfc6';x.beginPath();x.arc(128,128,14,0,7);x.fill()});
   cell(x,14,x=>{x.fillStyle='rgba(242,196,58,.9)';for(let i=0;i<5;i++){x.beginPath();x.moveTo(20,i*56);x.lineTo(236,i*56+60);x.lineTo(236,i*56+82);x.lineTo(20,i*56+22);x.fill()}});
   cell(x,15,x=>{const g=x.createRadialGradient(128,128,8,128,128,120);g.addColorStop(0,'rgba(38,26,44,.55)');g.addColorStop(1,'rgba(38,26,44,0)');x.fillStyle=g;x.fillRect(0,0,256,256)})});
+ /* cells 2 and 3 become real broken asphalt (from a scan) as soon as the picture is there */
+ {const m=new Image();m.onload=()=>{const x=sheet.image.getContext('2d');x.clearRect(512,0,512,256);x.drawImage(m,512,0);sheet.needsUpdate=true};m.src='a/crk.webp'}
  M.decal=film({map:sheet,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
  /* boards with words: 2 columns, 16 rows */
  M.words=film({map:cnv(1024,1024,x=>{x.fillStyle='#fff';x.fillRect(0,0,1024,1024);WORDS.forEach(([s,k],i)=>{const X=i%2*512,Y=Math.floor(i/2)*64,[bg,fg,ft]=WSTY[k];x.fillStyle=bg;x.fillRect(X,Y,512,64);x.strokeStyle=fg;x.lineWidth=3;if(k!='cut'&&k!='red')x.strokeRect(X+6,Y+6,500,52);x.fillStyle=fg;x.textAlign='center';let z=k=='cut'?40:36;do x.font=`${z}px ${ft}`;while(x.measureText(s).width>470&&--z>12);x.font=`700 ${z}px ${ft}`;x.fillText(s,X+256,Y+33+z*.34)})}),side:THREE.DoubleSide});

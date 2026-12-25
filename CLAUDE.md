@@ -409,9 +409,14 @@ above before considering it done.
   patrol holds ~9 m behind you, and it ends by outrunning it, time, the
   narrow lanes (`lost`) or by stopping (`stop`). The siren is synthesised.
 - **Road surface.** The carriageway uses `M.asf` (asphalt) and `M.sam`
-  (sampietrini, straight rows of square basalt setts as in the owner's videos,
-  baked from a CC BY model; `M.cobble` shares it), built by `road()` in `core.js`; wheel tracks and gutter dirt
+  (sampietrini, baked from a CC BY scan of a real street in Rome, rows across
+  the road; `M.cobble` shares it), built by `road()` in `core.js`; wheel tracks and gutter dirt
   come from the ribbon's metric uv, so only use them with `ribbon()`.
+- **Late scenery (`lateScenery()` in `EnvironmentSpawner.js`).** `bench.glb`
+  swaps shape and material of the `I.bench` meshes in place, `weeds.glb` (three
+  clumps) goes along kerbs and wall feet; both load after the city is playable
+  and may be missing. `a/crk.webp` replaces cells 2 and 3 of the decal sheet
+  (broken asphalt). Baked meshes have no vertex colours: `vertexColors:false`.
 - **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
   `SOC` only draws; `game.js` owns the state. Names go through `setNick()`
   (any `<input data-nm="1|2|3">`), `nameOf(p)` works for you, local players,
