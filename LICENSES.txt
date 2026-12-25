@@ -14,6 +14,13 @@ public/models/pine.glb, a/pine.webp: from "Umbrella pine" by Alwoke (sketchfab.c
 public/models/gate.glb: from "Door_ Doors" by adventurer (sketchfab.com/ahmagh2e), CC BY 4.0, simplified and recoloured
 a/p_doo.webp house doors: from "Door_Wooden_Old" by Mehdi Shahsavan (sketchfab.com/ahmagh2e), CC BY 4.0, turned into a small picture
 a/p_blk.webp river walls: from "Limestone Wall | Tile Texture" by CATholic (sketchfab.com/CATholic), CC BY 4.0, joints recoloured
+public/models/fiat.glb: from "Fiat 500 Low-poly" by denoises (sketchfab.com/denoises), CC BY 4.0, simplified, wheels rebuilt, number plates removed
+a/rose.webp: pictures of "Rose Bush - Detailed" by ramakarl (sketchfab.com/ramakarl) and "Garden Flower - vegetation" by raguramkgr (sketchfab.com/ragukgr), CC BY 4.0, recoloured
+a/leaf.webp laurel of hedges and bushes: from "Flowers" by Miguel-Angel (sketchfab.com/Miguel-Angel), CC BY 4.0, rearranged
+a/grass.webp: from "Grass" by Cosmic_dust (sketchfab.com/Cosmic_dust) and "Simple grass chunks" by 3dhdscan (sketchfab.com/3dhdscan), CC BY 4.0, rearranged and recoloured
+a/menu.webp cafe board: from "Welcome Sign Restaurant" by Yudhist.K.A (sketchfab.com/yudispedia), CC BY 4.0, new words
+a/segn.webp street signs: from "Chinese Road Signs" by bobymonsuta (sketchfab.com/bobymonsuta), CC BY 4.0, four signs that are the same in Italy
+a/p_rub.webp rubble core of Ponte Rotto: from "Stone Bridge" by xplanepilot (sketchfab.com/xplanepilot), CC BY 4.0, recoloured and made to tile
 public/models/fence.glb: rebuilt with the surfaces of "Old Sidewalk" by GilbertoMartini (sketchfab.com/GilbertoMartini), CC BY 4.0
 a/p_*.webp wall, brick and stone surfaces: made from Poly Haven scans (CC0) by Rob Tuytel and Charlotte Baglioni; grass, gravel, roof and bark generated
 src/environment/real.js building outlines, trees and walls: (c) OpenStreetMap contributors, via Overture Maps Foundation, Open Database License (ODbL) 1.0, openstreetmap.org/copyright
