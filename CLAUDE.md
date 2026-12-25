@@ -103,6 +103,8 @@ src/effects/particles.js   pooled GPU point-sprite particles (dust, smoke, spark
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
 src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's initR()) + the #vig vignette overlay, see below
 src/audio/melody.js        the horn fanfare sequencer
+src/audio/EngineSynth.js  NEW: Web Audio synthesis (oscillators + noise, no mp3) for the
+                     player's own engine/skid/wind sound - see "Synthesised engine..." below
 ```
 
 `src/` is the (partial) product of an ongoing modularization. Physics, three
@@ -398,6 +400,37 @@ above before considering it done.
   Balconies with flower pots and café umbrellas were already dense
   throughout (`I.balc`/`I.flower`/`I.umb0`/`I.umb1` in `world.js`); this
   pass didn't touch their tuned spawn probabilities.
+- **Synthesised engine/skid/wind audio (`src/audio/EngineSynth.js`), cobblestone
+  feel, and the Near Miss mechanic (`game.js`).** `ENGINE` is a from-scratch
+  Web Audio graph (oscillators + an in-memory noise buffer, no mp3) for the
+  *player's own* motor, skid/brake and wind - `ENGINE.init(ac,mst)` is called
+  once from `wake()`, `ENGINE.tick(ac,mst,{on,vol,rate,mix,turbo,vel,skid})`
+  every frame from `amb(d)`, replacing the two `lev('s_idle'/'s_drive',...)`
+  lines that used to pitch a looping sample via `playbackRate` - same
+  `gear`/`rate`/`mix` math as before, just driving oscillator frequency/filter
+  cutoff instead. `skid` is derived from `Me.dft`/`Me.brk` (set in `drive()`
+  alongside the existing local `dft`/`brk` flags) and `Me.sl` (oil slip).
+  Other riders' engines (`engines()`'s positional `ENG[]` pool, still
+  sample-based) are untouched - this only replaces the always-centered sound
+  of your own Vespa. **Cobblestone (sampietrini) regions and a camera/vehicle
+  vibration on them already existed before this pass** - don't rebuild them:
+  `narrow(s)` (`src/environment/road.js`) already flags the old-town/
+  cobblestone stretch, `cobb` (`drive()`) already softens grip there, `setV()`
+  already jitters the Vespa model's own position (`j=...*cobb*...`), and
+  `camera(d)`'s ride branch already shakes the camera itself on it (`mg=
+  (narrow(S)>.5?.008:.003)*...`, doubled on cobblestone vs. smooth road). If
+  asked to make this more pronounced, tune those existing constants rather
+  than adding a second, parallel vibration system. **Near Miss is genuinely
+  new**: `drive()`'s existing per-car loop (collision/jump-over) gains one
+  check, right where `ds`/`dO`/`Lh`/`Wh`/`rel`/`ad` are already computed for
+  the collision test - a close lateral pass (`ad` just outside the collision
+  width `Wh`) at real closing speed (`rel>9`) that never actually collides,
+  for `p==Me` only, deduped per car via `o['nm'+i]` (same pattern as the
+  existing `o['j'+i]` jump-over flag). `nearMiss()` pops `'Near Miss! +N'`
+  (`pop()`, the existing on-screen-text helper), stacks a new `nmMult` score
+  multiplier (decays back to 1 via `nmT`, ticked in `ride()`), and grants a
+  short free-nitro burst by setting `Me.bst` - the same timer `wantB`/drifts/
+  ramps already use to skip the fuel cost, not a new boost mechanism.
 - **The golden-hour arc is already the design, not a bug to "fix".** The
   game already sweeps through a full day-into-sunset arc on every ride:
   `frame()`'s main loop calls
