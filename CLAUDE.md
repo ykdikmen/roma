@@ -87,12 +87,11 @@ src/render/sky.js         hour-of-day sky dome shader, HOUR keyframe table, dist
 world.js             monuments, houses, street rows, trees/plants, buildWorld() generator that assembles the whole city
 src/environment/EnvironmentSpawner.js  NEW: the small-object population pass of buildWorld() — far-city filler, tree
                      scatter, street lamps, parked vehicles, crowd NPCs, the Colosseum-square terrace dressing
-src/environment/ImportedModels.js  NEW: places the (optional) public/models/ .glb dressing dropped in by ASSET,
-                     off-road and after the hand-built city is already playable — see AssetLoader below
 detail.js            road paint/decals, street furniture, signs, gates, a second batch of monuments, detailGeos()
 people.js            Person class: skinned, bone-animated characters (riders, pedestrians), helmet()
 actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade, DYN set + lodMesh for all moving meshes
 src/entities/BikePhysics.js  NEW: the suspension-pitch visual add-on (nose dips/lifts under braking/acceleration) — see below
+src/entities/Traffic.js     Carabinieri patrols (livery shader, lamps, siren, chase), the city bus and the Ape (public/models/*.glb) — see below
 net.js               the standalone (outside claude.ai) multiplayer transport: public MQTT relays, same API as the in-Claude room
 game.js              the orchestrator: renderer/scene setup, driving physics, UI/DOM wiring, input, scoring, cinematics,
                      multiplayer glue, audio mixing, screenshot/video capture, boot() sequencing — the biggest file by far
@@ -229,39 +228,21 @@ constant per file; `ground()` then shifts it so that box's floor sits at
 local `y=0`. Call both once, right after rotation and before translating
 into the scene; after that a caller places it exactly like any other
 roadside object — `obj.position.set(x, gy(x,z)+obj.position.y, z)` and
-`obj.rotation.y = <road heading>` (`at(s,o).ry`). **`src/environment/
-ImportedModels.js`** is the worked example: it drops two extra background
-houses (`public/models/rome_house.glb`) and two parked vehicles
-(`public/models/traffic_vehicles.glb`, a multi-vehicle pack — pick one
-named node out of it with `scene.getObjectByName('BodyAmbulance')` etc.,
-`.clone(true)` it, *then* `fit()`/`ground()` it) onto the existing route.
-It calls the existing `free(x,z,r)` (world.js) with a generous lateral
-offset off the road centreline to find an unoccupied spot — the same
-occupancy check every hand-placed prop already goes through — so an
-imported model can never land in the road, inside a monument's keep-clear
-circle, or on top of another object. It's invoked once from `boot()` in
-`game.js`, **not awaited** and strictly *after* `buildWorld()`/
-`placeModels()` have already finished and the city is on screen: these
-are bonus dressing, loaded over the network, so a slow connection or a
-404 must never hold up the game becoming playable, and `SHADE.fix()` is
-only called on them once they've actually loaded in.
+`obj.rotation.y = <road heading>` (`at(s,o).ry`). **`src/entities/Traffic.js`** is the worked
+example (`model()`): it loads one baked mesh per vehicle, not awaited and
+only after the city is playable, and hands it to `lodMesh()` like any other
+mover.
 
-**Mixing in downloaded, realistic-PBR `.glb` assets is a deliberate,
-narrow exception to the game's own art direction, not a new default.**
-Everything else in the city is built from `Bld`/`film()` — flat, hand-
-tuned, no baked textures at all. A typical downloaded model (Sketchfab
-and similar) is the opposite: baked PBR textures, `MeshStandardMaterial`,
-sometimes hundreds of them in one file. Used up close or at volume, that
-reads as a style clash, not an upgrade, and can add tens of megabytes per
-file to a game that otherwise ships its whole city in `a/`'s ~15 MB. Use
-this path sparingly and only where the mismatch is least visible — far
-background buildings, parked (non-interactive) vehicles — never as a
-replacement for a rideable Vespa, a monument, or anything the camera
-spends a lot of time close to. If asked to import more such models,
-re-derive "does this fit, is it worth the weight" per file the way this
-pass did (inspect node/material/texture counts and real-world scale
-before wiring anything in) rather than assuming every `.glb` handed to
-you belongs in the live scene.
+**Downloaded `.glb` files are baked before they go in, never dropped in raw.**
+Raw Sketchfab packs are 4-230 MB, in arbitrary units and with parts missing
+(the vehicle pack keeps its wheels in separate `Graphic_*` nodes: a body
+cloned by name has none). `ape.glb` and `bus.glb` were extracted offline to a
+single mesh with one small JPEG atlas, in metres, wheels at y=0, nose to +z
+(~0.3 MB each), and are drawn with `film({map})`, so light, fog and shadows
+match the rest. Check `asset.extras.license` first: this is a real tour
+company's site, so **CC BY-NC models may not be used** (`rome_house`,
+`rome_city_scene`, `city_scene_old_rome` are NC), and CC BY ones need a line
+in `LICENSES.txt` and in `album()`.
 
 **Game-feel add-ons that stay separate from `drive()`
 (`src/entities/BikePhysics.js`, `src/effects/PostProcessing.js`)** — FOV
@@ -375,15 +356,16 @@ above before considering it done.
 ## Other things worth knowing
 
 - **Street life (`game.js`'s `cars`/`peds`, `detail.js`'s washing lines).**
-  Traffic (`cars`, spawned/recycled in `ride()`) already drove both ways
-  with full collision against the rider before this pass; the only new
-  piece is organic lane-changing - each car carries a `lcT` countdown and,
-  on expiry, a 45% chance of picking a new lateral target (`lt`) within its
-  own side of the road (checked against nearby same-direction cars first),
-  eased into over a few seconds in the same loop that advances `o.s`.
+  Traffic (`cars`, spawned/recycled in `ride()`) drives both ways. Each
+  vehicle mesh carries `L` (half length) and optionally `W` (half width);
+  the collision and close-pass code in `drive()` needs `L` to be a number -
+  it was `undefined` for every car for a long time, which silently switched
+  off all car collisions. Lane-changing: each car carries a `lcT` countdown
+  and, on expiry, a 45% chance of a new lateral target (`lt`) within its own
+  side of the road, eased into in the loop that advances `o.s`.
   Vehicle variety (hatchback/taxi/sedan/**van**) was already there via
   `makeCar()`. Ambient walking pedestrians (`pedPool`/`peds`, ticked by
-  `pedsTick()`, called from `ride()`) are new: a small pool (capped by `Q`,
+  `pedsTick()`, called from `ride()`): a small pool (capped by `Q`,
   the quality tier) of ordinary `c1`-`c6` `Person` rigs spawned ahead of
   the player on the sidewalk and recycled behind it, exactly like `cars`/
   `pool` - they reuse `goAnim()`, the same walk-cycle call the player's own
@@ -420,17 +402,22 @@ above before considering it done.
   `camera(d)`'s ride branch already shakes the camera itself on it (`mg=
   (narrow(S)>.5?.008:.003)*...`, doubled on cobblestone vs. smooth road). If
   asked to make this more pronounced, tune those existing constants rather
-  than adding a second, parallel vibration system. **Near Miss is genuinely
-  new**: `drive()`'s existing per-car loop (collision/jump-over) gains one
-  check, right where `ds`/`dO`/`Lh`/`Wh`/`rel`/`ad` are already computed for
-  the collision test - a close lateral pass (`ad` just outside the collision
-  width `Wh`) at real closing speed (`rel>9`) that never actually collides,
-  for `p==Me` only, deduped per car via `o['nm'+i]` (same pattern as the
-  existing `o['j'+i]` jump-over flag). `nearMiss()` pops `'Near Miss! +N'`
-  (`pop()`, the existing on-screen-text helper), stacks a new `nmMult` score
-  multiplier (decays back to 1 via `nmT`, ticked in `ride()`), and grants a
-  short free-nitro burst by setting `Me.bst` - the same timer `wantB`/drifts/
-  ramps already use to skip the fuel cost, not a new boost mechanism.
+  than adding a second, parallel vibration system. **Near Miss** is the
+  game's original close-pass reward (the `else` branch of the car loop in
+  `drive()`, awarded once the car is behind you) extended by `nearMiss()`: a
+  multiplier `nmMult` that grows with passes in a row (reset by a crash or
+  after `nmT` seconds) and a short free turbo via `Me.bst`. Keep it one
+  mechanic. Passing a patrol this way starts a chase.
+- **Carabinieri (`src/entities/Traffic.js`).** `TRAF.patrol()` is the
+  hatchback with its livery painted in the shader by object-space position.
+  `TRAF.tick()` (from `ride()`) runs the chase: other cars pull over, the
+  patrol holds ~9 m behind you, and it ends by outrunning it, time, the
+  narrow lanes (`lost`) or by stopping (`stop`). The siren is synthesised.
+- **Road surface.** The carriageway uses `M.asf` (asphalt) and `M.sam`
+  (sampietrini), built by `road()` in `core.js`; wheel tracks and gutter dirt
+  come from the ribbon's metric uv, so only use them with `ribbon()`.
+- **No pizzas.** The boxes on the Vespas were removed at the owner's request;
+  the route is the owner's real tour route - don't change it.
 - **The golden-hour arc is already the design, not a bug to "fix".** The
   game already sweeps through a full day-into-sunset arc on every ride:
   `frame()`'s main loop calls
@@ -442,7 +429,8 @@ above before considering it done.
   screen starts near-dawn (`hour(.15)`); the guided tour's flyover and
   cutscenes explicitly push toward dusk (`hour(2.9*...)`). The house/wall
   palette (`WALL` in `world.js`) is already warm terracotta/ochre tones.
-  **Don't "correct" the lighting or palette toward neutral/midday colours**
+  The dusk keyframes were once strongly violet and were toned to a natural
+  sunset for realism. **Don't "correct" the lighting or palette toward neutral/midday colours**
   — warm and golden is the intended look, reinforced in this pass by ACES
   Filmic tone mapping and the `#vig` vignette (`src/effects/PostProcessing.js`),
   not introduced by it.

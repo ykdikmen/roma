@@ -45,7 +45,7 @@ const ENGINE=(()=>{
   n.lp.frequency.setTargetAtTime(lerp(280,3400,rpm)+p.turbo*900,t,.07);
   n.eg.gain.setTargetAtTime(p.on?lerp(.16,.46,rpm)+p.turbo*.16:0,t,.1);
   n.lfoG.gain.setTargetAtTime(p.on?lerp(.11,.015,rpm):0,t,.12);
-  n.wG.gain.setTargetAtTime(clamp(p.vel/46,0,1)*.20,t,.15);n.wbp.frequency.setTargetAtTime(lerp(700,2400,clamp(p.vel/40,0,1)),t,.2);
-  n.sG.gain.setTargetAtTime((p.skid||0)*.46,t,.04)}
+  n.wG.gain.setTargetAtTime((p.on?clamp(p.vel/46,0,1):0)*.20,t,.15);n.wbp.frequency.setTargetAtTime(lerp(700,2400,clamp(p.vel/40,0,1)),t,.2);
+  n.sG.gain.setTargetAtTime((p.on?p.skid:0)*.46,t,.04)}
  return{init,tick}
 })();

@@ -5,7 +5,7 @@ const CM={};function uMat(c){return CM[c||'']||(CM[c||'']=uber(c?C(c):null))}
 const DYN=new Set();function lodMesh(G,m,far=16,K=THREE.Mesh){const o=new K(G[0],m);o.G=G;o.far=far;o.castShadow=o.receiveShadow=true;DYN.add(o);return o}
 function bmesh(n,c,far){const G=lods(BK[n]),o=lodMesh(G,uMat(c),far);o.name=n;return o}
 function carInto(B){const t=pick(CAR);PC.push([B.T.clone(),t,pick(CARC)])}
-function makeCar(i){const t=['chatch','ctaxi','c500','cvan','c500','chatch'][i%6],g=bmesh(t,t=='ctaxi'?'#fbf6ea':t=='cvan'?'#8fc0dc':CARC[(i*3+1)%CARC.length]);g.L=BK[t].L;return g}
+function makeCar(i){const t=['chatch','ctaxi','c500','cvan','c500','chatch'][i%6],g=bmesh(t,t=='ctaxi'?'#fbf6ea':t=='cvan'?'#8fc0dc':CARC[(i*3+1)%CARC.length]);g.L=BK[t].ex[2]/2;return g}
 /* many copies of a packed model, tinted per copy */
 function binst(n,L,par,cast=true){const by={};L.forEach(q=>{const e=q[0].elements;(by[Math.floor(e[12]/90)+','+Math.floor(e[14]/90)]||=[]).push(q)});for(const k in by){const Q=by[k],b=new THREE.Box3(),v=V(0,0,0);Q.forEach(([x])=>b.expandByPoint(v.setFromMatrixPosition(x)));const sp=new THREE.Sphere(b.getCenter(V(0,0,0)),b.getSize(v).length()/2+3),G=lods(BK[n],BK[n].at,sp);instM(G,uMat(''),Q.map(q=>q[0]),Q.map(q=>C(q[2])),n,190,par,cast)}}
 /* instanced copies with the same three levels, chosen by distance to the whole cluster */

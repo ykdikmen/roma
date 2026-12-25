@@ -131,10 +131,10 @@ function* buildWorld(sc){const B=new Bld();
  makeTerrain(sc);yield .12;
  /* streets */
  const e=.05,wide=(a,b)=>{},L=PL;const cob=[[0,sNear(118,10)],[SA-150,sNear(-590,392)],[TR0-30,SB+60],[sNear(-255,-143),L]],isC=s=>cob.some(c=>s>=c[0]&&s<c[1]);
- for(let s=0;s<L;s+=30){const s1=Math.min(L,s+30.5),k=isC(s+15);B.r='st'+Math.floor(s/300);ribbon(B,k?'cobble':'asphalt',s,s1,q=>-hw(q),q=>hw(q),e);
+ for(let s=0;s<L;s+=30){const s1=Math.min(L,s+30.5),k=isC(s+15);B.r='st'+Math.floor(s/300);ribbon(B,k?'sam':'asf',s,s1,q=>-hw(q),q=>hw(q),e);
   if(!k)for(let d=s;d<s+30;d+=6)ribbon(B,'solid',d,d+3,-.08,.08,e+.012,'#cfc8b8');
   const p=at(s+15),nr=narrow(s+15),rv=rd(p.x,p.z)<38;if(nr<.3&&!rv)for(const q of[-1,1]){const a=5,b=8;if(q>0)ribbon(B,'pave',s,s1,a,b,.17,'#cfc6b6');else ribbon(B,'pave',s,s1,-b,-a,.17,'#cfc6b6');ribbon(B,'curb',s,s1,q*a,q*a,.17,'#b9ae98',0);ribbon(B,'curb',s,s1,q*b,q*b,.17,'#b9ae98',-.8)}
-  else if(!rv)for(const q of[-1,1])ribbon(B,'cobble',s,s1,q>0?z=>hw(z):-6.5,q>0?6.5:z=>-hw(z),.07,'#d8d0c4')}
+  else if(!rv)for(const q of[-1,1])ribbon(B,'sam',s,s1,q>0?z=>hw(z):-6.5,q>0?6.5:z=>-hw(z),.07,'#d8d0c4')}
  yield .2;
  colosseum(B);B.loc(-103,0,74,.35,()=>constantine(B));yield .32;
  /* Palatine + circus */
