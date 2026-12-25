@@ -2,5 +2,7 @@ three.js r147 (MIT, three.js authors)
 Rapier 0.21 physics engine (Apache-2.0, Dimforge)
 MQTT.js 5.10.1 (MIT, MQTT.js contributors)
 Vespa model based on "vespa primavera sprint" by ndnosleep, CC BY 4.0, simplified and recoloured
+public/models/ape.glb: from "1DAE10 Gilles Styns - Assisi 5 completed props" by GillesStyns (sketchfab.com/GillesStyns), CC BY 4.0, simplified
+public/models/bus.glb: from "Traffic Ai Vehicles Lowpoly" by 00amza (sketchfab.com/00amza), CC BY 4.0, simplified and recoloured
 Movements: Microsoft Rocketbox (MIT). Bust, cannon: Poly Haven (CC0). Sounds: Freesound and Kenney (CC0). Music rendered with FluidR3 (CC BY 3.0).
 Photo credits are shown next to each photo in the game.
