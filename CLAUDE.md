@@ -92,6 +92,7 @@ people.js            Person class: skinned, bone-animated characters (riders, pe
 actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade, DYN set + lodMesh for all moving meshes
 src/entities/BikePhysics.js  NEW: the suspension-pitch visual add-on (nose dips/lifts under braking/acceleration) — see below
 src/entities/Traffic.js     Carabinieri patrols (livery shader, lamps, siren, chase), the city bus and the Ape (public/models/*.glb) — see below
+src/multiplayer/Social.js   drawing for playing together: live standings, name tags, map dots, reactions, gelato-on-screen, podium, souvenir — see below
 net.js               the standalone (outside claude.ai) multiplayer transport: public MQTT relays, same API as the in-Claude room
 game.js              the orchestrator: renderer/scene setup, driving physics, UI/DOM wiring, input, scoring, cinematics,
                      multiplayer glue, audio mixing, screenshot/video capture, boot() sequencing — the biggest file by far
@@ -416,6 +417,23 @@ above before considering it done.
 - **Road surface.** The carriageway uses `M.asf` (asphalt) and `M.sam`
   (sampietrini), built by `road()` in `core.js`; wheel tracks and gutter dirt
   come from the ribbon's metric uv, so only use them with `ribbon()`.
+- **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
+  `SOC` only draws; `game.js` owns the state. Names go through `setNick()`
+  (any `<input data-nm="1|2|3">`), `nameOf(p)` works for you, local players,
+  rivals and online friends. `order()` is the live race order, `podList()`
+  the finishing order. Reactions are a fixed list (`SOC.EMO`) sent as an index
+  into `WORDS_`: append to that array, never reorder it, and keep it a fixed
+  list - the open room is full of strangers, so no free-text chat.
+- **Attacks.** Kick, oil, `lob()` (gelato, 2 points, can be dodged), `tip()`
+  (Carabinieri on the leader, 8 points; `o.tg` on the patrol car is the rider
+  it is after), horn (`startle()`). Online each is a counter in the sender's
+  presence (`a:[n,kind,peer,o]`); the *target's* machine decides whether it
+  hit and answers with `ak:[n,peer,kind]`, which pays the attacker.
+  `company()` holds the slipstream, side-by-side and high-five rewards.
+- **Testing multiplayer offline.** The relays are not reachable from a sandbox:
+  serve a fake `lib/mqtt.min.js` with Playwright's `route()` whose `connect()`
+  uses a `BroadcastChannel`, open two pages in one context and override
+  `document.hidden`, or the page in the back stops stepping.
 - **No pizzas.** The boxes on the Vespas were removed at the owner's request;
   the route is the owner's real tour route - don't change it.
 - **The golden-hour arc is already the design, not a bug to "fix".** The
