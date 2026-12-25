@@ -29,8 +29,9 @@ R0=[(-60,-101),(0,-104),(62,-95),(112,-64),(138,-22),(140,22),(124,68),(98,96),(
 R=[(x+CX,z+CZ) for x,z in R0]
 for t in(47,110,165,200,290,330,375):R.append(mp((sg0[0]+us[0]*t,sg0[1]+us[1]*t)))
 for p in((-248,590),(-256,628),(-272,656),(-300,684),(-334,713),(-362,718),(-392,703)):R.append((p[0]-us[0]*120+CX,p[1]-us[1]*120+CZ))
-for t in(20,90,170,250,289,462,520,545):R.append(mp((v0[0]+uv[0]*t,v0[1]+uv[1]*t),'v'))
-L=shapely.LineString([(10,-171),(110,-182)]+R+[(-420,243),(-437,283),(-460,312)]);print('section',round(L.length),[tuple(round(v) for v in p) for p in R])
+for t in(20,90,170,225):R.append(mp((v0[0]+uv[0]*t,v0[1]+uv[1]*t),'v'))
+TAIL=[(-311,330),(-333,341),(-358,350),(-390,346),(-422,334),(-446,325),(-460,312),(-461,296),(-440,267),(-416,236),(-402,203),(-409,189),(-425,181),(-450,181),(-485,187),(-583,206)]
+L=shapely.LineString([(10,-171),(110,-182)]+R+TAIL);print('section',round(L.length),[tuple(round(v) for v in p) for p in R])
 def polys(g):return [g] if g.geom_type=='Polygon' else [q for q in getattr(g,'geoms',[]) for q in polys(q)]
 def lines(g):return [g] if g.geom_type=='LineString' else [q for q in getattr(g,'geoms',[]) for q in lines(q)]
 pal=shapely.Polygon([(-158,40),(-158,110),(-175,300),(-215,545),(-290,560),(-690,270),(-700,120),(-560,-60),(-250,-40)])
@@ -43,7 +44,7 @@ for b in rd('b'):
         if m is None or (m[1]<-112 and m[0]<185):continue
         P=[(x-c.x+m[0],z-c.y+m[1]) for x,z in q.exterior.coords][:-1]
         g=shapely.Polygon(P).buffer(0)
-        if g.is_empty or g.geom_type!='Polygon' or g.distance(shapely.Point(-405,203))<62 or g.distance(shapely.Point(-500,300))<75:continue
+        if g.is_empty or g.geom_type!='Polygon' or g.distance(shapely.Point(-425,190))<62 or g.distance(shapely.Point(-368,208))<16 or g.distance(shapely.Point(-500,300))<75:continue
         d=g.distance(L);ruin=pal.contains(c) or low.contains(c) or b['class'] in('ruins',)
         if d<(6.5 if ruin else 8) or d>(230 if ruin else 105) or (d>60 and g.area<120):continue
         if ruin and any(g.intersects(o['g']) for o in out):continue

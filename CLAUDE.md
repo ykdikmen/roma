@@ -445,8 +445,13 @@ above before considering it done.
   start to Bocca della Verità (Colosseum, Via di San Gregorio, Porta Capena,
   Via del Circo Massimo). There, streets keep their real shape and width and
   only the middle of long straights is cut out (the owner agreed to that). The
-  rest of the loop is still the old compressed layout and joins on at the foot
-  of the Aventine and at Piazza Venezia. The Colosseum is at `CO` (centre, half
+  rest of the loop has the real order of places but a compressed layout: up to
+  the garden gate (`SA`), down to Piazza Bocca della Verità, Ponte Palatino
+  (`PSU`), Lungotevere (`LU0/LU1`), Trastevere, the climb, the square of the
+  Fontanone (`FQ`, `fontanoneSq()`), Gianicolo, St Peter's (`SP`,
+  `sanPietro()`), Via della Conciliazione (`VAT`), Ponte Vittorio (`PVE`) and
+  Corso Vittorio (`CV`). The square was modelled from frames of the owner's
+  tour videos, which show guests: reference only, never commit them. The Colosseum is at `CO` (centre, half
   axes at real size), not at 0,0: use `E_(x,z)` for a station given in metres
   from it. `SG0/SG1` and `VM0/VM1` are the ends of San Gregorio and Circo
   Massimo; `vc(x,z)`/`vp(t,o)` convert to and from metres along and right of
@@ -487,7 +492,10 @@ above before considering it done.
 - **`game.js` is wrapped in one `{ }` block**, so its consts are not global: a
   helper that `world.js`/`detail.js` need has to live in an earlier file.
 - **No pizzas.** The boxes on the Vespas were removed at the owner's request;
-  the route is the owner's real tour route - don't change it.
+  the route is the owner's real tour route - don't change it. The order, in the
+  owner's own words: Colosseum, Circus Maximus, Aventine, Temple of Hercules,
+  the bridge, Trastevere, past the Fontanone to the Gianicolo, back by the
+  Vatican, Piazza Venezia, Colosseum.
 - **The golden-hour arc is already the design, not a bug to "fix".** The
   game already sweeps through a full day-into-sunset arc on every ride:
   `frame()`'s main loop calls
