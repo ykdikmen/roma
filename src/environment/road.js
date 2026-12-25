@@ -39,3 +39,5 @@ function gy(x,z){const u=(x-TX0)/TC,v=(z-TZ0)/TC,i=clamp(Math.floor(u),0,TW-1),j
 /* strip along the route between two lateral offsets */
 function ribbon(B,mat,s0,s1,o1,o2,dy,col='#ffffff',dy2=dy){const a=B.m[B.r+'|'+mat]||(B.m[B.r+'|'+mat]={mat,r:B.r,p:[],n:[],u:[],c:[],i:[]}),c=C(col),n=Math.max(1,Math.round((s1-s0)/1.5)),vert=o1===o2||(typeof o1=='function'&&dy!=dy2);
  for(let i=0;i<=n;i++){const s=lerp(s0,s1,i/n),f=o=>typeof o=='function'?o(s):o,b=a.p.length/3;for(const[o,y]of[[f(o1),dy],[f(o2),dy2]]){const p=at(s,o);a.p.push(p.x,p.y+y,p.z);if(vert)a.n.push(p.tz*(f(o1)>0?1:-1),.2,-p.tx*(f(o1)>0?1:-1));else a.n.push(0,1,0);a.u.push(o+(vert?y:0),s);a.c.push(c.r,c.g,c.b)}if(i<n){if(vert&&f(o1)<0)a.i.push(b,b+2,b+1,b+1,b+2,b+3);else a.i.push(b,b+1,b+2,b+1,b+3,b+2)}}}
+/* how sharply the route bends at s: positive turns right */
+const kapAt=s=>{const a=at(s-3),b=at(s+3);return Math.atan2(a.tx*b.tz-a.tz*b.tx,a.tx*b.tx+a.tz*b.tz)/6};

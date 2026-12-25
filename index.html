@@ -75,7 +75,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 #card:has(#net){display:flex;flex-direction:column}#card:has(#net)>.row{order:4}#net{order:3;margin-bottom:14px;border:2px solid #2a1a1c22;border-radius:14px;padding:12px 14px}#net h3{margin:0 0 8px;font-size:17px}#card #ns{margin:10px 0 0;font-size:15px}#net input{font:700 16px Figtree,system-ui,sans-serif;min-height:46px;border:2px solid #2a1a1c33;border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);width:150px;-webkit-user-select:text;user-select:text}#net #lnk{flex:1 1 220px;font-weight:600}#net #rc{width:96px;letter-spacing:.12em;text-transform:uppercase}
 .big small a{color:#ffcf3a}.cine #map,.cine #pts,.cine #pops{opacity:0}
 .bb{position:fixed;left:0;top:0;background:#fff;color:var(--ink);font:700 21px/1.1 'Oleo Script',Georgia,serif;border-radius:16px;padding:7px 14px 8px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 0 #0003}.bb::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-top:10px solid #fff;border-bottom:0}
-#now{position:fixed;left:50%;top:17%;transform:translateX(-50%);text-align:center;color:#fff;pointer-events:none;text-shadow:0 2px 10px #2a1020cc,0 2px 0 #2a102066;animation:nowi 3.4s both}#now small{display:block;font:700 15px Figtree,system-ui,sans-serif}#now b{font:700 clamp(30px,4.6vw,56px)/1.05 'Oleo Script',Georgia,serif;white-space:nowrap}@keyframes nowi{0%{opacity:0;transform:translate(-50%,16px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+#now{position:fixed;left:50%;top:17%;transform:translateX(-50%);text-align:center;color:#fff;pointer-events:none;text-shadow:0 2px 10px #2a1020cc,0 2px 0 #2a102066;animation:nowi 5.6s both}#now{width:max-content;max-width:92vw}#now i{display:block;margin:6px auto 0;max-width:min(560px,90vw);font:700 16px/1.35 Figtree,system-ui,sans-serif;text-shadow:0 1px 2px #2a1020,0 0 8px #2a1020cc,0 0 16px #2a1020aa}#now small{display:block;font:700 15px Figtree,system-ui,sans-serif}#now b{font:700 clamp(30px,4.6vw,56px)/1.05 'Oleo Script',Georgia,serif;white-space:nowrap}@keyframes nowi{0%{opacity:0;transform:translate(-50%,16px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
 #real em{display:block;font-style:normal;font-weight:500;font-size:14px;margin-top:3px}
 .bar_{position:fixed;left:0;right:0;height:0;background:#150a10;transition:height .55s;pointer-events:none}.bar_.t{top:0}.bar_.b{bottom:0}.cine .bar_{height:7.5vh}
 #pos{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s;pointer-events:none}#fla,#fade{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}#fla{background:#fff}#fade{background:#160a0e}
@@ -90,7 +90,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 #emo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 74px);width:min(94vw,680px)}#emo .emo{justify-content:center}.emo{display:flex;flex-wrap:wrap;gap:6px}.emo button{padding:6px 12px;min-height:46px;box-shadow:0 2px 0 #0003}.emo b{display:block;font:700 18px/1.1 'Oleo Script',Georgia,serif;color:var(--red)}.emo small{font-size:12px;font-weight:600;opacity:.8}.pod #card{display:flex;flex-direction:column}.pod #card .emo{order:5}#card .emo{margin-top:12px}#card .emo button{box-shadow:inset 0 0 0 2px #2a1a1c22}
 #ctl .pol{background:#16327c;color:#fff}#tpad #cLt{right:max(24px,env(safe-area-inset-right,0px));bottom:186px;font-size:14px}#tpad:not([hidden])~#emo{bottom:calc(env(safe-area-inset-bottom,0px) + 200px)}
 #spt{position:fixed;inset:0;pointer-events:none;overflow:hidden}#spt i{position:absolute;border-radius:52% 48% 58% 42%/46% 56% 44% 54%;box-shadow:inset -1.2vmin -1.6vmin 0 #0001,inset 1vmin 1.2vmin 0 #fff6;animation:drip 2.6s both}@keyframes drip{0%{transform:scale(.2);opacity:0}7%{transform:scale(1.12);opacity:1}12%{transform:none}60%{opacity:.96}100%{transform:translateY(34vh) scaleY(1.35);opacity:0}}
-</style></head><body>
+@media(max-width:700px){.pop.tip{width:86vw;white-space:normal;font-size:17px}}</style></head><body>
 <canvas id="cv" aria-label="3D tour of Rome"></canvas>
 <div class="bar_ t"></div><div class="bar_ b"></div>
 <div id="tags" hidden></div>
@@ -100,7 +100,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div class="ui" id="top" hidden><div id="route"></div><button id="lang" class="b2"></button><button id="mnu" class="b2"><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 <svg id="map" viewBox="-101 -34 121 80" hidden aria-hidden="true"><path id="riv" fill="none" stroke="#6fa3a8" stroke-width="5"/><path id="road" fill="none" stroke="#2a1a1c" stroke-width="1.6"/><g fill="#0e5058"><circle cx="0" cy="0" r="3.4"/><circle cx="-53" cy="28" r="3.4"/><circle cx="-88" cy="-12" r="3.4"/></g><g id="dots" stroke="#fff" stroke-width=".7"></g><circle id="dot" r="3.2" fill="#c0202a" stroke="#fff"/></svg>
 <div id="pts" hidden></div><div id="pops"></div><div id="vig"></div><div id="spl"></div><div id="spt" hidden></div><div id="spd" hidden><p><em id="rk"></em><span id="ol"></span></p><b id="spn">0</b><span>km/h</span><div><i id="tb"></i></div></div>
-<div id="now" hidden><small></small><b></b></div>
+<div id="now" hidden><small></small><b></b><i></i></div>
 <div class="ui" id="say" role="status" hidden><p></p></div>
 <div id="stick" hidden><span></span></div>
 <div id="tpad" hidden></div><div class="ui" id="ctl" hidden></div><div id="emo" hidden></div>
@@ -110,30 +110,30 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
 <script src="lib/three.min.js"></script>
-<script src="film.js?v=1798198657"></script>
-<script src="assets.js?v=1798198657"></script>
-<script src="core.js?v=1798198657"></script>
-<script src="src/core/AssetLoader.js?v=1798198657"></script>
-<script src="src/environment/road.js?v=1798198657"></script>
-<script src="src/render/sky.js?v=1798198657"></script>
-<script src="world.js?v=1798198657"></script>
-<script src="src/environment/EnvironmentSpawner.js?v=1798198657"></script>
-<script src="detail.js?v=1798198657"></script>
-<script src="people.js?v=1798198657"></script>
-<script src="actors.js?v=1798198657"></script>
-<script src="src/entities/BikePhysics.js?v=1798198657"></script>
-<script src="src/entities/Traffic.js?v=1798198657"></script>
-<script src="src/render/shade.js?v=1798198657"></script>
-<script src="src/effects/particles.js?v=1798198657"></script>
-<script src="src/effects/glow.js?v=1798198657"></script>
-<script src="src/effects/PostProcessing.js?v=1798198657"></script>
-<script src="src/audio/melody.js?v=1798198657"></script>
-<script src="src/audio/EngineSynth.js?v=1798198657"></script>
-<script src="src/physics/bodies.js?v=1798198657"></script>
-<script src="src/environment/street.js?v=1798198657"></script>
-<script src="src/multiplayer/Social.js?v=1798198657"></script>
+<script src="film.js?v=1798202257"></script>
+<script src="assets.js?v=1798202257"></script>
+<script src="core.js?v=1798202257"></script>
+<script src="src/core/AssetLoader.js?v=1798202257"></script>
+<script src="src/environment/road.js?v=1798202257"></script>
+<script src="src/render/sky.js?v=1798202257"></script>
+<script src="world.js?v=1798202257"></script>
+<script src="src/environment/EnvironmentSpawner.js?v=1798202257"></script>
+<script src="detail.js?v=1798202257"></script>
+<script src="people.js?v=1798202257"></script>
+<script src="actors.js?v=1798202257"></script>
+<script src="src/entities/BikePhysics.js?v=1798202257"></script>
+<script src="src/entities/Traffic.js?v=1798202257"></script>
+<script src="src/render/shade.js?v=1798202257"></script>
+<script src="src/effects/particles.js?v=1798202257"></script>
+<script src="src/effects/glow.js?v=1798202257"></script>
+<script src="src/effects/PostProcessing.js?v=1798202257"></script>
+<script src="src/audio/melody.js?v=1798202257"></script>
+<script src="src/audio/EngineSynth.js?v=1798202257"></script>
+<script src="src/physics/bodies.js?v=1798202257"></script>
+<script src="src/environment/street.js?v=1798202257"></script>
+<script src="src/multiplayer/Social.js?v=1798202257"></script>
 <script src="lib/mqtt.min.js"></script>
-<script src="net.js?v=1798198657"></script>
-<script src="game.js?v=1798198657"></script>
+<script src="net.js?v=1798202257"></script>
+<script src="game.js?v=1798202257"></script>
 
 </body></html>
