@@ -87,6 +87,8 @@ src/render/sky.js         hour-of-day sky dome shader, HOUR keyframe table, dist
 world.js             monuments, houses, street rows, trees/plants, buildWorld() generator that assembles the whole city
 src/environment/EnvironmentSpawner.js  NEW: the small-object population pass of buildWorld() — far-city filler, tree
                      scatter, street lamps, parked vehicles, crowd NPCs, the Colosseum-square terrace dressing
+src/environment/ImportedModels.js  NEW: places the (optional) public/models/ .glb dressing dropped in by ASSET,
+                     off-road and after the hand-built city is already playable — see AssetLoader below
 detail.js            road paint/decals, street furniture, signs, gates, a second batch of monuments, detailGeos()
 people.js            Person class: skinned, bone-animated characters (riders, pedestrians), helmet()
 actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade, DYN set + lodMesh for all moving meshes
@@ -214,6 +216,50 @@ then call `ASSET.glb('public/models/yourfile.glb')` from inside a function
 body (never at top level); it resolves to the loaded `THREE.Group`, or
 `null` if the load failed — check for `null` the same way callers check
 `BODY.ok`, don't assume it always succeeds.
+
+`ASSET.fit(obj, meters)` and `ASSET.ground(obj)` are the "auto-align to the
+road" half of dropping a model in. A downloaded `.glb` (Sketchfab, a CAD
+export, whatever) almost never matches the game's metres/Y-up/base-at-origin
+conventions — `fit()` reads the object's *actual* current bounding box
+(after any rotation you've already applied) and uniformly scales it so its
+longest horizontal span becomes `meters`, instead of hand-guessing a cm→m
+constant per file; `ground()` then shifts it so that box's floor sits at
+local `y=0`. Call both once, right after rotation and before translating
+into the scene; after that a caller places it exactly like any other
+roadside object — `obj.position.set(x, gy(x,z)+obj.position.y, z)` and
+`obj.rotation.y = <road heading>` (`at(s,o).ry`). **`src/environment/
+ImportedModels.js`** is the worked example: it drops two extra background
+houses (`public/models/rome_house.glb`) and two parked vehicles
+(`public/models/traffic_vehicles.glb`, a multi-vehicle pack — pick one
+named node out of it with `scene.getObjectByName('BodyAmbulance')` etc.,
+`.clone(true)` it, *then* `fit()`/`ground()` it) onto the existing route.
+It calls the existing `free(x,z,r)` (world.js) with a generous lateral
+offset off the road centreline to find an unoccupied spot — the same
+occupancy check every hand-placed prop already goes through — so an
+imported model can never land in the road, inside a monument's keep-clear
+circle, or on top of another object. It's invoked once from `boot()` in
+`game.js`, **not awaited** and strictly *after* `buildWorld()`/
+`placeModels()` have already finished and the city is on screen: these
+are bonus dressing, loaded over the network, so a slow connection or a
+404 must never hold up the game becoming playable, and `SHADE.fix()` is
+only called on them once they've actually loaded in.
+
+**Mixing in downloaded, realistic-PBR `.glb` assets is a deliberate,
+narrow exception to the game's own art direction, not a new default.**
+Everything else in the city is built from `Bld`/`film()` — flat, hand-
+tuned, no baked textures at all. A typical downloaded model (Sketchfab
+and similar) is the opposite: baked PBR textures, `MeshStandardMaterial`,
+sometimes hundreds of them in one file. Used up close or at volume, that
+reads as a style clash, not an upgrade, and can add tens of megabytes per
+file to a game that otherwise ships its whole city in `a/`'s ~15 MB. Use
+this path sparingly and only where the mismatch is least visible — far
+background buildings, parked (non-interactive) vehicles — never as a
+replacement for a rideable Vespa, a monument, or anything the camera
+spends a lot of time close to. If asked to import more such models,
+re-derive "does this fit, is it worth the weight" per file the way this
+pass did (inspect node/material/texture counts and real-world scale
+before wiring anything in) rather than assuming every `.glb` handed to
+you belongs in the live scene.
 
 **Game-feel add-ons that stay separate from `drive()`
 (`src/entities/BikePhysics.js`, `src/effects/PostProcessing.js`)** — FOV
