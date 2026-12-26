@@ -2,7 +2,7 @@
    k: seen on the ride ahead, b: seen in the mirrors (looking back). ONLY=b in the environment works out the mirrors alone and keeps the rest.
    Run it again after the city, the route or the cameras change: node tools/pvs/bake.js [parts] (needs Playwright and a static server on port 8765 in the repo root). Pieces the file does not know are always drawn. */
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const test=process.argv[3]&&process.argv[3].split(',').map(Number),N=+process.argv[2]||3,STEP=10;
-async function part(b,k){const x=await b.newContext({viewport:{width:393,height:659}}),p=await x.newPage();p.on('pageerror',e=>console.log('page error',e.message));await p.addInitScript(()=>{window.__still=1;window.__nopvs=1});await p.goto('http://localhost:8765/index.html');await p.waitForFunction(()=>document.getElementById('bar').hidden,null,{timeout:80000});
+async function part(b,k){const x=await b.newContext({viewport:{width:393,height:659}}),p=await x.newPage();p.on('pageerror',e=>console.log('page error',e.message));await p.addInitScript(()=>{window.__still=window.__nospan=1;window.__nopvs=1});await p.goto('http://localhost:8765/index.html');await p.waitForFunction(()=>document.getElementById('bar').hidden,null,{timeout:80000});
  return p.evaluate(async([k,N,STEP,test,only])=>{const g=__g,R=g.R,gl=R.getContext(),sc=g.scn;window.requestAnimationFrame=()=>0;g.go(3,100);g.cdn(0);g.step(.02);R.shadowMap.autoUpdate=false;
   const L=PVS.list(sc);
   const cam=new THREE.PerspectiveCamera(90,1.62,.3,4000),T=new THREE.WebGLRenderTarget(500,308),out={},outb={},q=L.map(()=>gl.createQuery());
