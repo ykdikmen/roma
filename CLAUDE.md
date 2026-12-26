@@ -106,9 +106,12 @@ src/render/warm.js         draws everything once behind the loading screen, so n
 src/render/mirror.js       the mirrors on your own handlebar: a small picture looking back, every third frame, only through your own eyes
 src/render/shade.js        two-layer shadow renderer (static scenery baked once, movers redrawn every frame) + LOD ticking
 src/effects/particles.js   pooled GPU point-sprite particles (dust, smoke, sparks, feathers)
+src/effects/contact.js     dark patch under everything that stands on the road (parked ones once, moving ones per frame; two draws in all)
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
 src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's initR()) + the #vig vignette overlay, see below
 src/audio/melody.js        the horn fanfare sequencer
+src/audio/Voice.js          the spoken shouts of riders and drivers (a/vox.mp3 + a/vox.json)
+tools/sound/                bake.py makes the short sounds, voices.py packs the recorded shouts
 src/audio/Engine.js         the player's own engine, wind and tyres, from two scooter recordings
 ```
 
@@ -436,6 +439,10 @@ above before considering it done.
   cells: three roses, one garden flower; crossed cards in the Roseto between
   Circo Massimo and the Aventine, and in the orange garden), `a/segn.webp`
   (four signs, kept off the bridges) and `a/menu.webp` (`STREET.board()`).
+  `street.glb` (CC0, Poly Haven; one 1024x512 picture for all): `lamp`, `glow`, `wall` and `pot`
+  take the place of all `lampP`, `lampB`, `wl` and `pot` meshes, `cover` is a car under its cover in
+  every sixth of the bays of `FIAT`. The Mint plugin's free library (where they came from) has no
+  taxi, police car, van or scooter.
   `cafe.glb` (table with checked cloth, chair) replaces shape and material of all
   `tab`/`cha` meshes and, through `STREET.dress()`, of the ones that fly.
   `a/cross.webp` is the lit cross hung beside every `I.shop5` (farmacia).
@@ -662,6 +669,28 @@ above before considering it done.
   — warm and golden is the intended look, reinforced in this pass by ACES
   Filmic tone mapping and the `#vig` vignette (`src/effects/PostProcessing.js`),
   not introduced by it.
+- **The grade.** `film.js` adds a contrast curve, slightly less colour, calmer greens
+  and cool shade / warm light after ACES, inside the tone mapping chunk, so it costs a
+  few sums and no extra picture. The sun is strong and the ambient low (`HOUR`): shade
+  has to look like shade. The owner wants it as close to a real, professional game as
+  a phone can draw: judge every change in screenshots, avoid candy colours.
+- **Sounds.** Knocks, kicks, landings, the rush of air, the rewards (a plucked mandolin)
+  and the city hum are made by `tools/sound/bake.py`, not recorded: change them there and
+  bump `?u=` in `wake()`. `VAR_` lists sounds with several versions. `ech` is the echo of
+  the house walls, open only in the lanes. Two compressors sit before the exit, the second is
+  a ceiling. `snd`-type checks: record the output while riding and measure loudness and peak.
+- **Shouts and swearing.** `shout()` shows the bubble and `voice()` speaks it, if the word is
+  in `a/vox.json`. The owner asked for Roman swear words (`RUDE`, `GRUR`), picked by moment
+  through `rude(kind,tameWord)`; Settings switches them off (`opt.par`), and then a swear word
+  coming in online is shown as a tame one. They sit at the end of `WORDS_`: append only. **Never a made (text to
+  speech) voice**: the owner heard at once that it was a robot. Only recordings of real people in
+  `tools/sound/own/<speaker>/` (`m_`/`f_`: for whom), packed by `voices.py`; a word without one is a bubble only.
+- **Clear screen.** `labs()` keeps names and bubbles off the standings (`HY`) and the
+  pop-ups (`PB`); through the eyes the waiting powers sit above the mirror. On phones the
+  finish shows names on the podium only (`.pod`).
+- **Playing it yourself.** The owner wants the testing done here: ride the whole loop
+  with a script in steps (finger, turbo, powers), take a picture every two seconds, look
+  at all of them. The mirrors are drawn every third frame, so draw three before a picture.
 - **Localization.** Everything user-facing is bilingual (English/Turkish).
   The `T(en, tr)` helper (returns a thunk) and `L(en, tr)` (returns the
   current-language string immediately) are used everywhere strings appear;

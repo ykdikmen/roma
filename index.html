@@ -106,7 +106,10 @@ button.b2{background:var(--paper);color:var(--ink)}
 #tpad:not([hidden])+#pw{left:auto;transform:none;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}#tpad:not([hidden])+#pw .pr{flex-direction:column-reverse;align-items:flex-end;gap:14px}#tpad:not([hidden])+#pw .pb{width:94px;height:94px}#tpad:not([hidden])+#pw .pb svg{width:58px;height:58px}#tpad:not([hidden])+#pw .ps{width:54px;height:54px}#tpad:not([hidden])+#pw .po{gap:10px;flex-direction:row-reverse}
 .rd:not(.cine) #ctl{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 68px);left:auto;flex-direction:column;align-items:stretch;gap:7px}.rd:not(.cine) #ctl button{box-shadow:0 3px 10px #2a102050;min-height:44px}.rd #emo{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 76px);left:max(3vw,16px);transform:none;width:min(calc(94vw - 190px),560px)}.rd #emo .emo{justify-content:flex-start}
 .pwl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;align-items:center;margin-bottom:14px}.pwl i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.pwl svg{width:28px;height:28px}.pwl b{display:block}
-@media(max-width:760px){.slim #spd{top:auto;right:auto;left:18px;text-align:left;bottom:calc(env(safe-area-inset-bottom,0px) + 102px)}.slim #spd b{font-size:40px}/* through your own eyes the instruments show it */.eye.slim #spd>*{opacity:0}#rk{font-size:46px}#rk small{font-size:21px}.slim #pts{top:calc(env(safe-area-inset-top,0px) + 116px)}.slim .pop:not(.cnt):not(.tip){font-size:23px}}
+@media(max-width:760px){.slim #spd{top:auto;right:auto;left:18px;text-align:left;bottom:calc(env(safe-area-inset-bottom,0px) + 102px)}.slim #spd b{font-size:40px}/* through your own eyes the instruments show it */.eye.slim #spd>*{opacity:0}#rk{font-size:46px}#rk small{font-size:21px}.slim #pts{top:calc(env(safe-area-inset-top,0px) + 116px)}.slim .pop:not(.cnt):not(.tip){font-size:23px}.slim #pops{top:max(26%,calc(env(safe-area-inset-top,0px) + 174px))}}
+.pop:not(.cnt):not(.tip){width:max-content;max-width:94vw;white-space:normal;text-align:center;line-height:1.1;text-wrap:balance}
+/* the finish on a phone: the podium has the names, so the card may be small */@media(max-width:899px){.pod #pts{display:none}.pod .res{padding:8px 10px;margin-bottom:10px;gap:2px 8px}.pod .res svg{width:30px;height:30px}.pod .res b{font-size:22px}.pod #card .row{gap:4px;flex-wrap:nowrap}.pod #card .row button{font-size:14px;padding:10px 8px;white-space:nowrap}}
+/* the powers that wait stay clear of the mirror */@media(max-width:760px) and (min-height:481px){.eye #tpad:not([hidden])+#pw .po{margin-bottom:17.5vh}}
 .co #spd div{display:none}
 #fin{position:fixed;left:calc(50% - 54px);bottom:calc(env(safe-area-inset-bottom,0px) + 34px);width:108px;height:42px;border-radius:21px;background:#fffaf02e;border:2px solid #fffaf080;pointer-events:none;margin-left:-50px}#fin i{position:absolute;left:33px;top:-2px;width:42px;height:42px;border-radius:50%;background:#fffaf0;box-shadow:0 3px 10px #2a102080;animation:fin 1.8s ease-in-out infinite}@keyframes fin{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}
 .pop.tip{position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 138px);width:max-content;max-width:min(86vw,560px);white-space:pre-line;font-size:18px;background:#2a1020d0;border-radius:14px;padding:9px 18px;text-shadow:none}
@@ -135,34 +138,36 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
 <script src="lib/three.min.js"></script>
-<script src="film.js?v=1800400000"></script>
-<script src="assets.js?v=1800400000"></script>
-<script src="core.js?v=1800400000"></script>
-<script src="src/core/AssetLoader.js?v=1800400000"></script>
-<script src="src/environment/road.js?v=1800400000"></script>
-<script src="src/render/sky.js?v=1800400000"></script>
-<script src="world.js?v=1800400000"></script>
-<script src="src/environment/real.js?v=1800400000"></script>
-<script src="src/environment/RealCity.js?v=1800400000"></script>
-<script src="src/environment/EnvironmentSpawner.js?v=1800400000"></script>
-<script src="detail.js?v=1800400000"></script>
-<script src="people.js?v=1800400000"></script>
-<script src="actors.js?v=1800400000"></script>
-<script src="src/entities/BikePhysics.js?v=1800400000"></script>
-<script src="src/entities/Traffic.js?v=1800400000"></script>
-<script src="src/render/shade.js?v=1800400000"></script>
-<script src="src/render/mirror.js?v=1800400000"></script><script src="src/render/warm.js?v=1800400000"></script>
-<script src="src/effects/particles.js?v=1800400000"></script>
-<script src="src/effects/glow.js?v=1800400000"></script>
-<script src="src/effects/PostProcessing.js?v=1800400000"></script>
-<script src="src/audio/melody.js?v=1800400000"></script>
-<script src="src/audio/Engine.js?v=1800400000"></script>
-<script src="src/physics/bodies.js?v=1800400000"></script>
-<script src="src/environment/street.js?v=1800400000"></script>
-<script src="src/ui/Powers.js?v=1800400000"></script>
-<script src="src/multiplayer/Social.js?v=1800400000"></script>
+<script src="film.js?v=1801100000"></script>
+<script src="assets.js?v=1801100000"></script>
+<script src="core.js?v=1801100000"></script>
+<script src="src/core/AssetLoader.js?v=1801100000"></script>
+<script src="src/environment/road.js?v=1801100000"></script>
+<script src="src/render/sky.js?v=1801100000"></script>
+<script src="world.js?v=1801100000"></script>
+<script src="src/environment/real.js?v=1801100000"></script>
+<script src="src/environment/RealCity.js?v=1801100000"></script>
+<script src="src/environment/EnvironmentSpawner.js?v=1801100000"></script>
+<script src="detail.js?v=1801100000"></script>
+<script src="people.js?v=1801100000"></script>
+<script src="actors.js?v=1801100000"></script>
+<script src="src/entities/BikePhysics.js?v=1801100000"></script>
+<script src="src/entities/Traffic.js?v=1801100000"></script>
+<script src="src/render/shade.js?v=1801100000"></script>
+<script src="src/render/mirror.js?v=1801100000"></script><script src="src/render/warm.js?v=1801100000"></script>
+<script src="src/effects/particles.js?v=1801100000"></script>
+<script src="src/effects/contact.js?v=1801100000"></script>
+<script src="src/effects/glow.js?v=1801100000"></script>
+<script src="src/effects/PostProcessing.js?v=1801100000"></script>
+<script src="src/audio/melody.js?v=1801100000"></script>
+<script src="src/audio/Engine.js?v=1801100000"></script>
+<script src="src/audio/Voice.js?v=1801100000"></script>
+<script src="src/physics/bodies.js?v=1801100000"></script>
+<script src="src/environment/street.js?v=1801100000"></script>
+<script src="src/ui/Powers.js?v=1801100000"></script>
+<script src="src/multiplayer/Social.js?v=1801100000"></script>
 <script src="lib/mqtt.min.js"></script>
-<script src="net.js?v=1800400000"></script>
-<script src="game.js?v=1800400000"></script>
+<script src="net.js?v=1801100000"></script>
+<script src="game.js?v=1801100000"></script>
 
 </body></html>

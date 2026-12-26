@@ -16,7 +16,7 @@ function* spawnStreetLife(B,sc){
  for(let i=0;i<2600;i++){const s=rr(PL),q=rr()<.5?-1:1,p=at(s,q*rr(8.6,17));if(parkK(p.x,p.z)>.6&&!inGi(p.x,p.z)&&!inGar(p.x,p.z))I.grass.add(p.x,gy(p.x,p.z)-.04,p.z,rr(6),rr(.8,1.7))}
  for(let i=0;i<900;i++){const v=vp(rr(10,340),rr(14,150)),x=v.x,z=v.z;I.grass.add(x,gy(x,z)-.04,z,rr(6),rr(.8,1.4))}
  /* lamps */
- for(let s=20;s<PL;s+=27){const p=at(s),nr=narrow(s);if(rd(p.x,p.z)<40)continue;const q=Math.round(s/27)%2?1:-1,a=at(s,q*(nr>.5?hw(s)-.05:7.3));if(nr<=.5){I.lampP.add(a.x,a.y+.1,a.z,0,1);I.lampB.add(a.x,a.y+.1,a.z,0,1)}else{B.r='tra';B.bx('metal',a.x,a.y+4.2,a.z,.08,.08,.9,'#2a2826',a.ry+1.57);const b=at(s,q*(hw(s)-.5));I.lampB.add(b.x,b.y+.05,b.z,0,1)}}
+ for(let s=20;s<PL;s+=27){const p=at(s),nr=narrow(s);if(rd(p.x,p.z)<40)continue;const q=Math.round(s/27)%2?1:-1,a=at(s,q*(nr>.5?hw(s)-.05:7.3));if(nr<=.5){I.lampP.add(a.x,a.y+.1,a.z,0,1);I.lampB.add(a.x,a.y+.1,a.z,0,1)}else{/* in the lanes the light hangs on the house */const l=wall_(s,q),w=at(s,q*(l-.02));if(l&&l<7)I.wl.add(w.x,w.y+3.2,w.z,w.ry+(q>0?-Math.PI/2:Math.PI/2),1.4)}}
  yield .92;
  /* parked scooters, cars and people */LO=1;
  B.r='park';const pk=(s0,s1,o,st,f)=>{for(let s=s0;s<s1;s+=st*rr(.9,1.5)){const p=at(s,o);B.r='pk'+Math.floor(s/250);B.loc(p.x,p.y+.06,p.z,p.ry+(o<0?Math.PI:0),f)}};
@@ -40,7 +40,7 @@ function* spawnStreetLife(B,sc){
 }
 /* baked models that arrive after the city is playable: the real park bench takes the place of the boxy ones (same meshes, new shape and material), weeds grow along the kerbs and wall feet, scanned PX Vespas stand on the pavements, a railing runs along the parks and the pigeons get real feathers. Nothing waits for them, and without them the old look stays. */
 const FIAT=[];
-async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi,ca]=await Promise.all(['bench','weeds','px','fence','pigeon','pine','gate','fiat','cafe'].map(k=>ASSET.glb('public/models/'+k+'.glb'))),n=sc.children.length,one=g=>{let r=null;g&&g.traverse(q=>{if(q.isMesh)r=q});return r};
+async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi,ca,st]=await Promise.all(['bench','weeds','px','fence','pigeon','pine','gate','fiat','cafe','street'].map(k=>ASSET.glb('public/models/'+k+'.glb'))),n=sc.children.length,one=g=>{let r=null;g&&g.traverse(q=>{if(q.isMesh)r=q});return r};
  be&&be.traverse(q=>{if(!q.isMesh)return;const m=film({map:q.material.map,vertexColors:false});for(const o of sc.children)if(o.name=='bench'){const s=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=q.geometry.clone();o.geometry.boundingSphere=s;o.material=m}});
  if(we){let sd=11;const r=(a,b)=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return a+(b-a)*sd/4294967296},G=[],K=[0,1,2].map(()=>new Inst(120,48));let mp;we.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});
   const m=film({map:mp,vertexColors:false,alphaTest:.45,side:THREE.DoubleSide},{wrap:.5}),put=(s,o,z)=>{const p=at(s,o),y=narrow(s)>.3?p.y+.06:p.y+.16;K[Math.floor(r(0,2.999))].add(p.x,y,p.z,r(0,6.28),z)};
@@ -58,8 +58,11 @@ async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi,ca]=await Promise.a
   w(SG0+8,SG1-8,-8.6);K.n='fence';K.build(sc,q.geometry,film({map:q.material.map,vertexColors:false}))}}
  /* trattoria furniture: laid table with a checked cloth and wooden chairs, for the terraces and for what flies when hit */
  if(ca){const g={};let mp;ca.traverse(q=>{if(q.isMesh){g[q.name]=q.geometry;mp=q.material.map}});if(g.table&&g.chair){const m=film({map:mp,vertexColors:false});for(const o of sc.children){const q=o.name=='tab'?g.table:o.name=='cha'?g.chair:0;if(q){const n=new THREE.BufferGeometry();n.index=q.index;n.attributes=q.attributes;n.boundingSphere=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=n;o.material=m}}STREET.dress('table',g.table,m);STREET.dress('chair',g.chair,m)}}
+ /* cast iron lamps, wall lanterns and terracotta pots take the place of the drawn ones; the car under its cover stands among the old Fiats */
+ const S_={};if(st){let mp;st.traverse(q=>{if(q.isMesh){S_[q.name]=q.geometry;mp=q.material.map}});mp.anisotropy=4;const m=S_.m=film({map:mp,vertexColors:false},{rim:.1}),R={lampP:S_.lamp,wl:S_.wall,pot:S_.pot,lampB:S_.glow};
+  for(const o of sc.children){const q=R[o.name];if(!q)continue;const n=new THREE.BufferGeometry();n.index=q.index;n.attributes=q.attributes;n.boundingSphere=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=n;if(o.name!='lampB')o.material=m}}
  /* old Fiat 500s in the parking bays: two-tone, yellow with a suitcase, the little pick-up */
- if(fi){const G=[];let mp;fi.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});const m=film({map:mp,vertexColors:false},{gloss:.3,rim:.12}),K=G.map(()=>new Inst(200,190));FIAT.forEach((t,i)=>K[i%3].mat(t));K.forEach((k,i)=>{k.n='fiat';k.build(sc,G[i],m,true,thin(G[i],.085),30)})}
+ if(fi){const G=[];let mp;fi.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});const m=film({map:mp,vertexColors:false},{gloss:.3,rim:.12}),K=G.map(()=>new Inst(200,190)),cv=S_.cover&&new Inst(200,150);FIAT.forEach((t,i)=>(cv&&i%6==4?cv:K[i%3]).mat(t));if(cv){cv.n='cover';cv.build(sc,S_.cover,S_.m,true,thin(S_.cover,.16),30)}K.forEach((k,i)=>{k.n='fiat';k.build(sc,G[i],m,true,thin(G[i],.085),30)})}
  {const tex=f=>new Promise(r=>new THREE.TextureLoader().load('a/'+f+'.webp',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=4;r(t)},undefined,()=>r(null))),[le,gr,ro,sg,mn,cr]=await Promise.all(['leaf','grass','rose','segn','menu','cross'].map(tex));
   if(gr)M.grass.map=gr;if(mn)STREET.board(mn);
   /* laurel, as in the real hedges: a box cut out of the leafy middle of the picture, loose sprigs along its edges */
