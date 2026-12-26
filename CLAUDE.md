@@ -561,7 +561,10 @@ above before considering it done.
   iPhone seems to put away what has not been drawn for a while. So on phones
   `WARM.keep()` draws one triangle of everything every five seconds or so (a dozen
   things per picture, in one dot of the corner), and `WARM.all()` draws indexed shapes
-  whole. `+n` in the report is how many pieces had just come into sight. Ask for a screenshot of it before the next guess. "Net" (`hi`) on phones
+  whole. `+n` in the report is how many pieces had just come into sight. The
+  last line of the report says where the quality changed (`FR.k`); during a ride `DET`
+  may rise again, `Q` only fall. The owner's first ride with `keep()`: 13 stutters
+  instead of 107, the worst 61 ms instead of 467. Ask for a screenshot of it before the next guess. "Net" (`hi`) on phones
   still lets `tune()` draw less, down to `QL[1]`; `stt` counts recent stutters.
 - **iPhone specifics.** Chrome there runs on Safari's engine too. No Fullscreen API: `manifest.webmanifest` and the
   `apple-*` metas make "Add to Home Screen" open full screen. Sound may only
