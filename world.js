@@ -198,7 +198,7 @@ function* buildWorld(sc){const B=new Bld();
  B.loc(-210,4,-520,0,()=>{for(const x of[-7,7])B.loc(x,0,0,0,()=>{B.bx('plaster',0,0,0,7,28,7,'#f0e4c8');B.bx('solid',0,20,3.55,2.4,4.6,.1,'#3a2e24');dome(B,0,28,0,2.6)});B.bx('plaster',0,0,-8,20,19,24,'#f0e4c8')});
  yield .87;
  yield* spawnStreetLife(B,sc);
- details(B,sc);LO=0;sc.add(B.group());const G=treeGeos(),Q=propGeos();
+ details(B,sc);LO=0;sc.add(B.group());const G=treeGeos(),Q=propGeos();G.flowerL=thin(G.flowerL,.17);G.bushL=thin(G.bushL,.17);
  const bld=(k,g,m,cast=true,low,nr)=>{I[k].n=k;I[k].build(sc,g,m,cast,low,nr)};
  bld('pine',G.pineT,M.bark);bld('pine',G.pine,M.needle,true,G.pineL);bld('cyp',G.cypT,M.bark);bld('cyp',G.cyp,M.cypr,true,G.cypL);bld('plane',G.plaT,M.bark);bld('plane',G.plane,M.plat,true,G.planeL);bld('orange',G.oraT,M.bark);bld('orange',G.orange,M.leaf,true,G.orangeL);bld('orange',G.fruit,M.solid,false);
  bld('ivy',G.ivy,M.ivy,false,G.ivyL,14);bld('wist',G.ivy,M.wist,false,G.ivyL,14);bld('flower',G.flower,M.flower,false,G.flowerL,12);bld('flowerR',G.flower,M.flowerR,false,G.flowerL,12);bld('bush',G.bush,M.leaf,true,G.bushL,12);bld('grass',G.grass,M.grass,false);

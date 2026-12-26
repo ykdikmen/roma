@@ -546,6 +546,11 @@ above before considering it done.
   ahead, `b` the one in the mirrors (`PVS.back()`; `ONLY=b` bakes it alone). Unknown pieces
   are always drawn, `window.__nopvs=1` switches it off. `DET` (.62 on phones) scales
   the distances of `Inst`/`instM` things; `tune()` lowers it before the sharpness.
+  **`SPAN` (core.js)** goes further inside a group of repeated things: during a ride each `Inst` mesh
+  keeps only its things that are ahead and near enough, and shares them out one by one between the full
+  and the light shape (`lite()` in `EnvironmentSpawner.js` adds a light one afterwards). So `o.count` and
+  the matrices of an `Inst` mesh change while riding: call `SPAN.off()` before reading them. `ptx()` gives
+  all materials with the same picture one copy on the graphics chip.
   `thin(geo,cell)` makes a light far version of any mesh. The standing shadows are
   drawn in 12 small bites on phones, and never all at once during a ride. Bones are
   uploaded before the picture begins (`draw()`). Settings show `frText()` after a
@@ -622,6 +627,10 @@ above before considering it done.
   presence (`a:[n,kind,peer,o]`); the *target's* machine decides whether it
   hit and answers with `ak:[n,peer,kind]`, which pays the attacker.
   `company()` holds the slipstream, side-by-side and high-five rewards.
+- **`o.st` means "standing scenery"** (set by `SHADE.fix()`): matrices, shadows and `PVS` rely on it. The
+  state of a rider hangs on its Vespa as `v.rd`. Both were called `st` once: online friends then stood
+  still at the start for everybody else and no Vespa had a sun shadow. Test online play in *pictures*,
+  not only in messages.
 - **Testing multiplayer offline.** The relays are not reachable from a sandbox:
   serve a fake `lib/mqtt.min.js` with Playwright's `route()` whose `connect()`
   uses a `BroadcastChannel`, open two pages in one context and override
