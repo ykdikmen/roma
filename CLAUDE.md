@@ -103,7 +103,7 @@ game.js              the orchestrator: renderer/scene setup, driving physics, UI
 src/physics/bodies.js      Rapier rigid-body wrapper: ragdoll falls, tipping scooter, pushable street props
 src/environment/street.js  interactive street dressing: pigeons, cafe tables/crates/cones that go flying, car alarms
 src/render/warm.js         draws everything once behind the loading screen, so nothing is compiled or uploaded during a ride — see "Fluid ride" below
-src/render/mirror.js       the mirrors on your own handlebar: a small picture looking back, every second frame, only through your own eyes
+src/render/mirror.js       the mirrors on your own handlebar: a small picture looking back, every third frame, only through your own eyes
 src/render/shade.js        two-layer shadow renderer (static scenery baked once, movers redrawn every frame) + LOD ticking
 src/effects/particles.js   pooled GPU point-sprite particles (dust, smoke, sparks, feathers)
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
@@ -163,9 +163,12 @@ get full per-object detail up close. If you add new repeated scenery, use
 
 **Shadows (`src/render/shade.js`)** — the whole city is static once built, so
 its shadow map is rendered once (in `SL=4` slices, amortised over a few
-frames — see `part()`/`lists()`), cached, and only *copied* every frame; only
-moving objects (`DYN`, populated by `lodMesh`/`bmesh`/`Person`) are redrawn
-into the shadow map each frame on top of that cached copy. `SHADE.fix(list)`
+frames — see `part()`/`lists()`) and reused; moving objects (`DYN`, populated by
+`lodMesh`/`bmesh`/`Person`) are drawn every frame into a second, small map
+(1024, 36 m around a point ahead of the rider). `mvSh()` in `film.js` looks into
+that one through `FU.mvT`/`FU.mvM` (the way from one map to the other), so every
+material must come from `film()` to receive them. Never copy the big map per
+frame: that was the old way and the likely reason why iPhones stood still. `SHADE.fix(list)`
 marks a batch of newly-added objects as permanently static (`matrixAutoUpdate
 = false`) — **anything you add to the scene that will never move again must
 be passed through `SHADE.fix()`** (see how `boot()` in `game.js` calls it
@@ -546,6 +549,15 @@ above before considering it done.
   the step length, `tune()` drops the glow before the sharpness and never sharpens
   during a ride. Use `VW`/`VH`, not `innerWidth`/`innerHeight`, in anything that
   runs per frame (reading those made up half of the game's step).
+  **A Metal phone builds a shader again for every kind of target.** So `WARM` also
+  draws one thing of each kind into the mirrors' picture (`draw(l,2)`); any new
+  render target needs the same. Check with a script that records (program, target,
+  vertex layout) sets first seen after loading: there should be next to none.
+  In the report `m` after a stutter means the game's own thread stood still too;
+  without it the graphics chip was busy. Settings also hold a **smoothness test**
+  (`tsGo()`, `TS`): the same 100 m again and again with one thing switched off each
+  time. Ask for a screenshot of it before the next guess. "Net" (`hi`) on phones
+  still lets `tune()` draw less, down to `QL[1]`; `stt` counts recent stutters.
 - **iPhone specifics.** Chrome there runs on Safari's engine too. No Fullscreen API: `manifest.webmanifest` and the
   `apple-*` metas make "Add to Home Screen" open full screen. Sound may only
   restart on `touchend`. `touchstart` is cancelled on the canvas while riding
