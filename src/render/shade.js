@@ -9,7 +9,7 @@ const SHADE=(()=>{let R,sun,scene,orig,A,B,D,cur=null,job=null,sig='',still=[],m
  function render(L,sc,cm){if(!R.shadowMap.autoUpdate||!L.length||sc!=scene||L[0]!=sun)return orig(L,sc,cm);
   const n=sun.shadow.mapSize.x;if(!A||A.width!=n){[A,B,D].forEach(t=>t&&t.dispose());const mk=()=>new THREE.WebGLRenderTarget(n,n,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});A=mk();B=mk();D=mk();cur=job=null}
   lists();const far=cur?Math.hypot(cur.p.x-want.p.x,cur.p.y-want.p.y,cur.p.z-want.p.z)/want.s:9,must=!cur||cur.s!=want.s||far>.5||cur.d.dot(want.d)<.9994;
-  if(must)job=null;if(!job&&(must||far>.10||cur.d.dot(want.d)<.99998))job={p:want.p.clone(),d:want.d.clone(),s:want.s,i:0};
+  if(must)job=null;if(!job&&(must||far>.16||cur.d.dot(want.d)<.99998))job={p:want.p.clone(),d:want.d.clone(),s:want.s,i:0};
   if(job)do{part(L,sc,cm,job.i++);if(job.i==SL){const t=A;A=B;B=t;cur=job;job=null;break}}while(must);
   pose(cur);sun.shadow.map=D;const c0=R.clear,g=[];R.clear=copy;const D_=[...DYN];for(const o of D_){g.push(o.geometry);o.geometry=o.G[2]}dR.children=mov;try{orig(L,dR,cm)}finally{R.clear=c0;D_.forEach((o,i)=>o.geometry=g[i])}}
  return{init(r,s,sc){R=r;sun=s;scene=sc;if(!R.capabilities.isWebGL2)return;orig=R.shadowMap.render.bind(R.shadowMap);R.shadowMap.render=render;sun.shadow.autoUpdate=true},
