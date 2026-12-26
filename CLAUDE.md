@@ -106,6 +106,7 @@ src/render/warm.js         draws everything once behind the loading screen, so n
 src/render/mirror.js       the mirrors on your own handlebar: a small picture looking back, every third frame, only through your own eyes
 src/render/shade.js        two-layer shadow renderer (static scenery baked once, movers redrawn every frame) + LOD ticking
 src/effects/particles.js   pooled GPU point-sprite particles (dust, smoke, sparks, feathers)
+src/effects/contact.js     dark patch under everything that stands on the road (parked ones once, moving ones per frame; two draws in all)
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
 src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's initR()) + the #vig vignette overlay, see below
 src/audio/melody.js        the horn fanfare sequencer
@@ -662,6 +663,17 @@ above before considering it done.
   — warm and golden is the intended look, reinforced in this pass by ACES
   Filmic tone mapping and the `#vig` vignette (`src/effects/PostProcessing.js`),
   not introduced by it.
+- **The grade.** `film.js` adds a contrast curve, slightly less colour, calmer greens
+  and cool shade / warm light after ACES, inside the tone mapping chunk, so it costs a
+  few sums and no extra picture. The sun is strong and the ambient low (`HOUR`): shade
+  has to look like shade. The owner wants it as close to a real, professional game as
+  a phone can draw: judge every change in screenshots, avoid candy colours.
+- **Clear screen.** `labs()` keeps names and bubbles off the standings (`HY`) and the
+  pop-ups (`PB`); through the eyes the waiting powers sit above the mirror. On phones the
+  finish shows names on the podium only (`.pod`).
+- **Playing it yourself.** The owner wants the testing done here: ride the whole loop
+  with a script in steps (finger, turbo, powers), take a picture every two seconds, look
+  at all of them. The mirrors are drawn every third frame, so draw three before a picture.
 - **Localization.** Everything user-facing is bilingual (English/Turkish).
   The `T(en, tr)` helper (returns a thunk) and `L(en, tr)` (returns the
   current-language string immediately) are used everywhere strings appear;

@@ -2,6 +2,8 @@
 const FU={eL:{value:new THREE.Vector2(.9,.35)},sd:{value:new THREE.Vector3(0,1,0)},sc:{value:new THREE.Color(1,1,1)},zc:{value:new THREE.Color(.3,.5,.9)},hc:{value:new THREE.Color(1,.8,.6)},gc:{value:new THREE.Color(.5,.4,.3)},rc:{value:new THREE.Color(1,.8,.6)},uT:{value:0},/* shadow picture of what moves, and the way there from the one of the standing city */mvT:{value:null},mvM:{value:new THREE.Matrix4().multiplyScalar(0)},ex:{value:1},night:{value:0}};
 THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',`vec3 CustomToneMapping(vec3 c){c*=toneMappingExposure;
  float m=max(c.r,max(c.g,c.b))+1e-4,k=m*(1.+m*.055)/(1.+m*.62),q=smoothstep(.55,2.6,m);vec3 a=c/m;a=mix(a,vec3(1.),q*.20);a*=k;a=pow(a,vec3(1.06));float l=dot(a,vec3(.3,.59,.11));a=mix(vec3(l),a,1.04);a+=vec3(.012,.007,.022)*(1.-smoothstep(0.,.3,l));return clamp(a,0.,1.);}`);
+/* the grade, after ACES and before the screen: deeper shade, clearer light, cool in the dark and warm in the bright. A few sums per dot, no extra picture */
+THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace(/(vec3 ACESFilmicToneMapping[\s\S]*?)return saturate\( color \);/,`$1vec3 g=sqrt(saturate(color));g=mix(g,g*g*(3.-2.*g),.38);float l=dot(g,vec3(.3,.59,.11));g=mix(vec3(l),g,.95);/* leaves as they are, not as they are painted */float gr=max(0.,g.g-max(g.r,g.b));g+=vec3(.10,-.30,.06)*gr;g+=mix(vec3(-.012,.0,.016),vec3(.014,.004,-.014),smoothstep(.12,.75,l));g=saturate(g);return g*g;`);
 /* soft shadow edge from nine texel reads instead of sixteen: the same look, almost half the reading */
 {const c=THREE.ShaderChunk.shadowmap_pars_fragment,a=c.indexOf('vec2 texelSize',c.indexOf('defined( SHADOWMAP_TYPE_PCF_SOFT )')),b=c.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )');THREE.ShaderChunk.shadowmap_pars_fragment=c.slice(0,a)+`vec2 st_=shadowCoord.xy*shadowMapSize;vec2 f=fract(st_);ivec2 b_=ivec2(floor(st_));float z_=shadowCoord.z;
 #define SHT(X,Y) step(z_,unpackRGBAToDepth(texelFetch(shadowMap,b_+ivec2(X,Y),0)))
@@ -63,7 +65,7 @@ vWp=(modelMatrix*wq).xyz;}`);
  {float mg=vMs.x*2.55,mw=floor(vMs.w*255.+.5);vec3 r_=reflect(-wv,wn);
  if(vMs.z>.5)reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.42,.30)*fSc*.10*smoothstep(-.5,.25,nl)*(1.-smoothstep(.1,.6,nl));
  if(vMs.y>.5){reflectedLight.directDiffuse*=.12;reflectedLight.indirectDiffuse=reflectedLight.indirectDiffuse*.15+diffuseColor.rgb*envA(r_,.02)*(.8+.4*pow(1.-nv,4.));}
- else if(mg>.01)reflectedLight.indirectDiffuse+=envA(r_,.04)*(.06+.70*pow(1.-nv,4.2))*mg;
+ else if(mg>.01)reflectedLight.indirectDiffuse+=envA(r_,.04)*mix(vec3(1.),diffuseColor.rgb*1.7,.6)*(.10+.78*pow(1.-nv,3.6))*mg;
  if(mw>1.5)totalEmissiveRadiance+=mw<2.5?vec3(1.,.791,.434)*eL.x:vec3(1.,.021,.007)*eL.y;}
 #endif
 #ifdef GLOSS
