@@ -10,7 +10,7 @@ function makeCar(i){const t=['chatch','ctaxi','c500','cvan','c500','chatch'][i%6
 function binst(n,L,par,cast=true){const by={};L.forEach(q=>{const e=q[0].elements;(by[Math.floor(e[12]/90)+','+Math.floor(e[14]/90)]||=[]).push(q)});for(const k in by){const Q=by[k],b=new THREE.Box3(),v=V(0,0,0);Q.forEach(([x])=>b.expandByPoint(v.setFromMatrixPosition(x)));const sp=new THREE.Sphere(b.getCenter(V(0,0,0)),b.getSize(v).length()/2+3),G=lods(BK[n],BK[n].at,sp);instM(G,uMat(''),Q.map(q=>q[0]),Q.map(q=>C(q[2])),n,190,par,cast)}}
 /* instanced copies with the same three levels, chosen by distance to the whole cluster */
 const NEAR=[],NK=new Map(),NM=new THREE.Matrix4(),N0=new THREE.Matrix4().makeScale(0,0,0);
-function instM(G,mt,L,cols,name,far,par,cast=true){const m=new THREE.InstancedMesh(G[1],mt,L.length);L.forEach((x,i)=>{m.setMatrixAt(i,x);m.setColorAt(i,cols?cols[i]:WHITE)});m.G=G;m.castShadow=cast;m.receiveShadow=true;m.name=name;cullAdd(m,far);par.add(m);
+function instM(G,mt,L,cols,name,far,par,cast=true){const m=new THREE.InstancedMesh(G[1],mt,L.length);L.forEach((x,i)=>{m.setMatrixAt(i,x);m.setColorAt(i,cols?cols[i]:WHITE)});m.G=G;m.castShadow=cast;m.receiveShadow=true;m.name=name;cullAdd(m,far,0,1);par.add(m);
  /* the few copies right next to the camera are drawn in full by a small shared mesh */
  let k=NK.get(G[0].attributes);if(!k){const n=new THREE.InstancedMesh(G[0],mt,6);n.setColorAt(0,WHITE);n.G=G;n.count=0;n.castShadow=n.receiveShadow=true;n.frustumCulled=false;n.name=name+'*';n.free=1;DYN.add(n);n.lv=-1;NK.set(G[0].attributes,k={n,on:[]});par.add(n)}
  NEAR.push({m,L,cols,k});return m}

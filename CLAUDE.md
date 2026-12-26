@@ -76,6 +76,7 @@ errors anywhere in that path.
 ```
 index.html          HTML shell, all CSS (inline, single <style>), the <script> load order, the <script type="importmap"> for the one lazy ES-module dependency
 a/                   baked assets: packed binary models (*.b.json), webp textures, mp3 audio, json manifests
+tools/pvs/bake.js    works out what can be seen from where along the route -> a/pvs.json (see "Fluid ride")
 lib/                 vendored third-party libs: three.min.js (classic global build, loaded always), rapier.js (WASM physics), mqtt.min.js,
                      three.module.js + GLTFLoader.js (ES-module build of the same three.js, loaded lazily — see AssetLoader below)
 film.js              core shader system: film()/uber() material factory, packed-model (BK) loader, Person-less skinning glue
@@ -443,7 +444,7 @@ above before considering it done.
   parked `c500`; taxis and patrols stay. `plate()` is the Vespa's number plate.
 - **Passers-by (`pglb()` in `people.js`, `latePeople()` in `game.js`).**
   `people.glb` holds nine realistic people `n0`-`n8`, one mesh each (near
-  triangles first, then far: `userData.n`), one shared 1536x1536 picture. `n0`-
+  triangles first, then far: `userData.n`), one shared 2400x2400 picture. `n0`-
   `n5` carry the game's 22 bones and were turned offline into the bind pose of
   `c1`/`c4`, so all clips fit; `n6`-`n8` have no bones and only stand. Every
   third place of `NPC` is theirs in their own clothes (`LATE`). Two are scans of real people: their faces are
@@ -515,11 +516,27 @@ above before considering it done.
   whole city every frame. Text and styles that change per frame go through `set()`
   (core.js), which writes only what changed. No `mix-blend-mode` or `filter` over
   the canvas, no glow on phones (`glo`). `BODY.go()` sleeps while nothing is near.
+  **What is drawn (`PVS`, `DET`).** The owner plays in Chrome on an iPhone 14 and
+  the game's own code was never what froze it (1-2 ms a step in WebKit): the picture
+  was too heavy, up to 1.3 million triangles, mostly city hidden behind houses.
+  `a/pvs.json` says for every ten metres of the route which standing pieces can be
+  seen; `PVS.tick()` hides the rest while `ahead()` holds (riding, looking ahead).
+  **After changing buildings, scenery, the route or the cameras run
+  `node tools/pvs/bake.js 2`** (about 8 minutes) and bump `?u=` in `PVS.load()`:
+  a moved piece keeps its key only if name and rounded centre stay. Unknown pieces
+  are always drawn, `window.__nopvs=1` switches it off. `DET` (.62 on phones) scales
+  the distances of `Inst`/`instM` things; `tune()` lowers it before the sharpness.
+  `thin(geo,cell)` makes a light far version of any mesh. The standing shadows are
+  drawn in 12 small bites on phones, and never all at once during a ride. Bones are
+  uploaded before the picture begins (`draw()`). Settings show `frText()` after a
+  ride: frames per second and the worst stutters (ms @metre, own ms, what happened:
+  g shadows, k quality, s new shader, y warm-up; triangles/calls). Ask the owner for
+  a screenshot of it instead of guessing.
   `frame()` evens out
   the step length, `tune()` drops the glow before the sharpness and never sharpens
   during a ride. Use `VW`/`VH`, not `innerWidth`/`innerHeight`, in anything that
   runs per frame (reading those made up half of the game's step).
-- **iPhone specifics.** No Fullscreen API: `manifest.webmanifest` and the
+- **iPhone specifics.** Chrome there runs on Safari's engine too. No Fullscreen API: `manifest.webmanifest` and the
   `apple-*` metas make "Add to Home Screen" open full screen. Sound may only
   restart on `touchend`. `touchstart` is cancelled on the canvas while riding
   (edge swipe back). `Q0` is 1 on iOS, `tune()` steps down when needed.
