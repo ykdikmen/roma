@@ -680,7 +680,7 @@ above before considering it done.
   through `rude(kind,tameWord)`; Settings switches them off (`opt.par`), and then a swear word
   coming in online is shown as a tame one. They sit at the end of `WORDS_`: append only. **Never a made (text to
   speech) voice**: the owner heard at once that it was a robot. Only recordings of real people in
-  `tools/sound/own/` (women in `own/f/`), packed by `voices.py`; a word without one is a bubble only.
+  `tools/sound/own/<speaker>/` (`m_`/`f_`: for whom), packed by `voices.py`; a word without one is a bubble only.
 - **Clear screen.** `labs()` keeps names and bubbles off the standings (`HY`) and the
   pop-ups (`PB`); through the eyes the waiting powers sit above the mirror. On phones the
   finish shows names on the podium only (`.pod`).
