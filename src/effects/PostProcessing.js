@@ -2,6 +2,6 @@
 const POST=(()=>{let el=null;
  return{
   /* called once per frame from hud(); vel/turbo drive how tight the vignette pulls in, on: whether we're actually riding (it relaxes to its resting look everywhere else) */
-  tick(vel,turbo,on){el??=document.getElementById('vig');el.style.opacity=on?.26+clamp(vel/26)*.14+turbo*.14:.4}
+  tick(vel,turbo,on){el??=document.getElementById('vig');set(el.style,'opacity',(on?.26+clamp(vel/26)*.14+turbo*.14:.4).toFixed(2))}
  }
 })();

@@ -91,6 +91,8 @@ class Bld{constructor(){this.m={};this.r='';this.T=new THREE.Matrix4()}
  geo(k){const a=this.m[k],g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(a.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(a.u,2));g.setAttribute('color',new THREE.Float32BufferAttribute(a.c,3));g.setIndex(a.i);return g}
  group(cast=true){const G=new THREE.Group();for(const k in this.m){const m=new THREE.Mesh(this.geo(k),M[this.m[k].mat]);m.castShadow=cast&&!/lit|lamp|head|tail|water|decal|words|lawn/.test(this.m[k].mat);m.receiveShadow=true;m.name=k;G.add(m);const fd=FARM[this.m[k].mat];if(fd){m.geometry.computeBoundingSphere();cullAdd(m,fd)}}this.m={};return G}}
 /* ---- instancing by chunk; small things only exist near the camera, trees swap to a light version far away ---- */
+/* write to the page only what has changed: phones lay out and paint everything again for the same text */
+const PAGE=new WeakMap(),set=(o,k,v)=>{let m=PAGE.get(o);if(!m)PAGE.set(o,m={});if(m[k]!==v){m[k]=v;if(k.startsWith('--'))o.setProperty(k,v);else o[k]=v}};
 const WHITE=new THREE.Color(1,1,1),CULL=[];const cullAdd=(o,far,near=0)=>{const s=o.geometry.boundingSphere;CULL.push({o,x:s.center.x,z:s.center.z,r:s.radius,far,near})};
 function cullTick(p,z=1){for(const c of CULL){const d=Math.max(0,Math.hypot(c.x-p.x,c.z-p.z)-c.r)/z;c.o.visible=d<c.far&&(d>=c.near||!c.near)}}
 class Inst{constructor(cs=320,far=0){this.k={};this.cs=cs;this.far=far}

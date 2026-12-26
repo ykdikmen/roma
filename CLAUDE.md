@@ -435,13 +435,18 @@ above before considering it done.
   `tab`/`cha` meshes and, through `STREET.dress()`, of the ones that fly.
   `a/cross.webp` is the lit cross hung beside every `I.shop5` (farmacia).
   `M.rub` is the rubble core seen at the broken ends of Ponte Rotto.
+- **Riders and people are the realistic ones.** `pglb()` runs during boot and gives
+  the old names (`p1`-`p5` riders, `gd` guide, `c1`-`c6`) to people of `people.glb`
+  in other clothes: `dye()` recolours cloth and leaves skin, hair and head alone.
+  Only if that file fails are the drawn `a/p*.b.json`/`c*` characters loaded. The
+  Fiat 500s of `fiat.glb` replace the drawn cars in traffic (`TRAF.load()`) and the
+  parked `c500`; taxis and patrols stay. `plate()` is the Vespa's number plate.
 - **Passers-by (`pglb()` in `people.js`, `latePeople()` in `game.js`).**
   `people.glb` holds nine realistic people `n0`-`n8`, one mesh each (near
   triangles first, then far: `userData.n`), one shared 1536x1536 picture. `n0`-
   `n5` carry the game's 22 bones and were turned offline into the bind pose of
-  `c1`/`c4`, so all clips fit; `n6`-`n8` have no bones and only stand. They load
-  after the city: every third place of `NPC` waits for them in `LATE`, and
-  `n0`-`n5` join `pedPool`. Two are scans of real people: their faces are
+  `c1`/`c4`, so all clips fit; `n6`-`n8` have no bones and only stand. Every
+  third place of `NPC` is theirs in their own clothes (`LATE`). Two are scans of real people: their faces are
   softened on purpose, keep it so. Ready Player Me avatars (`Wolf3D_*`
   materials) are non-commercial whatever the download page says: don't use.
 - **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
@@ -460,8 +465,13 @@ above before considering it done.
   (`more_`, built by `ctl()`), the photo button only shows up near a landmark.
   `opt.full` brings back map and full list (`body.slim` is its absence).
   **Powers:** each human holds up to three in `p.pw` (letters `o g e c`: oil,
-  gelato, espresso, Carabinieri), `pw[0]` is in hand. `use(p)` fires it, and
-  kicks instead when `beside(p)`; `swap(p)` turns to the next. Coins stand on
+  gelato, espresso, Carabinieri), `pw[0]` is in hand. `use(p,i)` fires it. A power
+  must **always** work when pressed (the owner was stuck last with three gelati):
+  gelato flies to whoever is next ahead at any distance, else to the one behind,
+  else you eat it; Carabinieri become a whistling officer where no car fits
+  (`vigile()`); a press while fallen waits (`later()`). On phones the boot is its
+  own button beside the power when `beside(p)`; the key kicks instead (`i==-1`).
+  `swap(p)` turns to the next. Coins stand on
   `TIN`, `pkOf(i)` says which kind (only espresso when nobody else rides).
   Rivals (`p.ai`) have only `p.oil`; always go through `has()`/`spend()`.
   **Speed and camera:** the owner found the old speed (41 m/s) too fast and the
@@ -476,7 +486,8 @@ above before considering it done.
   **Fair races:** the owner's rule is that it must stay close. Turbo needs `TMIN`
   in the tank to light, fills through `fill()` (never add to `fuel` directly),
   slower for the leader and faster for whoever is behind (`p.fk`), and those far
-  behind get a little top speed (`p.cu`), both set in `company()`. Rivals ride
+  behind get more top speed (`p.cu`), both set in `company()`; rivals ahead for
+  long slow down (`q.ah`), hit ones are dazed (`q.dz`). Rivals ride
   towards a place around you that changes every few seconds (`q.wg` in `think()`)
   and sprint freely at the end. Pickups are per rider, so the leader does not
   empty the road; what a coin holds depends on your place (`pkOf()`, `TINK`).
@@ -496,7 +507,15 @@ above before considering it done.
 - **Fluid ride.** Shaders, pictures and shapes used on the way for the first time
   froze phones for a moment in every street. `boot()` fetches the late models
   first, waits for them (9 s at most), then `WARM.all()` draws everything once;
-  anything added to the scene later goes through `WARM.add()`. `frame()` evens out
+  anything added to the scene later goes through `WARM.add()`. Then a few real
+  pictures along the route are drawn with every mover visible (shadow shaders),
+  with three rivals, coins and oil made, and the physics loaded: after the loading
+  screen no shader may be built any more. `scene.matrixAutoUpdate` stays false and
+  hidden things skip their matrices (`draw()`): with it on, three.js works out the
+  whole city every frame. Text and styles that change per frame go through `set()`
+  (core.js), which writes only what changed. No `mix-blend-mode` or `filter` over
+  the canvas, no glow on phones (`glo`). `BODY.go()` sleeps while nothing is near.
+  `frame()` evens out
   the step length, `tune()` drops the glow before the sharpness and never sharpens
   during a ride. Use `VW`/`VH`, not `innerWidth`/`innerHeight`, in anything that
   runs per frame (reading those made up half of the game's step).
