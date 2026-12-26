@@ -110,6 +110,8 @@ src/effects/contact.js     dark patch under everything that stands on the road (
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
 src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's initR()) + the #vig vignette overlay, see below
 src/audio/melody.js        the horn fanfare sequencer
+src/audio/Voice.js          the spoken shouts of riders and drivers (a/vox.mp3 + a/vox.json)
+tools/sound/                bake.py makes the short sounds, voices.py speaks the shouts
 src/audio/Engine.js         the player's own engine, wind and tyres, from two scooter recordings
 ```
 
@@ -668,6 +670,16 @@ above before considering it done.
   few sums and no extra picture. The sun is strong and the ambient low (`HOUR`): shade
   has to look like shade. The owner wants it as close to a real, professional game as
   a phone can draw: judge every change in screenshots, avoid candy colours.
+- **Sounds.** Knocks, kicks, landings, the rush of air, the rewards (a plucked mandolin)
+  and the city hum are made by `tools/sound/bake.py`, not recorded: change them there and
+  bump `?u=` in `wake()`. `VAR_` lists sounds with several versions. `ech` is the echo of
+  the house walls, open only in the lanes. Two compressors sit before the exit, the second is
+  a ceiling. `snd`-type checks: record the output while riding and measure loudness and peak.
+- **Shouts and swearing.** `shout()` shows the bubble and `voice()` speaks it, if the word is
+  in `a/vox.json`. The owner asked for Roman swear words (`RUDE`, `GRUR`), picked by moment
+  through `rude(kind,tameWord)`; Settings switches them off (`opt.par`), and then a swear word
+  coming in online is shown as a tame one. They sit at the end of `WORDS_`: append only. A new word needs a
+  line in `tools/sound/voices.py` too.
 - **Clear screen.** `labs()` keeps names and bubbles off the standings (`HY`) and the
   pop-ups (`PB`); through the eyes the waiting powers sit above the mirror. On phones the
   finish shows names on the podium only (`.pod`).
