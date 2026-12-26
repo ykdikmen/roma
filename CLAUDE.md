@@ -441,7 +441,10 @@ above before considering it done.
   in other clothes: `dye()` recolours cloth and leaves skin, hair and head alone.
   Only if that file fails are the drawn `a/p*.b.json`/`c*` characters loaded. The
   Fiat 500s of `fiat.glb` replace the drawn cars in traffic (`TRAF.load()`) and the
-  parked `c500`; taxis and patrols stay. `plate()` is the Vespa's number plate.
+  parked `c500`; taxis and patrols stay. `plate()` is the Vespa's number plate, `dash()` its instruments (drawn, with a needle
+  that shows the real speed; `setV()` turns it). The eyes camera looks down just far
+  enough to keep them above the phone's buttons; further back it sees the rider's own
+  body. `lady.glb` (mesh `far` is its light version) is one Vespa rider in the traffic.
 - **Passers-by (`pglb()` in `people.js`, `latePeople()` in `game.js`).**
   `people.glb` holds nine realistic people `n0`-`n8`, one mesh each (near
   triangles first, then far: `userData.n`), one shared 2400x2400 picture. `n0`-
