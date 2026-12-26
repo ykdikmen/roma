@@ -439,6 +439,10 @@ above before considering it done.
   cells: three roses, one garden flower; crossed cards in the Roseto between
   Circo Massimo and the Aventine, and in the orange garden), `a/segn.webp`
   (four signs, kept off the bridges) and `a/menu.webp` (`STREET.board()`).
+  `street.glb` (CC0, Poly Haven; one 1024x512 picture for all): `lamp`, `glow`, `wall` and `pot`
+  take the place of all `lampP`, `lampB`, `wl` and `pot` meshes, `cover` is a car under its cover in
+  every sixth of the bays of `FIAT`. The Mint plugin's free library (where they came from) has no
+  taxi, police car, van or scooter.
   `cafe.glb` (table with checked cloth, chair) replaces shape and material of all
   `tab`/`cha` meshes and, through `STREET.dress()`, of the ones that fly.
   `a/cross.webp` is the lit cross hung beside every `I.shop5` (farmacia).
