@@ -103,6 +103,7 @@ game.js              the orchestrator: renderer/scene setup, driving physics, UI
 src/physics/bodies.js      Rapier rigid-body wrapper: ragdoll falls, tipping scooter, pushable street props
 src/environment/street.js  interactive street dressing: pigeons, cafe tables/crates/cones that go flying, car alarms
 src/render/warm.js         draws everything once behind the loading screen, so nothing is compiled or uploaded during a ride — see "Fluid ride" below
+src/render/mirror.js       the mirrors on your own handlebar: a small picture looking back, every second frame, only through your own eyes
 src/render/shade.js        two-layer shadow renderer (static scenery baked once, movers redrawn every frame) + LOD ticking
 src/effects/particles.js   pooled GPU point-sprite particles (dust, smoke, sparks, feathers)
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
@@ -444,7 +445,12 @@ above before considering it done.
   parked `c500`; taxis and patrols stay. `plate()` is the Vespa's number plate, `dash()` its instruments (drawn, with a needle
   that shows the real speed; `setV()` turns it). The eyes camera looks down just far
   enough to keep them above the phone's buttons; further back it sees the rider's own
-  body. `lady.glb` (mesh `far` is its light version) is one Vespa rider in the traffic.
+  body. It is tied to the Vespa (heading and lean, which is 60% there), so bars and
+  instruments stay straight; `straight()` undoes the turned bars of the source model. `lady.glb` (mesh `far` is its light version) is one Vespa rider in the traffic.
+- **Hands on the grips (`people.js`).** Bodies have no finger bones: while riding
+  `handless()` leaves their hands out of the near shape and `grip.glb` (our own closed
+  hand, tinted with `SKIN`) holds the grip; `hold(c)` switches (bits: 1 left, 2 right),
+  so a hand that waves or slaps is the open one again.
 - **Passers-by (`pglb()` in `people.js`, `latePeople()` in `game.js`).**
   `people.glb` holds nine realistic people `n0`-`n8`, one mesh each (near
   triangles first, then far: `userData.n`), one shared 2400x2400 picture. `n0`-
@@ -526,7 +532,8 @@ above before considering it done.
   seen; `PVS.tick()` hides the rest while `ahead()` holds (riding, looking ahead).
   **After changing buildings, scenery, the route or the cameras run
   `node tools/pvs/bake.js 2`** (about 8 minutes) and bump `?u=` in `PVS.load()`:
-  a moved piece keeps its key only if name and rounded centre stay. Unknown pieces
+  a moved piece keeps its key only if name and rounded centre stay. `k` is the view
+  ahead, `b` the one in the mirrors (`PVS.back()`; `ONLY=b` bakes it alone). Unknown pieces
   are always drawn, `window.__nopvs=1` switches it off. `DET` (.62 on phones) scales
   the distances of `Inst`/`instM` things; `tune()` lowers it before the sharpness.
   `thin(geo,cell)` makes a light far version of any mesh. The standing shadows are
