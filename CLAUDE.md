@@ -101,6 +101,7 @@ game.js              the orchestrator: renderer/scene setup, driving physics, UI
                      multiplayer glue, audio mixing, screenshot/video capture, boot() sequencing — the biggest file by far
 src/physics/bodies.js      Rapier rigid-body wrapper: ragdoll falls, tipping scooter, pushable street props
 src/environment/street.js  interactive street dressing: pigeons, cafe tables/crates/cones that go flying, car alarms
+src/render/warm.js         draws everything once behind the loading screen, so nothing is compiled or uploaded during a ride — see "Fluid ride" below
 src/render/shade.js        two-layer shadow renderer (static scenery baked once, movers redrawn every frame) + LOD ticking
 src/effects/particles.js   pooled GPU point-sprite particles (dust, smoke, sparks, feathers)
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
@@ -466,13 +467,39 @@ above before considering it done.
   **Speed and camera:** the owner found the old speed (41 m/s) too fast and the
   camera too far away; they want to feel inside Rome. Top is 24 m/s on wide roads,
   16 in the lanes, +9/+6 with turbo, and traffic, patrols, slipstream, near miss,
-  engine and speed lines are tuned to that. The camera sits 3.3-3.5 m behind and
-  low, and follows tightly (`k=16`: a softer one falls metres behind at speed).
+  engine and speed lines are tuned to that. **Two cameras** (`opt.cam`, remembered;
+  tap the speed, `C`, or `···`): 0 sits 3.9-4.3 m behind and 2.4-2.55 m high, so
+  the road is free to see from a few metres ahead of the front wheel (a lower one
+  hid everything behind the rider: the owner fell over cars they could not see);
+  1 is the rider's eyes with their own hands and handlebar (`me.P.B[5]`, the head,
+  is shrunk). `camera()` moves with the Vespa and eases only its place around it.
+  **Fair races:** the owner's rule is that it must stay close. Turbo needs `TMIN`
+  in the tank to light, fills through `fill()` (never add to `fuel` directly),
+  slower for the leader and faster for whoever is behind (`p.fk`), and those far
+  behind get a little top speed (`p.cu`), both set in `company()`. Rivals ride
+  towards a place around you that changes every few seconds (`q.wg` in `think()`)
+  and sprint freely at the end. Pickups are per rider, so the leader does not
+  empty the road; what a coin holds depends on your place (`pkOf()`, `TINK`).
+  Target in a simulated race: turbo on for a fifth of the time, ten or more
+  changes of the lead.
+  **Falls:** only head-on, into the back of a car at turbo speed, two kicks within
+  four seconds, or a hard push by a rider; `fallOff(p,why)` always says which.
+  No falls from walls, crests or landings, no hit stop (it read as a freeze). A
+  rival shouts before it kicks (`q.wn`). A car holds you for half a second at most
+  and riders with `inv` pass through. `EDGE(s,side)` is how far out one may ride:
+  `edges()` measures parked cars, tables, lamps and people in the finished scene.
   **Steering:** `steer()`. On phones the gas is automatic and a finger moves
   `K.gl`, the wanted place across the road in metres; the Vespa goes there and
   stays (no lanes). `opt.str` = 1 gives ◀ ▶ buttons, `opt.ag` automatic gas on
   a computer. Keys: Space use, Q next power, Shift turbo (shared keyboard:
   M/N, E/R, O/P). Tests can set `__g.K.gl`, `__g.Me.pw` and call `__g.use()`.
+- **Fluid ride.** Shaders, pictures and shapes used on the way for the first time
+  froze phones for a moment in every street. `boot()` fetches the late models
+  first, waits for them (9 s at most), then `WARM.all()` draws everything once;
+  anything added to the scene later goes through `WARM.add()`. `frame()` evens out
+  the step length, `tune()` drops the glow before the sharpness and never sharpens
+  during a ride. Use `VW`/`VH`, not `innerWidth`/`innerHeight`, in anything that
+  runs per frame (reading those made up half of the game's step).
 - **iPhone specifics.** No Fullscreen API: `manifest.webmanifest` and the
   `apple-*` metas make "Add to Home Screen" open full screen. Sound may only
   restart on `touchend`. `touchstart` is cancelled on the canvas while riding

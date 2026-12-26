@@ -53,3 +53,10 @@ function ribbon(B,mat,s0,s1,o1,o2,dy,col='#ffffff',dy2=dy){const a=B.m[B.r+'|'+m
  for(let i=0;i<=n;i++){const s=lerp(s0,s1,i/n),f=o=>typeof o=='function'?o(s):o,b=a.p.length/3;for(const[o,y]of[[f(o1),dy],[f(o2),dy2]]){const p=at(s,o);a.p.push(p.x,p.y+y,p.z);if(vert)a.n.push(p.tz*(f(o1)>0?1:-1),.2,-p.tx*(f(o1)>0?1:-1));else a.n.push(0,1,0);a.u.push(o+(vert?y:0),s);a.c.push(c.r,c.g,c.b)}if(i<n){if(vert&&f(o1)<0)a.i.push(b,b+2,b+1,b+1,b+2,b+3);else a.i.push(b,b+1,b+2,b+1,b+3,b+2)}}}
 /* how sharply the route bends at s: positive turns right */
 const kapAt=s=>{const a=at(s-3),b=at(s+3);return Math.atan2(a.tx*b.tz-a.tz*b.tx,a.tx*b.tx+a.tz*b.tz)/6};
+
+/* how far from the middle a Vespa may ride, left (0) and right (1): normally up to the kerb, less where something stands at the roadside (parked cars, café tables, lamps, people), so nobody rides through it. edges() reads the finished scene */
+let ED=null;const EDGE=(s,i)=>{const w=hw(s)-.4;if(!ED)return w;s=((s%PL)+PL)%PL;const k=Math.floor(s),n=ED[i].length,a=ED[i][k%n];return Math.min(w,a+(ED[i][(k+1)%n]-a)*(s-k))};
+function edges(scene){const n=Math.ceil(PL),W={c500:.72,chatch:.85,ctaxi:.85,cvan:.9,fiat:.72,px:.36,vl:.36,tab:.42,cha:.26,ppl:.28,ppl2:.28,lampP:.12,lampB:.12,bin:.26,naso:.2,bush:.3,pot:.22,boll:.1,tl:.15,segn:.1,bench:.4,balu:.15,lamp:.12},r=[new Float32Array(n).fill(9),new Float32Array(n).fill(9)],m=new THREE.Matrix4();
+ scene.traverse(o=>{const w=o.isInstancedMesh&&W[o.name];if(!w)return;const L=/^c|fiat/.test(o.name)?3:1;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);const e=m.elements;if(!e[0]&&!e[5])continue;const x=e[12],z=e[14],s=sNear(x,z),a=at(s),d=(x-a.x)*-a.tz+(z-a.z)*a.tx;if(Math.hypot(x-a.x,z-a.z)>Math.abs(d)+2||Math.abs(d)>6||Math.abs(e[13]-a.y)>1.5)continue;const q=r[d>0?1:0],v=Math.max(1.9,Math.abs(d)-w-.38);for(let k=-L;k<=L;k++){const j=((Math.round(s)+k)%n+n)%n;q[j]=Math.min(q[j],v)}}});
+ /* the narrowing starts early and is soft */
+ ED=r.map(q=>{const a=q.map((_,i)=>{let v=9;for(let k=-3;k<=8;k++)v=Math.min(v,q[(i+k+n)%n]);return Math.min(v,hw(i)-.4)});return a.map((_,i)=>{let v=0;for(let k=-4;k<=4;k++)v+=a[(i+k+n)%n];return v/9})})}
