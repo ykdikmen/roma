@@ -555,8 +555,13 @@ above before considering it done.
   vertex layout) sets first seen after loading: there should be next to none.
   In the report `m` after a stutter means the game's own thread stood still too;
   without it the graphics chip was busy. Settings also hold a **smoothness test**
-  (`tsGo()`, `TS`): the same 100 m again and again with one thing switched off each
-  time. Ask for a screenshot of it before the next guess. "Net" (`hi`) on phones
+  (`tsGo()`, `TS`): four streets, each twice in a row, through the camera in use.
+  It showed what the freezes were: the same street stopped the phone twelve times on
+  the first pass and never again on the next nine, whatever was switched off. An
+  iPhone seems to put away what has not been drawn for a while. So on phones
+  `WARM.keep()` draws one triangle of everything every five seconds or so (a dozen
+  things per picture, in one dot of the corner), and `WARM.all()` draws indexed shapes
+  whole. `+n` in the report is how many pieces had just come into sight. Ask for a screenshot of it before the next guess. "Net" (`hi`) on phones
   still lets `tune()` draw less, down to `QL[1]`; `stt` counts recent stutters.
 - **iPhone specifics.** Chrome there runs on Safari's engine too. No Fullscreen API: `manifest.webmanifest` and the
   `apple-*` metas make "Add to Home Screen" open full screen. Sound may only
