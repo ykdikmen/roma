@@ -26,5 +26,5 @@ a/p_rub.webp rubble core of Ponte Rotto: from "Stone Bridge" by xplanepilot (ske
 public/models/fence.glb: rebuilt with the surfaces of "Old Sidewalk" by GilbertoMartini (sketchfab.com/GilbertoMartini), CC BY 4.0
 a/p_*.webp wall, brick and stone surfaces: made from Poly Haven scans (CC0) by Rob Tuytel and Charlotte Baglioni; grass, gravel, roof and bark generated
 src/environment/real.js building outlines, trees and walls: (c) OpenStreetMap contributors, via Overture Maps Foundation, Open Database License (ODbL) 1.0, openstreetmap.org/copyright
-Movements: Microsoft Rocketbox (MIT). Bust, cannon: Poly Haven (CC0). Sounds: Freesound and Kenney (CC0). Music rendered with FluidR3 (CC BY 3.0).
+Movements: Microsoft Rocketbox (MIT). Bust, cannon: Poly Haven (CC0). Sounds: Freesound and Kenney (CC0); knocks, air, rewards and city hum our own (tools/sound). Spoken shouts: made with Kokoro-82M by hexgrad (Apache 2.0), voices if_sara and im_nicola; four of them recorded by the owner of the game. Music rendered with FluidR3 (CC BY 3.0).
 Photo credits are shown next to each photo in the game.

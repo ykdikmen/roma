@@ -679,7 +679,9 @@ above before considering it done.
   in `a/vox.json`. The owner asked for Roman swear words (`RUDE`, `GRUR`), picked by moment
   through `rude(kind,tameWord)`; Settings switches them off (`opt.par`), and then a swear word
   coming in online is shown as a tame one. They sit at the end of `WORDS_`: append only. A new word needs a
-  line in `tools/sound/voices.py` too.
+  line in `tools/sound/voices.py` too. Four words are the
+  owner's own recordings (`tools/sound/own/`, key `o`): more of them may come, they replace
+  the made voice for the player and all men.
 - **Clear screen.** `labs()` keeps names and bubbles off the standings (`HY`) and the
   pop-ups (`PB`); through the eyes the waiting powers sit above the mirror. On phones the
   finish shows names on the podium only (`.pod`).
