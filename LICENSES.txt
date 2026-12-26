@@ -3,6 +3,7 @@ Rapier 0.21 physics engine (Apache-2.0, Dimforge)
 MQTT.js 5.10.1 (MIT, MQTT.js contributors)
 Vespa model based on "vespa primavera sprint" by ndnosleep, CC BY 4.0, simplified and recoloured
 public/models/ape.glb: from "1DAE10 Gilles Styns - Assisi 5 completed props" by GillesStyns (sketchfab.com/GillesStyns), CC BY 4.0, simplified
+public/models/lady.glb: from "vespa" by DENNISS75 (sketchfab.com/DENNISS75), CC BY 4.0, simplified
 public/models/bus.glb: from "Traffic Ai Vehicles Lowpoly" by 00amza (sketchfab.com/00amza), CC BY 4.0, simplified and recoloured
 a/p_sam.webp street setts: from "Cobblestones in Rome" by Grooveholmes (sketchfab.com/Grooveholmes), CC BY 4.0, evened out and made to tile
 a/crk.webp cracks in the asphalt: from "Broken Asphalt" by burindunsmor (sketchfab.com/burindunsmor), CC BY 4.0, reduced to a small picture

@@ -1,0 +1,12 @@
+/* The two mirrors on your own handlebar, seen through your own eyes: what is behind you is drawn small, every second frame, before the picture itself.
+   The small picture claims to be the screen (isXRRenderTarget): so it uses the very shaders that are already made, instead of a second set of all of them. */
+const MIR=(()=>{let R,T,mt,n=0;const G=[],cam=new THREE.PerspectiveCamera(30,2.08,.4,100),E=new THREE.Vector3(),F=new THREE.Vector3(),RX=.079;
+ return{
+  /* glasses for one Vespa; hidden unless you look through your own eyes */
+  fit(v){if(!mt){T=new THREE.WebGLRenderTarget(320,154,{samples:4});T.texture.encoding=THREE.sRGBEncoding;T.texture.internalFormat='RGBA8';T.isXRRenderTarget=true;
+    mt=new THREE.ShaderMaterial({uniforms:{t:{value:T.texture}},vertexShader:'attribute vec2 e;varying vec2 u,q;void main(){u=uv;q=e;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 u,q;void main(){float r=length(q);vec3 c=texture2D(t,u).rgb*1.06*(1.-.22*smoothstep(.55,.9,r));c=mix(c,vec3(.05,.05,.055),smoothstep(.885,.905,r));c=mix(c,mix(vec3(.42,.44,.47),vec3(.93,.95,.97),smoothstep(-.6,.8,q.y)),smoothstep(.925,.945,r));gl_FragColor=vec4(c,1.);}',toneMapped:false});
+    for(const s of[1,-1]){const g=new THREE.CircleGeometry(1,40),p=g.attributes.position,u=g.attributes.uv,e=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),k=.86+.14*(x*x+y*y);/* a little curved, as mirrors are */e[i*2]=x;e[i*2+1]=y;u.setXY(i,(s>0?.73:.27)-x*k*.24,.5+y*k*.5);p.setXY(i,x*RX,y*RX)}g.setAttribute('e',new THREE.BufferAttribute(e,2));G.push(g)}}
+   v.mir=G.map((g,i)=>{const s=i?-1:1,m=new THREE.Mesh(g,mt);m.position.set(s*.246,1.225,.255);m.lookAt(0,1.67,-.29);m.visible=false;v.body.add(m);return m})},
+  show(v,on){if(v.mir)for(const m of v.mir)m.visible=on},
+  tick(r,sc,v){R=r;/* less often when the phone is struggling */if(n++%(DET<.5?4:2)||!v.mir||!v.mir[0].visible)return;v.matrixWorld.extractBasis(E,E,F);E.set(0,1.5,-.35).applyMatrix4(v.matrixWorld);cam.position.copy(E);cam.up.set(0,1,0);cam.lookAt(E.x-F.x*10,E.y-F.y*10-.7,E.z-F.z*10);cam.updateMatrixWorld();
+   const a=R.shadowMap.autoUpdate,vis=v.visible;R.shadowMap.autoUpdate=false;v.visible=false;PVS.back(1,cam.position);/* light shapes do for a picture this small */const D=[...DYN],g=D.map(o=>o.geometry);for(const o of D)o.geometry=o.G[1];R.setRenderTarget(T);R.render(sc,cam);R.setRenderTarget(null);D.forEach((o,i)=>o.geometry=g[i]);PVS.back(0);v.visible=vis;R.shadowMap.autoUpdate=a}}})();
