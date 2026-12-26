@@ -1,12 +1,19 @@
 /* the look: soft wrapped light, coloured shadows, painted bounce, analytic reflections. Everything draws straight to the screen, so it stays sharp on small laptops. */
-const FU={eL:{value:new THREE.Vector2(.9,.35)},sd:{value:new THREE.Vector3(0,1,0)},sc:{value:new THREE.Color(1,1,1)},zc:{value:new THREE.Color(.3,.5,.9)},hc:{value:new THREE.Color(1,.8,.6)},gc:{value:new THREE.Color(.5,.4,.3)},rc:{value:new THREE.Color(1,.8,.6)},uT:{value:0},ex:{value:1},night:{value:0}};
+const FU={eL:{value:new THREE.Vector2(.9,.35)},sd:{value:new THREE.Vector3(0,1,0)},sc:{value:new THREE.Color(1,1,1)},zc:{value:new THREE.Color(.3,.5,.9)},hc:{value:new THREE.Color(1,.8,.6)},gc:{value:new THREE.Color(.5,.4,.3)},rc:{value:new THREE.Color(1,.8,.6)},uT:{value:0},/* shadow picture of what moves, and the way there from the one of the standing city */mvT:{value:null},mvM:{value:new THREE.Matrix4().multiplyScalar(0)},ex:{value:1},night:{value:0}};
 THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',`vec3 CustomToneMapping(vec3 c){c*=toneMappingExposure;
  float m=max(c.r,max(c.g,c.b))+1e-4,k=m*(1.+m*.055)/(1.+m*.62),q=smoothstep(.55,2.6,m);vec3 a=c/m;a=mix(a,vec3(1.),q*.20);a*=k;a=pow(a,vec3(1.06));float l=dot(a,vec3(.3,.59,.11));a=mix(vec3(l),a,1.04);a+=vec3(.012,.007,.022)*(1.-smoothstep(0.,.3,l));return clamp(a,0.,1.);}`);
 /* soft shadow edge from nine texel reads instead of sixteen: the same look, almost half the reading */
 {const c=THREE.ShaderChunk.shadowmap_pars_fragment,a=c.indexOf('vec2 texelSize',c.indexOf('defined( SHADOWMAP_TYPE_PCF_SOFT )')),b=c.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )');THREE.ShaderChunk.shadowmap_pars_fragment=c.slice(0,a)+`vec2 st_=shadowCoord.xy*shadowMapSize;vec2 f=fract(st_);ivec2 b_=ivec2(floor(st_));float z_=shadowCoord.z;
 #define SHT(X,Y) step(z_,unpackRGBAToDepth(texelFetch(shadowMap,b_+ivec2(X,Y),0)))
 shadow=((SHT(-1,-1)*(1.-f.x)+SHT(0,-1)+SHT(1,-1)*f.x)*(1.-f.y)+(SHT(-1,0)*(1.-f.x)+SHT(0,0)+SHT(1,0)*f.x)+(SHT(-1,1)*(1.-f.x)+SHT(0,1)+SHT(1,1)*f.x)*f.y)*.25;
-`+c.slice(b)}
+`+c.slice(b).replace(/#endif\s*$/,`#if NUM_DIR_LIGHT_SHADOWS > 0
+uniform sampler2D mvT;uniform highp mat4 mvM;
+float mvSh(vec4 c){if(mvM[3][3]==0.)return 1.;vec3 p=(mvM*vec4(c.xyz/c.w,1.)).xyz;if(p.x<.004||p.x>.996||p.y<.004||p.y>.996||p.z>1.)return 1.;float z=p.z-.0005;vec2 s=p.xy*vec2(textureSize(mvT,0))-.5,f=fract(s);ivec2 b=ivec2(floor(s));
+#define MVT(X,Y) step(z,unpackRGBAToDepth(texelFetch(mvT,b+ivec2(X,Y),0)))
+return mix(mix(MVT(0,0),MVT(1,0),f.x),mix(MVT(0,1),MVT(1,1),f.x),f.y);}
+#endif
+#endif`);
+THREE.ShaderChunk.lights_fragment_begin=THREE.ShaderChunk.lights_fragment_begin.replace('getShadow( directionalShadowMap[ i ]','mvSh( vDirectionalShadowCoord[ i ] ) * getShadow( directionalShadowMap[ i ]')}
 /* ramped diffuse */
 THREE.ShaderChunk.lights_lambert_pars_fragment=THREE.ShaderChunk.lights_lambert_pars_fragment.replace('float dotNL = saturate( dot( geometry.normal, directLight.direction ) );','float dw=dot(geometry.normal,directLight.direction);float dotNL=clamp((dw+WRAP)/(1.+WRAP),0.,1.);dotNL=mix(dotNL,smoothstep(.02,.62,dotNL),.5);');
 const FP=`uniform vec3 fSd,fSc,fZc,fHc,fGc,fRc;uniform float fNight;varying vec3 vWp;
@@ -14,7 +21,7 @@ vec3 envA(vec3 r,float s){float y=r.y;float a=max(dot(normalize(r.xz+1e-4),norma
 `;
 function film(o={},f={}){const m=new THREE.MeshLambertMaterial({vertexColors:true,...o});m.defines={WRAP:(f.wrap??.22).toFixed(2)};
  if(f.leaf)m.defines.LEAF='';if(f.rim)m.defines.RIM=f.rim.toFixed(2);if(f.gloss)m.defines.GLOSS=f.gloss.toFixed(2);if(f.chrome)m.defines.CHROME='';if(f.sss)m.defines.SSS='';if(f.wind)m.defines.WIND=f.wind.toFixed(3);if(f.water)m.defines.WATER='';if(f.puff)m.defines.PUFF='';if(f.ub)m.defines.UBER='';
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,{eL:FU.eL,fSd:FU.sd,fSc:FU.sc,fZc:FU.zc,fHc:FU.hc,fGc:FU.gc,fRc:FU.rc,fNight:FU.night,uT:FU.uT});f.uni&&Object.assign(s.uniforms,f.uni);
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{eL:FU.eL,fSd:FU.sd,fSc:FU.sc,fZc:FU.zc,fHc:FU.hc,fGc:FU.gc,fRc:FU.rc,fNight:FU.night,uT:FU.uT,mvT:FU.mvT,mvM:FU.mvM});f.uni&&Object.assign(s.uniforms,f.uni);
   s.vertexShader='uniform float uT;varying vec3 vWp;\n'+(f.ub?'attribute vec4 ms;varying vec4 vMs;uniform vec3 tC;\n':'')+(f.vp||'')+'\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 #ifdef WIND
 #ifdef USE_INSTANCING

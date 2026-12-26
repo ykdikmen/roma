@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Roma by Vespa 3D</title><meta name="description" content="Ride a Vespa through Rome with your friends. Open the link and play."><meta property="og:title" content="Roma by Vespa 3D"><meta property="og:description" content="Ride a Vespa through Rome with your friends. Open the link and play."><meta property="og:type" content="website"><meta property="og:image" content="https://ykdikmen.github.io/roma/a/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="a/logo.webp"><link rel="apple-touch-icon" href="a/icon180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Roma Vespa"><meta name="theme-color" content="#160a0e"><script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script><style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Roma by Vespa 3D</title><meta name="description" content="Ride a Vespa through Rome with your friends. Open the link and play."><meta property="og:title" content="Roma by Vespa 3D"><meta property="og:description" content="Ride a Vespa through Rome with your friends. Open the link and play."><meta property="og:type" content="website"><meta property="og:image" content="https://ykdikmen.github.io/roma/a/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="a/logo.webp"><link rel="apple-touch-icon" href="a/icon180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Roma Vespa"><meta name="theme-color" content="#160a0e"><script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script><style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}#tst{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);padding:8px 14px;border-radius:12px;background:#4a3548;color:#fffaf0;font-weight:700;z-index:9;white-space:nowrap}
+.bare>*:not(#cv):not(#tst){display:none!important}
+</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&family=Figtree:wght@500;700;800&display=swap">
 <style>
 :root{--eo:cubic-bezier(.23,1,.32,1);color-scheme:light;--red:#c0202a;--ink:#2a1a1c;--paper:#fffaf0;--teal:#0e5058}
@@ -123,6 +125,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 <svg id="map" viewBox="-96 -45 142 101" hidden aria-hidden="true"><path id="riv" fill="none" stroke="#6fa3a8" stroke-width="5"/><path id="road" fill="none" stroke="#2a1a1c" stroke-width="1.6"/><g fill="#0e5058"><circle cx="0" cy="0" r="3.4"/><circle cx="-53" cy="28" r="3.4"/><circle cx="-88" cy="-12" r="3.4"/></g><g id="dots" stroke="#fff" stroke-width=".7"></g><circle id="dot" r="3.2" fill="#c0202a" stroke="#fff"/></svg>
 <div id="pts" hidden></div><div id="pops"></div><div id="spl"></div><div id="spt" hidden></div><div id="rac" hidden><em id="rk"></em><span><i></i><b id="gl_"></b></span></div><div id="spd" hidden><b id="spn">0</b><span>km/h</span><div><i id="tb"></i></div></div>
 <div id="now" hidden></div>
+<div id="tst" hidden></div>
 <div class="ui" id="say" role="status" hidden><p></p></div>
 <div id="stick" hidden><span></span></div>
 <div id="tpad" hidden></div><div id="pw" hidden></div><div id="fin" hidden><i></i></div><div class="ui" id="ctl" hidden></div><div id="emo" hidden></div>
@@ -132,34 +135,34 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
 <script src="lib/three.min.js"></script>
-<script src="film.js?v=1800100000"></script>
-<script src="assets.js?v=1800100000"></script>
-<script src="core.js?v=1800100000"></script>
-<script src="src/core/AssetLoader.js?v=1800100000"></script>
-<script src="src/environment/road.js?v=1800100000"></script>
-<script src="src/render/sky.js?v=1800100000"></script>
-<script src="world.js?v=1800100000"></script>
-<script src="src/environment/real.js?v=1800100000"></script>
-<script src="src/environment/RealCity.js?v=1800100000"></script>
-<script src="src/environment/EnvironmentSpawner.js?v=1800100000"></script>
-<script src="detail.js?v=1800100000"></script>
-<script src="people.js?v=1800100000"></script>
-<script src="actors.js?v=1800100000"></script>
-<script src="src/entities/BikePhysics.js?v=1800100000"></script>
-<script src="src/entities/Traffic.js?v=1800100000"></script>
-<script src="src/render/shade.js?v=1800100000"></script>
-<script src="src/render/mirror.js?v=1800100000"></script><script src="src/render/warm.js?v=1800100000"></script>
-<script src="src/effects/particles.js?v=1800100000"></script>
-<script src="src/effects/glow.js?v=1800100000"></script>
-<script src="src/effects/PostProcessing.js?v=1800100000"></script>
-<script src="src/audio/melody.js?v=1800100000"></script>
-<script src="src/audio/Engine.js?v=1800100000"></script>
-<script src="src/physics/bodies.js?v=1800100000"></script>
-<script src="src/environment/street.js?v=1800100000"></script>
-<script src="src/ui/Powers.js?v=1800100000"></script>
-<script src="src/multiplayer/Social.js?v=1800100000"></script>
+<script src="film.js?v=1800200000"></script>
+<script src="assets.js?v=1800200000"></script>
+<script src="core.js?v=1800200000"></script>
+<script src="src/core/AssetLoader.js?v=1800200000"></script>
+<script src="src/environment/road.js?v=1800200000"></script>
+<script src="src/render/sky.js?v=1800200000"></script>
+<script src="world.js?v=1800200000"></script>
+<script src="src/environment/real.js?v=1800200000"></script>
+<script src="src/environment/RealCity.js?v=1800200000"></script>
+<script src="src/environment/EnvironmentSpawner.js?v=1800200000"></script>
+<script src="detail.js?v=1800200000"></script>
+<script src="people.js?v=1800200000"></script>
+<script src="actors.js?v=1800200000"></script>
+<script src="src/entities/BikePhysics.js?v=1800200000"></script>
+<script src="src/entities/Traffic.js?v=1800200000"></script>
+<script src="src/render/shade.js?v=1800200000"></script>
+<script src="src/render/mirror.js?v=1800200000"></script><script src="src/render/warm.js?v=1800200000"></script>
+<script src="src/effects/particles.js?v=1800200000"></script>
+<script src="src/effects/glow.js?v=1800200000"></script>
+<script src="src/effects/PostProcessing.js?v=1800200000"></script>
+<script src="src/audio/melody.js?v=1800200000"></script>
+<script src="src/audio/Engine.js?v=1800200000"></script>
+<script src="src/physics/bodies.js?v=1800200000"></script>
+<script src="src/environment/street.js?v=1800200000"></script>
+<script src="src/ui/Powers.js?v=1800200000"></script>
+<script src="src/multiplayer/Social.js?v=1800200000"></script>
 <script src="lib/mqtt.min.js"></script>
-<script src="net.js?v=1800100000"></script>
-<script src="game.js?v=1800100000"></script>
+<script src="net.js?v=1800200000"></script>
+<script src="game.js?v=1800200000"></script>
 
 </body></html>
