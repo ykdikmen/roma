@@ -111,7 +111,7 @@ src/effects/glow.js        screen-space bloom post-process (bright-pass + blur +
 src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's initR()) + the #vig vignette overlay, see below
 src/audio/melody.js        the horn fanfare sequencer
 src/audio/Voice.js          the spoken shouts of riders and drivers (a/vox.mp3 + a/vox.json)
-tools/sound/                bake.py makes the short sounds, voices.py speaks the shouts
+tools/sound/                bake.py makes the short sounds, voices.py packs the recorded shouts
 src/audio/Engine.js         the player's own engine, wind and tyres, from two scooter recordings
 ```
 
@@ -678,10 +678,9 @@ above before considering it done.
 - **Shouts and swearing.** `shout()` shows the bubble and `voice()` speaks it, if the word is
   in `a/vox.json`. The owner asked for Roman swear words (`RUDE`, `GRUR`), picked by moment
   through `rude(kind,tameWord)`; Settings switches them off (`opt.par`), and then a swear word
-  coming in online is shown as a tame one. They sit at the end of `WORDS_`: append only. A new word needs a
-  line in `tools/sound/voices.py` too. Four words are the
-  owner's own recordings (`tools/sound/own/`, key `o`): more of them may come, they replace
-  the made voice for the player and all men.
+  coming in online is shown as a tame one. They sit at the end of `WORDS_`: append only. **Never a made (text to
+  speech) voice**: the owner heard at once that it was a robot. Only recordings of real people in
+  `tools/sound/own/` (women in `own/f/`), packed by `voices.py`; a word without one is a bubble only.
 - **Clear screen.** `labs()` keeps names and bubbles off the standings (`HY`) and the
   pop-ups (`PB`); through the eyes the waiting powers sit above the mirror. On phones the
   finish shows names on the podium only (`.pod`).
