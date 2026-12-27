@@ -13,8 +13,8 @@ const ENGINE=(()=>{let N=null,r=0;
   const noise=(f,q)=>{const s=ac.createBufferSource(),w=F('bandpass',f,q),a=G();s.buffer=nb;s.loop=true;s.connect(w).connect(a).connect(g);s.start();return[a,w]};
   const[wG,wF]=noise(500,.5),[sG]=noise(1300,1.2);return N={g,lp,i,b,wG,wF,sG}}
  const loop=(ac,buf,len,to)=>{const s=ac.createBufferSource();s.buffer=buf;s.loop=true;s.loopStart=.12;s.loopEnd=.12+len;s.connect(to);s.start(0,.12);return s};
- /* p: on, vol, d seconds, gas 0/1, vel, turbo 0..1, skid 0..1, buf [idle, drive] with their loop lengths len */
- function tick(ac,mst,p){const n=init(ac,mst),t=ac.currentTime,set=(a,v,k)=>a.setTargetAtTime(v,t,k);
+ /* p: glide (game.js), on, vol, d seconds, gas 0/1, vel, turbo 0..1, skid 0..1, buf [idle, drive] with their loop lengths len */
+ function tick(ac,mst,p){const n=init(ac,mst),t=ac.currentTime,set=(a,v,k)=>p.glide(a,v,t,k);
   if(!n.si&&p.buf[0])n.si=loop(ac,p.buf[0],p.len[0],n.i);if(!n.sd&&p.buf[1])n.sd=loop(ac,p.buf[1],p.len[1],n.b);
   const v=clamp(p.vel/27),to=p.on?p.gas?.30+.48*v+p.turbo*.22:.40*v:0;r+=(to-r)*Math.min(1,p.d*(to>r?1.9:1.3));
   const m=sst(.05,.26,r),wob=1+Math.sin(t*1.7)*.006+Math.sin(t*4.3)*.004;
