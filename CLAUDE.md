@@ -588,6 +588,14 @@ above before considering it done.
   countdown, stops longer than three seconds, and ends with the version (`VER`); a test result of an
   older version is not shown. Stops of the game's own thread or of the first seconds no longer lower the
   sharpness (`rv_q3`; the old key had left the owner's phone at the lowest one).
+  **The picture setting on iPhones (`QL`, `rate()`, `badQ()`, `QB`).** The owner's phone rode 176 s without one
+  stop at the lowest setting (1.25) and 197 s with 359 stops after a release had made it forget that and start at
+  1.9; the work per picture, memory, page and sounds were the same in both versions (measured). So an iPhone starts
+  at 1.25 and earns more: two clean rides in a row give one step, a step that stops it is taken back at once and
+  never tried again (`rv_qb`). `tune()` changes nothing in menus there, menus run at half the pictures (heat), and
+  `size()` leaves the canvas alone when the size is the same. **Never rename the `rv_q4`/`rv_d4`/`rv_qb` keys**
+  without a reason: that makes every phone start over. Second line of the report: stops per quarter of the ride,
+  share of late pictures, setting at the start and now, `b` the setting that failed.
 - **iPhone specifics.** Chrome there runs on Safari's engine too. No Fullscreen API: `manifest.webmanifest` and the
   `apple-*` metas make "Add to Home Screen" open full screen. Sound may only
   restart on `touchend`. `touchstart` is cancelled on the canvas while riding
