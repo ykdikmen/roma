@@ -578,6 +578,14 @@ above before considering it done.
   may rise again, `Q` only fall. The owner's first ride with `keep()`: 13 stutters
   instead of 107, the worst 61 ms instead of 467. Ask for a screenshot of it before the next guess. "Net" (`hi`) on phones
   still lets `tune()` draw less, down to `QL[1]`; `stt` counts recent stutters.
+  **The first seconds.** The owner's test still stopped 24 times in the first street and never after it.
+  So `rehearse()` rides the whole loop in a hurry behind the loading screen (browsers speed up code only
+  after they have seen it run), `snds()` unpacks all sounds there instead of at the first touch, and
+  `setRV()` keeps the rivals it made (`RVK`). Sound values go through `glide()`: Safari never forgets a
+  `setTargetAtTime`, sixty a second made it slower the longer one played. The report now also counts the
+  countdown, stops longer than three seconds, and ends with the version (`VER`); a test result of an
+  older version is not shown. Stops of the game's own thread or of the first seconds no longer lower the
+  sharpness (`rv_q3`; the old key had left the owner's phone at the lowest one).
 - **iPhone specifics.** Chrome there runs on Safari's engine too. No Fullscreen API: `manifest.webmanifest` and the
   `apple-*` metas make "Add to Home Screen" open full screen. Sound may only
   restart on `touchend`. `touchstart` is cancelled on the canvas while riding
