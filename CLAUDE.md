@@ -113,6 +113,7 @@ src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's i
 src/audio/melody.js        the horn fanfare sequencer
 src/audio/Cries.js          what waiters, sellers and tourists call after you (`CRY.add(s,o,words,f)`)
 src/audio/Voice.js          the spoken shouts of riders and drivers (a/vox.mp3 + a/vox.json)
+tools/tex/                  relief.py (depth of road and wall pictures), leaves.py (leaf cards)
 tools/sound/                real.py cuts the real recordings, bake.py makes a few short sounds, voices.py packs the recorded shouts
 src/audio/Engine.js         the player's own engine, wind and tyres, from two scooter recordings
 ```
@@ -677,6 +678,13 @@ above before considering it done.
   tinted, so give it uv 0..1.
   Shop fronts are `M.shop0`-`M.shop5` (bar, gelateria, trattoria, ...), one
   `Inst` each. `M.marbleW` is the clean marble of the Fontanone.
+  **Depth.** `p(f,m,o,q,n)` in `makeMaterials()`: `n` is how deep the surface is; its relief `a/n_*.webp`
+  comes from `tools/tex/relief.py` (from the picture itself, or from a scan). `M.ao` is a soft dark picture
+  (one draw per region, no light): `aoS()` strips on walls (foot, eaves, string course), `aoF()` on the ground
+  before a wall (the route lies .22 above `gy()`), `I.wao` the rim around every window; `facade()` places them.
+  `room()` paints what is seen behind a window (`M.glass`, `M.litW`), `W4` the fronts of the distant houses.
+  `a/oak.webp`/`a/ash.webp` are leaf cards from photographs (`tools/tex/leaves.py`). More pictures: the
+  MatSynth collection on Hugging Face can be read one material at a time; use only its CC0 entries.
 - **The tour's red open Fiat 500** is `TRAF.jolly()`: the packed `BK.c500` cut
   open above the belt line plus seats, rope and basket. It stands at the
   tour's stops. The owner's tour photos show guests' faces: use them only as
