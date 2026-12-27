@@ -533,6 +533,15 @@ above before considering it done.
   the finishing order. Reactions are a fixed list (`SOC.EMO`) sent as an index
   into `WORDS_`: append to that array, never reorder it, and keep it a fixed
   list - the open room is full of strangers, so no free-text chat.
+- **Rooms and the start line (`game.js` from `inr`, `party()`; `net.js`).** The owner's rule: easy to meet, everybody on the line
+  side by side, the count starts when all have said they are ready. `inr` = in a room; outside one `send()` is silent and
+  `friends` is empty, so the main menu and a ride alone never touch strangers. `roomCard()`: open a room (four letters), type a code
+  or paste a link, or the open room. `lobCard()` is built once, `lob_()` refreshes it. A link with `#code` leads straight in
+  (`link_()`), `room.go(code)` changes the room without loading the page, `leave()` (from `title()`) says `bye` so one is gone at once.
+  Presence carries `ok` (ready) and `md` ([counter, 3 race / 0 tour], newest choice counts for all). When all are ready the lowest id
+  starts through `ep` as before (`lobT()`); only those who are ready go along. After 8 s one may start without waiting; who is left
+  behind gets "catch up" (`joinLate()`). `rowIds()`/`LO(i,n)` give everybody the same places in the lobby (at `LL`, the real start line
+  under the arch) and in `grid()`, rivals and players on one screen too: nobody starts from behind. `vary()` keeps colours apart.
 - **Riding screen and controls (`src/ui/Powers.js` + `game.js`).** The game is
   mostly played on **iPhones in Safari**: check every change at 393x659 and
   375x553 (Safari's bars take the rest), in landscape, and with notch insets.
@@ -710,7 +719,8 @@ above before considering it done.
 - **Testing multiplayer offline.** The relays are not reachable from a sandbox:
   serve a fake `lib/mqtt.min.js` with Playwright's `route()` whose `connect()`
   uses a `BroadcastChannel`, open two pages in one context and override
-  `document.hidden`, or the page in the back stops stepping.
+  `document.hidden`, or the page in the back stops stepping. The fake needs `end()`, and must drop messages
+  of topics it has not subscribed to.
 - **Surfaces.** `a/p_*.webp` are baked from CC0 scans; `ptx()` loads them with
   a `?u=` query, so bump that number when a texture file changes. `wx(k,q)` in
   `makeMaterials()` adds rain streaks and stains from the wall's own texture.
@@ -808,7 +818,7 @@ above before considering it done.
   (a hosted presence channel); standalone (e.g. the GitHub Pages deploy),
   `net.js`'s `webRoom()`, which fakes the same shape over public MQTT relays
   (`broker.emqx.io`/`broker.hivemq.com`) keyed by a room name from the URL
-  hash. `game.js` only ever talks to the common shape (`rm`/`room` in the
+  hash (plus `go(code)` and `name`, which the claude.ai room does not have: check `room.web`). `game.js` only ever talks to the common shape (`rm`/`room` in the
   `online()`/`send()`/`netUp()` functions) and doesn't care which transport
   is underneath.
 - **Assets.** `a/` holds baked, already-optimized assets: packed binary 3D
