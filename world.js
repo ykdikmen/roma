@@ -1,5 +1,5 @@
 /* world: monuments, streets, houses, trees */
-const CHY=0,PL_={},SITS=[],NPC=[],PV=[],BL={b1:[],b3:[],b5:[],b7:[]};const PLA=PL_;/* placed models */
+const CHY=0,BLIND=[],PL_={},SITS=[],NPC=[],PV=[],BL={b1:[],b3:[],b5:[],b7:[]};const PLA=PL_;/* placed models */
 const TV='#e9d9bb',TV2='#d8c3a0',BR='#ffffff';
 const I={};{const D={win:[110,260],shut:[110,260],glass:[110,300],lit:[110,400],shop:[110,220],shop0:[110,240],shop1:[110,240],shop2:[110,240],shop3:[110,240],shop4:[110,240],shop5:[110,240],corb:[90,95],eave:[90,95],fbox:[90,170],balc:[110,220],flower:[60,170],flowerR:[60,170],wist:[70,170],ivy:[70,190],bush:[70,150],pot:[80,120],wl:[80,110],tab:[80,120],cha:[80,110],bench:[90,130],umb0:[100,220],umb1:[100,220],grass:[70,80],pine:[80,75],plane:[80,60],cyp:[80,60],orange:[80,70],bulb:[120,220],lampP:[160,260],lampB:[160,500],balu:[80,170],awn0:[110,240],awn1:[110,240],awn2:[110,240],awn3:[110,240],far:[620,0],farR:[620,0]};for(const k in D){I[k]=new Inst(...D[k]);I[k].n=k}}const PC=[];
 const mx4=(x,y,z,ry,rx=0,s=1,rz=0)=>new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz,'YXZ')),typeof s=='number'?V(s,s,s):V(...s));
@@ -85,7 +85,7 @@ const pot_=(B,x,z,s=1)=>{put(I.pot,B,mx4(x,0,z,0,0,s));put(rr()<.35?I.flowerR:rr
 function facade(B,W,Z,ry,shop,h,o,sc){const n=Math.max(2,Math.round(W/3.5)),g=W/n;B.loc(0,0,0,ry,()=>{for(let i=0;i<n;i++){const x=(i-(n-1)/2)*g;
    if(shop){const k=rr();if(k<.36||!o.shops&&k<.6){B.aw('stone',x,0,Z+.10,1.95,3.1,.32,[[0,1.35,2.65]],'#f3e6d2',0,12);const dc=pick(DOORC);B.add('door',new THREE.PlaneGeometry(1.36,2.66),mx4(x,1.33,Z+.125,0),dc,[1,1]);B.sp('gold',x+.42,1.18,Z+.17,.05,.05,.05,'#ffffff',8);B.bx('stone',x,-.05,Z+.35,1.9,.16,.7,'#e6d6c0');if(rr()<.75)pot_(B,x-1.25,Z+.42,rr(.9,1.25));if(rr()<.55)pot_(B,x+1.25,Z+.42,rr(.8,1.1));put(I.wl,B,mx4(x+1.3,2.5,Z+.04,0))}
     else if(o.shops){B.bx('solid',x,0,Z+.02,2.62,3.1,.32,pick(['#5f3e2c','#3f6a60','#7a3a30','#3e566e','#8a6238']));put(I['shop'+Math.floor(rr(6))],B,mx4(x,1.80,Z+.19,0,0,[2.7,3.1,1]));if(rr()<.72)put(I['awn'+Math.floor(rr(4))],B,mx4(x,2.80,Z+.17,0));if(rr()<.5)pot_(B,x+1.2,Z+.5,1)}
-    else{B.bx('stone',x,.9,Z+.04,1.34,2,.14,'#f3e6d2');B.bx('solid',x,1.05,Z+.09,1.04,1.7,.10,'#46566a');for(let q=0;q<5;q++)B.bx('metal',x-.4+q*.2,1.05,Z+.16,.03,1.7,.03,'#4a4248')}}
+    else{const v=V(x,0,Z).applyMatrix4(B.T);BLIND.push([v.x,v.z,.75,B.T.clone().multiply(mx4(x,0,Z))]);B.bx('stone',x,.9,Z+.04,1.34,2,.14,'#f3e6d2');B.bx('solid',x,1.05,Z+.09,1.04,1.7,.10,'#46566a');for(let q=0;q<5;q++)B.bx('metal',x-.4+q*.2,1.05,Z+.16,.03,1.7,.03,'#4a4248')}}
    const last=[];for(let y=5.0;y<h-2.1;y+=3.5){put(I.win,B,mx4(x,y,Z,0));const op=rr()<.8,am=rr(.10,.55);for(const q of[-1,1])put(I.shut,B,op?mx4(x+q*.66,y+.02,Z+.10,0).multiply(mx4(0,0,0,-q*am)).multiply(mx4(q*.32,0,.03,0,0,[.62,1.72,.05])):mx4(x+q*.29,y+.02,Z+.12,0,0,[.57,1.72,.05]),sc);if(op)put(rr()<.28?I.lit:I.glass,B,mx4(x,y+.86,Z+.03,0,0,[1.1,1.7,1]));
      if(op&&rr()<.13&&shop!==undefined){put(I.balc,B,mx4(x,y-.12,Z,0));for(let q=0;q<3;q++)put(pick([I.flower,I.flowerR,I.bush]),B,mx4(x-.7+q*.7,y+.18,Z+.82,rr(6),0,.40))}
      else if(op&&rr()<.42){put(I.fbox,B,mx4(x,y-.06,Z+.26,0),C(pick(['#d98658','#fbf1df','#5f9a78'])));const f=pick([I.flower,I.flowerR,I.flower,I.wist]);for(const q of[-.36,0,.36])put(rr()<.75?f:I.ivy,B,mx4(x+q,y+.24,Z+.30,rr(6),0,rr(.27,.36)))}}}})}
@@ -151,7 +151,7 @@ function* buildWorld(sc){const B=new Bld();
  /* Palatine + circus */
  B.r='pal';B.loc(26,0,-122,Math.PI-.1,()=>{arcade(B,'brick',3,22,25,17,21,14,'#efd6b2');B.bx('solid',0,0,-6,62,20,.4,'#4a3424')});
  for(let i=0;i<3;i++)column(B,'marble',-212+i*3.6,1,-70,.75,13,'#efe6d4');B.bx('marble',-208.4,14,-70,10,1.6,2,'#efe6d4');for(let i=0;i<6;i++)column(B,'granite',-250+i*4,1.4,-84,.72,11,'#d8b49c');B.bx('marble',-240,12.4,-84,23,1.9,2.2,'#efe6d4');for(let i=0;i<34;i++){const x=rr(-275,-130),z=rr(-108,-72);if(rr()<.35)column(B,'marble',x,gy(x,z),z,.45,rr(2,6),'#e8dcc4',9);else B.bx('stone',x,gy(x,z)-.2,z,rr(1,5),rr(.5,1.4),rr(1,3),'#d8c8a8',rr(3))}
- B.loc(-320,.5,-66,Math.PI,()=>vittoriano(B),.92);yield .42;
+ romaKeep();B.r='vit';B.loc(VT.x,.5,VT.z,VT.ry,()=>vittoriano(B),VT.k);yield .42;
  /* Fontanone, Gianicolo */
  B.loc(-932,gy(-930,12),10,1.5,()=>fontanone(B));const fw=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(Array.from({length:25},(_,i)=>new THREE.Vector2(Math.cos(i/24*Math.PI)*18.8,-Math.sin(i/24*Math.PI)*10.8)).concat([new THREE.Vector2(-18.8,3)],[new THREE.Vector2(18.8,3)]))).rotateX(-Math.PI/2),M.pool);fw.rotation.y=1.5;fw.position.copy(V(0,.9,4).applyAxisAngle(V(0,1,0),1.5)).add(V(-932,gy(-930,12),10));sc.add(fw);
  for(const[x,w]of[[0,2.9],[-8.1,2.9],[8.1,2.9],[-15.3,1.9],[15.3,1.9]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(w*.5,w*.62,2.5,14,1,true,-1.4,2.8),M.fall);m.position.copy(V(x,2.1,1.7).applyAxisAngle(V(0,1,0),1.5)).add(V(-932,gy(-930,12),10));m.rotation.y=1.5;sc.add(m)}
@@ -184,7 +184,7 @@ function* buildWorld(sc){const B=new Bld();
  const o9=()=>9.5,on=s=>hw(s)+.35;
  row(B,E_(65,-92),E_(139,-10),-1,()=>10,{h:[15,21],w:[10,17],shops:1,sides:1,gap:3});realTown(B);
  row(B,TR0-22,TR0+7,-1,s=>s<TR0-8?8.6:on(s),{h:[11,16],w:[7,11],shops:1,ivy:.38});trastevere(B);row(B,LU0,LU1,1,o9,{h:[13,19],w:[10,16],gap:3,sides:1});yield .72;
- row(B,CV-18,sNear(-466,-158),1,()=>8.2,{h:[15,21],w:[10,17],shops:1,gap:3,sides:1});row(B,CV-14,sNear(-255,-143)+30,-1,s=>s>sNear(-385,-150)?16:8.2,{h:[15,22],w:[10,17],shops:1,gap:3,sides:1});row(B,VAT+14,PVE-46,1,()=>11,{h:[15,18],w:[14,22],gap:2,sides:1});row(B,VAT+14,VAT+74,-1,()=>11,{h:[12,17],gap:2,sides:1});
+ row(B,CV-18,sNear(-522,-183),1,()=>8.2,{h:[15,21],w:[10,17],shops:1,gap:3,sides:1});for(const[a,b]of[[CV-14,CORSO-13],[CORSO+13,sNear(-255,-143)+30]])row(B,a,b,-1,s=>s>sNear(-385,-150)?11:8.2,{h:[15,22],w:[10,17],shops:1,gap:3,sides:1});row(B,VAT+14,PVE-46,1,()=>11,{h:[15,18],w:[14,22],gap:2,sides:1});row(B,VAT+14,VAT+74,-1,()=>11,{h:[12,17],gap:2,sides:1});
  yield .8;
  /* Trastevere life: laundry, light strings, cafes, church */
  for(let s=TR0+18,i=0;s<TR1-6;s+=17,i++){const l=wall_(s,-1),r=wall_(s,1);if(!l||!r||l+r>12)continue;const a=at(s,-l),b=at(s,r);B.r='tra';if(i%2){const y=a.y+7.6;B.tube('solid',[[a.x,y,a.z],[(a.x+b.x)/2,y-.35,(a.z+b.z)/2],[b.x,y,b.z]],.012,'#444',8,4);for(let k=1;k<8;k++){const f=k/8.5;B.add('wcloth',new THREE.PlaneGeometry(rr(.5,.85),rr(.65,1.1),1,3),mx4(lerp(a.x,b.x,f),y-.25-Math.sin(f*3.14)*.35-.35,lerp(a.z,b.z,f),a.ry),pick(['#fffaf0','#fff0e0','#8fc6e0','#f0705a','#ffd060','#fffaf2','#7ac0a0','#f7a8b0']))}}else for(let k=0;k<=16;k++){const f=k/16;I.bulb.add(lerp(a.x,b.x,f),a.y+5.6-Math.sin(f*3.14)*.7,lerp(a.z,b.z,f),0,1)}}
@@ -198,7 +198,7 @@ function* buildWorld(sc){const B=new Bld();
  B.loc(-210,4,-520,0,()=>{for(const x of[-7,7])B.loc(x,0,0,0,()=>{B.bx('plaster',0,0,0,7,28,7,'#f0e4c8');B.bx('solid',0,20,3.55,2.4,4.6,.1,'#3a2e24');dome(B,0,28,0,2.6)});B.bx('plaster',0,0,-8,20,19,24,'#f0e4c8')});
  yield .87;
  yield* spawnStreetLife(B,sc);
- details(B,sc);LO=0;sc.add(B.group());const G=treeGeos(),Q=propGeos();G.flowerL=thin(G.flowerL,.17);G.bushL=thin(G.bushL,.17);
+ details(B,sc);roma(B,sc);LO=0;sc.add(B.group());romaBuild(sc);const G=treeGeos(),Q=propGeos();G.flowerL=thin(G.flowerL,.17);G.bushL=thin(G.bushL,.17);
  const bld=(k,g,m,cast=true,low,nr)=>{I[k].n=k;I[k].build(sc,g,m,cast,low,nr)};
  bld('pine',G.pineT,M.bark);bld('pine',G.pine,M.needle,true,G.pineL);bld('cyp',G.cypT,M.bark);bld('cyp',G.cyp,M.cypr,true,G.cypL);bld('plane',G.plaT,M.bark);bld('plane',G.plane,M.plat,true,G.planeL);bld('orange',G.oraT,M.bark);bld('orange',G.orange,M.leaf,true,G.orangeL);bld('orange',G.fruit,M.solid,false);
  bld('ivy',G.ivy,M.ivy,false,G.ivyL,14);bld('wist',G.ivy,M.wist,false,G.ivyL,14);bld('flower',G.flower,M.flower,false,G.flowerL,12);bld('flowerR',G.flower,M.flowerR,false,G.flowerL,12);bld('bush',G.bush,M.leaf,true,G.bushL,12);bld('grass',G.grass,M.grass,false);

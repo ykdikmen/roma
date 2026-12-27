@@ -1,6 +1,7 @@
 """Makes the short sounds of the game from scratch (our own work, nothing recorded): python3 tools/sound/bake.py
 Knocks are a dull body, a few ringing modes of sheet metal and a burst of grit; rewards are a plucked mandolin (Karplus-Strong, double strings);
-the rush of air is noise pushed through a moving filter. Writes a/s_*.mp3. Needs numpy and ffmpeg. After a change bump ?u= in wake() (game.js)."""
+the rush of air is noise pushed through a moving filter. Writes a/s_*.mp3. Needs numpy and ffmpeg. After a change bump ?u= in wake() (game.js).
+The knocks (bump, bump2, bump3), kicks and the city (hum) were replaced by real recordings (real.py): don't run those over them."""
 import numpy as np,subprocess,os,sys
 SR=44100;OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../a/');R=np.random.default_rng(7)
 T=lambda s:np.arange(int(s*SR))/SR
@@ -60,4 +61,4 @@ def hum():# the city further away, a loop: many engines and tyres that no longer
     k=int(f*SR);m=int(s*SR);r=np.linspace(0,1,k);y=b[:m].copy();y[:k]=b[:k]*np.sqrt(r)+b[m:m+k]*np.sqrt(1-r)
     pad=int(.3*SR);save('s_city',np.concatenate([y,y[:pad]]),-17,'64k')
 if __name__=='__main__':
-    for n in(sys.argv[1:]or['bump','bump2','bump3','kick','kick2','land','whoo','get','ok','win','hum']):globals()[n]()
+    for n in(sys.argv[1:]or['land','whoo','get','ok','win']):globals()[n]()
