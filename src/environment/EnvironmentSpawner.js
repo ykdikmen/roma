@@ -48,8 +48,8 @@ function pineFar(q){const P=q.attributes.position,I=q.index.array,par=Array.from
   for(const v of V){re.set(v,at.length);at.push(v);K.forEach(([n,w],e)=>{const a=q.attributes[n],g=[a.getX(v),a.getY(v)];if(w>2)g.push(a.getZ(v));if(!e)for(let y=0;y<3;y++)g[y]=m[y]+(g[y]-m[y])*(y==1?1.1:z);D[e].push(...g)})}for(const v of l)ix.push(re.get(v))}
  const g=new THREE.BufferGeometry();K.forEach(([n,w],e)=>g.setAttribute(n,new THREE.Float32BufferAttribute(D[e],w)));g.setIndex(ix);return g}
 async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi,ca,st]=await Promise.all(['bench','weeds','px','fence','pigeon','pine','gate','fiat','cafe','street'].map(k=>ASSET.glb('public/models/'+k+'.glb'))),n=sc.children.length,one=g=>{let r=null;g&&g.traverse(q=>{if(q.isMesh)r=q});return r};
- be&&be.traverse(q=>{if(!q.isMesh)return;const m=film({map:q.material.map,vertexColors:false});for(const o of sc.children)if(o.name=='bench'){const s=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=q.geometry.clone();o.geometry.boundingSphere=s;o.material=m}});
- if(we){let sd=11;const r=(a,b)=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return a+(b-a)*sd/4294967296},G=[],K=[0,1,2].map(()=>new Inst(120,75));let mp;we.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});
+ be&&be.traverse(q=>{if(!q.isMesh)return;const m=film({map:q.material.map,vertexColors:false});for(const o of sc.children)if(o.name=='bench'){const s=o.geometry.boundingSphere;o.geometry.dispose();o.geometry=q.geometry.clone();o.geometry.boundingSphere=s;o.material=m}lite(sc,'bench',thin(q.geometry,.07),24)});
+ if(we){let sd=11;const r=(a,b)=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return a+(b-a)*sd/4294967296},G=[],K=[0,1,2].map(()=>new Inst(120,60));let mp;we.traverse(q=>{if(q.isMesh){G.push(q.geometry);mp=q.material.map}});
   const m=film({map:mp,vertexColors:false,alphaTest:.45,side:THREE.DoubleSide},{wrap:.5}),put=(s,o,z)=>{const p=at(s,o),y=narrow(s)>.3?p.y+.06:p.y+.16;K[Math.floor(r(0,2.999))].add(p.x,y,p.z,r(0,6.28),z)};
   for(let s=14;s<PL-14;s+=r(1.2,5)){const q=r(0,1)<.5?-1:1,c=at(s);if(rd(c.x,c.z)<38||s>CV&&s<PL-120&&r(0,1)<.6)continue;const N=narrow(s);if(N>.05&&N<.95)continue;if(N>.5)put(s,q*(hw(s)+r(.02,.12)),r(.4,.7));else put(s,q*(r(0,1)<.45?5+r(.03,.12):7.85+r(0,.12)),r(.5,.95))}
   K.forEach((k,i)=>{k.n='weed';k.build(sc,G[i],m,false)})}
@@ -107,5 +107,5 @@ async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi,ca,st]=await Promis
   const busy=[62,PL-44,sNear(-903,10)+5,E_(30,-100),E_(-15,109),SB+110];
   for(let s=70,i=0;s<PL-30;s+=62,i++){const c=at(s);if(narrow(s)>.05||rd(c.x,c.z)<44||busy.some(b=>Math.abs(b-s)<12)||s>SA-40&&s<SA+24)continue;for(let j=0;j<2+i%3;j++){const g=i%2?1:-1,z=s+j*1.05,p=at(z,g*6.05);if(full.some(f=>Math.hypot(f[0]-p.x,f[1]-p.z)<f[2]+.35))continue;K[(i*3+j*j+(j>>1))%4][0].add(p.x,p.y+.17,p.z,p.ry-g*(1.95+Math.sin(z*7)*.08),1);D.r='px'+Math.floor(s/300);dec(D,15,z,g*6.05,.95,2.3,g*1.95,'#ffffff',.18);dec(D,15,z,g*6.05,.6,2.0,g*1.95,'#ffffff',.182)}}
   sc.add(D.group(false));
-  K.forEach(([k,m])=>{k.n='px';k.build(sc,q.geometry,m,true,far_,34)})}}
+  K.forEach(([k,m])=>{k.n='px';k.build(sc,q.geometry,m,true,far_,34)});lite(sc,'pxL',thin(q.geometry,.17),66)}}
  SHADE.fix(sc.children.slice(n))}
