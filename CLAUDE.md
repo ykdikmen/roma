@@ -471,6 +471,7 @@ above before considering it done.
   ridden (`roll(o,m)`, `o.wD`), so a car stays one draw. `rolls(at,ix)` finds the wheels of any one-piece
   shape by itself (round and standing on the ground): Fiats, Ape, bus, rivals' Vespas. `carM()` is their
   material, `makeCar()`/`CAR`/`CARP` the kinds and paints; taxi sign and police livery are ours.
+  A shape grown together with its wheels names them (`ax` of `rolls()`, see `lady.glb`: only the front one turns).
 - **Falling and getting on (`tumble()` in `game.js`, `P.mount(k)` in `people.js`).** `FD` seconds in all: the
   Vespa tips over and slides on its side (worked out by hand: as a loose body it somersaulted), the rider is
   a loose body whose muscles pull the arms before the face and the knees in (`MUS` in `bodies.js`), stands
@@ -749,6 +750,8 @@ above before considering it done.
   (`ROMAW`), never on churches or ruins. `spot_()` finds free ground beside the road, `ROMAP` are the
   people who hold something (`romaHold()`) and call. `VT` is the Vittoriano: it is turned to the bend
   of Corso Vittorio and nothing may stand between it and s 3640-3760; `CO_(a,k)` is Via del Corso.
+- **Nothing may lie on the road.** The gravel round of Piazzale Garibaldi did for months: after adding ground
+  (`gravel`, paving, strips) check from above that the carriageway stays free over the whole loop.
 - **Clear screen.** `labs()` keeps names and bubbles off the standings (`HY`) and the
   pop-ups (`PB`); through the eyes the waiting powers sit above the mirror. On phones the
   finish shows names on the podium only (`.pod`).
