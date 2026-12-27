@@ -1,6 +1,6 @@
 /* detail: painted road, street furniture, race gates and more monuments */
 const BOOST=[],KEEP=[[-462,158,16],[-432,152,16],[-368,208,20],[-428,206,7],[-474,-88,30],[-258,-108,12],[-700,-430,48],[-1012,-482,72],[-912,-450,56],[-955,-350,46],[26,-122,30]];
-for(const[k,a]of Object.entries({bin:[220,140],naso:[260,150],sign:[200,190],boll:[180,110],hedge:[80,220],kio:[400,220],stop:[400,200],tl:[300,170],bike:[260,110],cat:[260,80]}))I[k]=new Inst(...a);
+for(const[k,a]of Object.entries({bin:[220,140],naso:[260,150],sign:[200,190],boll:[180,110],hedge:[80,150],kio:[400,220],stop:[400,200],tl:[300,170],bike:[260,110],cat:[260,80]}))I[k]=new Inst(...a);
 function detailMaterials(){
  /* one sheet of painted road marks, 4 x 4 */
  const cell=(x,n,f)=>{x.save();x.translate((n%4)*256,Math.floor(n/4)*256);x.beginPath();x.rect(4,4,248,248);x.clip();f(x);x.restore()},spl=(x,n,R,c,w=.35)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<=n;i++){const a=i/n*6.283,r=R*(1-w/2+w*vn(Math.cos(a)*2+5+n,Math.sin(a)*2+5,64));x.lineTo(128+Math.cos(a)*r,128+Math.sin(a)*r)}x.fill()};

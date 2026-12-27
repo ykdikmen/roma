@@ -27,7 +27,7 @@ for(const k of['project_vertex','worldpos_vertex'])THREE.ShaderChunk[k]=THREE.Sh
 mat4 iMx(){mat4 m=instanceMatrix;m[0][3]=0.;m[1][3]=0.;return m;}
 #endif
 `;
-function film(o={},f={}){const m=new THREE.MeshLambertMaterial({vertexColors:true,...o});m.defines={WRAP:(f.wrap??.22).toFixed(2)};if(o.alphaTest>0||f.fade)m.defines.FADE='';
+function film(o={},f={}){const m=new THREE.MeshLambertMaterial({vertexColors:true,...o});m.defines={WRAP:(f.wrap??.22).toFixed(2)};if(f.uni)m.uni=f.uni;if(o.alphaTest>0||f.fade)m.defines.FADE='';
  if(f.leaf)m.defines.LEAF='';if(f.rim)m.defines.RIM=f.rim.toFixed(2);if(f.gloss)m.defines.GLOSS=f.gloss.toFixed(2);if(f.chrome)m.defines.CHROME='';if(f.sss)m.defines.SSS='';if(f.wind)m.defines.WIND=f.wind.toFixed(3);if(f.water)m.defines.WATER='';if(f.puff)m.defines.PUFF='';if(f.ub)m.defines.UBER='';
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{eL:FU.eL,fSd:FU.sd,fSc:FU.sc,fZc:FU.zc,fHc:FU.hc,fGc:FU.gc,fRc:FU.rc,fNight:FU.night,uT:FU.uT,mvT:FU.mvT,mvM:FU.mvM});f.uni&&Object.assign(s.uniforms,f.uni);
   s.vertexShader='uniform float uT;varying vec3 vWp;\n#ifdef FADE\nvarying vec2 vFd;\n#endif\n'+(f.wh?'attribute vec2 wh;uniform float wD;\n':'')+(f.ub?'attribute vec4 ms;varying vec4 vMs;uniform vec3 tC;\n':'')+(f.vp||'')+'\n'+(f.wh?s.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>

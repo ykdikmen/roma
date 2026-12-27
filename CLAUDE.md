@@ -487,7 +487,7 @@ above before considering it done.
   other one they sent carries a Harley-Davidson badge and may not be used.
 - **Scarves (`Scarf.js`, `romaHold()` in `Roma.js`).** A rider's scarf is a ring round the neck and two ends of
   cloth (points that keep their distances, held off the back by an oval); `SCARF.tick()` costs a few hundred sums and
-  runs only for scarves in sight. The supporters' ones are still shapes with folds. No flat ribbons again.
+  runs only for scarves in sight. The shape is one for all and never changes: only 36 points go to the shader as uniforms. The supporters' ones are still shapes with folds. No flat ribbons again.
 - **One finish.** `gate()` in `detail.js` stands once, 13 m before the end at the Colosseum. The arches at start,
   Aventino and Gianicolo and the second CAPVT MVNDI banner were taken for further finishes: don't bring them back.
   All signs and the banner are pictures drawn with real fonts (`tools/tex/words.js`), not canvas text.
@@ -498,6 +498,15 @@ above before considering it done.
   other code must read places through `SPAN.off()` or the last column only). All shapes of one group are written
   together (`q.f`), or a thing blinks. Shadows fade towards the edge of their map. Cars and walkers appear far out and
   grow. To check: draw the state of the next step from the old camera place and count the dots that differ.
+- **Hand over little per picture.** v48000 stopped the owner's iPhone 445 times in 203 s where v47300 had stopped once:
+  shaders, pictures and passes were the same, but the scarves handed new shapes to the graphics chip for every picture,
+  far passers-by new bones, and groups that grow in were rewritten many at once (14 buffer writes a picture instead of 6),
+  and trunks were drawn to 470 m. So: no geometry that changes per frame (use uniforms and a `vb` splice), `g.sl` marks
+  people whose bones may wait a picture or two (`draw()`), `SPAN.tick` writes at most about six lists a picture, colours only
+  when the list changed, `DEND(far)` never lengthens anything beyond 230 m. Before a release count `bufferSubData` and
+  `texSubImage2D` per picture, triangles and calls over the whole loop **against the published version**, not on their own.
+  `HF` (`tune()`) is the last resort: at the lowest setting and still stopping, an iPhone gets half the pictures, evenly, for 40 s
+  (`1/2` in the report's last line).
 - **A calm screen.** `pop()` shows one word at a time and drops small news within 1.7 s of another; only one stranger's
   bubble at once; ice creams come in fours with long gaps, each worth more turbo.
 - **Hands on the grips (`people.js`).** Bodies have no finger bones: while riding
