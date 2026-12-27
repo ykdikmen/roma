@@ -76,6 +76,7 @@ errors anywhere in that path.
 ```
 index.html          HTML shell, all CSS (inline, single <style>), the <script> load order, the <script type="importmap"> for the one lazy ES-module dependency
 a/                   baked assets: packed binary models (*.b.json), webp textures, mp3 audio, json manifests
+tools/gpu/programs.js counts drawing programs as an iPhone does (see "Few programs")
 tools/pvs/bake.js    works out what can be seen from where along the route -> a/pvs.json (see "Fluid ride")
 lib/                 vendored third-party libs: three.min.js (classic global build, loaded always), rapier.js (WASM physics), mqtt.min.js,
                      three.module.js + GLTFLoader.js (ES-module build of the same three.js, loaded lazily — see AssetLoader below)
@@ -509,15 +510,23 @@ above before considering it done.
   **That was not the cause, or not all of it:** v48100 had every one of these numbers back at the level of v47300 and still stopped
   370 times. Halving the pictures (`HF`) did not help either and is gone. Look at how it stops: 17 ms pictures, then suddenly one of
   100-170 ms with the game's own thread awake; per version it is nearly never or hundreds of times; more sharpness makes it worse.
-- **What lies on the graphics chip must fit (`src/render/lean.js`).** The present explanation, not yet proven on the phone: pictures and
-  shapes took 355 MB (346 in v47300), the picture of all people alone 38, for a screen of 488x844. `LEAN.go()` runs before `WARM.all()` on
-  phones: halves pictures that hold far more than such a screen shows (road, writing and sky stay), packs normals into four bytes;
-  `LEAN.done()` lets the large copies go. Now 236 MB. A new picture beyond 1024 needs a reason, and never call `needsUpdate` on a picture
-  after loading (its copy may be gone). Solid things do not dissolve on phones (`fade:1`), a shader with `discard` keeps the chip from
-  skipping hidden dots.
-- **`onceki/`** is v47300, the last version that was smooth on the owner's phone, at `/roma/onceki/` with everything it shares taken from the
-  main folder. It only exists to compare on the same phone on the same day: if both stop, it is the phone's state (heat, battery), not
-  the game. Don't edit it; delete the folder when the question is settled.
+- **Few programs (`film()`, `tools/gpu/programs.js`).** What stopped iPhones, found in the source of their browser (WebKit's ANGLE,
+  `mtl_pipeline_cache.h`): it keeps one drawing program per shader + layout of the shape + blending + kind of target, and when the 96th
+  comes it throws away all but the 64 used last. We had 255 after loading and some 116 on the way, and `WARM.keep()`, meant as a cure,
+  touched them all every five seconds: by that rule 2700 were built again in one ride (270 without it). That fits everything seen: nearly
+  none or hundreds of stops, 170 ms each with the game's own thread awake, more through the eyes (the mirrors' picture needed a second set). Now
+  73, up to 77 with the tour, and none is built again. Still to be confirmed by a report from the owner's phone (`p71` in its first line = shaders).
+  Rules: **a strength is a number, not text in a shader** (`uM` wrap/rim/gloss/wind, `f.n` -> `uN` for a material's own snippets); no
+  new target to draw scenery into (the mirrors are drawn in a corner of the screen and copied); shadows know only plain and cut-out things
+  (`renderBufferDirect` in `shade.js`); a new `fc`/`vb`, attribute format or `side` costs a program. Before a release run
+  `node tools/gpu/programs.js` for both cameras: `ever` well below 96, `again` 0.
+- **What lies on the graphics chip (`src/render/lean.js`).** Pictures and shapes took 355 MB for a screen of 488x844. `LEAN.go()` runs before
+  `WARM.all()` on phones: halves pictures that hold far more than such a screen shows (road, writing and sky stay), packs normals into four
+  bytes; `LEAN.done()` lets the large copies go. Now 236 MB. It did not end the stops (v49000 had 373), but is right anyway. A new picture
+  beyond 1024 needs a reason, and never call `needsUpdate` on a picture after loading (its copy may be gone). Solid things do not dissolve on
+  phones (`fade:1`), a shader with `discard` keeps the chip from skipping hidden dots.
+- **`onceki/`** is v47300 at `/roma/onceki/`, with everything it shares taken from the main folder. It only exists to compare on the same
+  phone. Don't edit it (a shared file that changes is copied there first); delete the folder when the question is settled.
 - **A calm screen.** `pop()` shows one word at a time and drops small news within 1.7 s of another; only one stranger's
   bubble at once; ice creams come in fours with long gaps, each worth more turbo.
 - **Hands on the grips (`people.js`).** Bodies have no finger bones: while riding
@@ -630,22 +639,14 @@ above before considering it done.
   the step length, `tune()` drops the glow before the sharpness and never sharpens
   during a ride. Use `VW`/`VH`, not `innerWidth`/`innerHeight`, in anything that
   runs per frame (reading those made up half of the game's step).
-  **A Metal phone builds a shader again for every kind of target.** So `WARM` also
-  draws one thing of each kind into the mirrors' picture (`draw(l,2)`); any new
-  render target needs the same. Check with a script that records (program, target,
-  vertex layout) sets first seen after loading: there should be next to none.
   In the report `m` after a stutter means the game's own thread stood still too;
   without it the graphics chip was busy. Settings also hold a **smoothness test**
   (`tsGo()`, `TS`): four streets, each twice in a row, through the camera in use.
   It showed what the freezes were: the same street stopped the phone twelve times on
-  the first pass and never again on the next nine, whatever was switched off. An
-  iPhone seems to put away what has not been drawn for a while. So on phones
-  `WARM.keep()` draws one triangle of everything every five seconds or so (a dozen
-  things per picture, in one dot of the corner), and `WARM.all()` draws indexed shapes
+  the first pass and never again on the next nine: see "Few programs" for why. `WARM.all()` draws indexed shapes
   whole. `+n` in the report is how many pieces had just come into sight. The
   last line of the report says where the quality changed (`FR.k`); during a ride `DET`
-  may rise again, `Q` only fall. The owner's first ride with `keep()`: 13 stutters
-  instead of 107, the worst 61 ms instead of 467. Ask for a screenshot of it before the next guess. "Net" (`hi`) on phones
+  may rise again, `Q` only fall. Ask for a screenshot of it before the next guess. "Net" (`hi`) on phones
   still lets `tune()` draw less, down to `QL[1]`; `stt` counts recent stutters.
   **The first seconds.** The owner's test still stopped 24 times in the first street and never after it.
   So `rehearse()` rides the whole loop in a hurry behind the loading screen (browsers speed up code only

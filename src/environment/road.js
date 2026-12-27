@@ -45,7 +45,7 @@ function makeTerrain(par){
  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('aP',new THREE.BufferAttribute(aP,1));g.computeVertexNormals();
  /* split into tiles for culling */
  const idx=g.index.array,T=42;for(let b=0;b<TH;b+=T)for(let a=0;a<TW;a+=T){const L=[];for(let j=b;j<Math.min(TH,b+T);j++)for(let i=a;i<Math.min(TW,a+T);i++){const o=(j*TW+i)*6;for(let e=0;e<6;e++)L.push(idx[o+e])}const s=new THREE.BufferGeometry();s.attributes=g.attributes;s.setIndex(L);const cx=TX0+(a+T/2)*TC,cz=TZ0+(b+T/2)*TC;s.boundingSphere=new THREE.Sphere(V(cx,10,cz),T*TC*.75);const m=new THREE.Mesh(s,M.ground);m.receiveShadow=true;par.add(m)}
- const fm=new THREE.MeshStandardMaterial({color:C('#8d8270'),roughness:1}),x1=TX0+TW*TC,z1=TZ0+TH*TC,cx=(TX0+x1)/2,cz=(TZ0+z1)/2;for(const[a,b,w,d]of[[TX0-1500,cz,3000,6000],[x1+1500,cz,3000,6000],[cx,TZ0-1500,x1-TX0,3000],[cx,z1+1500,x1-TX0,3000]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2),fm);m.position.set(a,-.3,b);par.add(m)}
+ const fm=film({color:C('#8d8270')}),x1=TX0+TW*TC,z1=TZ0+TH*TC,cx=(TX0+x1)/2,cz=(TZ0+z1)/2;for(const[a,b,w,d]of[[TX0-1500,cz,3000,6000],[x1+1500,cz,3000,6000],[cx,TZ0-1500,x1-TX0,3000],[cx,z1+1500,x1-TX0,3000]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2),fm);m.geometry.setAttribute('color',new THREE.BufferAttribute(new Float32Array(12).fill(1),3));m.position.set(a,-.3,b);par.add(m)}
 }
 function gy(x,z){const u=(x-TX0)/TC,v=(z-TZ0)/TC,i=clamp(Math.floor(u),0,TW-1),j=clamp(Math.floor(v),0,TH-1),f=u-i,g=v-j,w=TW+1,a=HF[j*w+i],b=HF[j*w+i+1],c=HF[(j+1)*w+i],d=HF[(j+1)*w+i+1];return f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g)}
 /* strip along the route between two lateral offsets */

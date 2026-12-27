@@ -17,8 +17,8 @@ return mix(mix(MVT(0,0),MVT(1,0),f.x),mix(MVT(0,1),MVT(1,1),f.x),f.y);}
 #endif`);
 THREE.ShaderChunk.lights_fragment_begin=THREE.ShaderChunk.lights_fragment_begin.replace('getShadow( directionalShadowMap[ i ]','mvSh( vDirectionalShadowCoord[ i ] ) * getShadow( directionalShadowMap[ i ]')}
 /* ramped diffuse */
-THREE.ShaderChunk.lights_lambert_pars_fragment=THREE.ShaderChunk.lights_lambert_pars_fragment.replace('float dotNL = saturate( dot( geometry.normal, directLight.direction ) );','float dw=dot(geometry.normal,directLight.direction);float dotNL=clamp((dw+WRAP)/(1.+WRAP),0.,1.);dotNL=mix(dotNL,smoothstep(.02,.62,dotNL),.5);');
-const FP=`uniform vec3 fSd,fSc,fZc,fHc,fGc,fRc;uniform float fNight;varying vec3 vWp;
+THREE.ShaderChunk.lights_lambert_pars_fragment=THREE.ShaderChunk.lights_lambert_pars_fragment.replace('float dotNL = saturate( dot( geometry.normal, directLight.direction ) );','float dw=dot(geometry.normal,directLight.direction);float dotNL=clamp((dw+uM.x)/(1.+uM.x),0.,1.);dotNL=mix(dotNL,smoothstep(.02,.62,dotNL),.5);');
+const FP=`uniform vec4 uM,uN;uniform vec3 fSd,fSc,fZc,fHc,fGc,fRc;uniform float fNight;varying vec3 vWp;
 vec3 envA(vec3 r,float s){float y=r.y;float a=max(dot(normalize(r.xz+1e-4),normalize(fSd.xz)),0.);vec3 h=fHc*mix(.75,1.55,a*a);vec3 k=mix(h,fZc*1.15,smoothstep(0.,.55,y));k+=vec3(1.)*fHc*.55*smoothstep(.28,.34,y)*(1.-smoothstep(.44,.5,y))*smoothstep(-.2,.6,sin(r.x*3.1+r.z*2.3));vec3 g=fGc*mix(.55,.22,smoothstep(0.,-.5,y));k=mix(g,k,smoothstep(-.02-s,.03+s,y));return k+fSc*(pow(max(dot(r,fSd),0.),mix(900.,60.,s*4.))*5.+pow(max(dot(r,fSd),0.),24.)*.35);}
 `;
 /* repeated things dissolve from their full shape into the light one (and at the end into nothing) dot by dot instead of jumping: SPAN writes the two distances into cells of the matrix that are always 0, iMx() takes them out again */
@@ -27,10 +27,11 @@ for(const k of['project_vertex','worldpos_vertex'])THREE.ShaderChunk[k]=THREE.Sh
 mat4 iMx(){mat4 m=instanceMatrix;m[0][3]=0.;m[1][3]=0.;return m;}
 #endif
 `;
-function film(o={},f={}){const m=new THREE.MeshLambertMaterial({vertexColors:true,...o});m.defines={WRAP:(f.wrap??.22).toFixed(2)};if(f.uni)m.uni=f.uni;/* solid things do not dissolve on phones: a shader that may throw dots away keeps their chips from skipping what lies behind */if(o.alphaTest>0||f.fade&&!PHONE)m.defines.FADE='';
- if(f.leaf)m.defines.LEAF='';if(f.rim)m.defines.RIM=f.rim.toFixed(2);if(f.gloss)m.defines.GLOSS=f.gloss.toFixed(2);if(f.chrome)m.defines.CHROME='';if(f.sss)m.defines.SSS='';if(f.wind)m.defines.WIND=f.wind.toFixed(3);if(f.water)m.defines.WATER='';if(f.puff)m.defines.PUFF='';if(f.ub)m.defines.UBER='';
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,{eL:FU.eL,fSd:FU.sd,fSc:FU.sc,fZc:FU.zc,fHc:FU.hc,fGc:FU.gc,fRc:FU.rc,fNight:FU.night,uT:FU.uT,mvT:FU.mvT,mvM:FU.mvM});f.uni&&Object.assign(s.uniforms,f.uni);
-  s.vertexShader='uniform float uT;varying vec3 vWp;\n#ifdef FADE\nvarying vec2 vFd;\n#endif\n'+(f.wh?'attribute vec2 wh;uniform float wD;\n':'')+(f.ub?'attribute vec4 ms;varying vec4 vMs;uniform vec3 tC;\n':'')+(f.vp||'')+'\n'+(f.wh?s.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
+/* How strong an effect is goes to the shader as a number (uM: wrap, rim, gloss, wind; f.n -> uN for the material's own snippets), never as text: every text is a drawing program of its own, and an iPhone keeps only 64 to 96 of them ready (see "Few programs" in CLAUDE.md). For the same reason plain things (PL) all carry rim and gloss, switched by the number */
+function film(o={},f={}){const m=new THREE.MeshLambertMaterial({vertexColors:true,...o}),PL=!(f.ub||f.wh||f.chrome||f.leaf||f.sss||f.fc||f.fo||f.vb||f.fp||o.alphaTest>0||f.fade),uM={value:new THREE.Vector4(f.wrap??.22,f.rim||0,f.gloss||0,f.wind||0)},uN={value:new THREE.Vector4(...(f.n||[]))};m.defines={};if(f.uni)m.uni=f.uni;/* solid things do not dissolve on phones: a shader that may throw dots away keeps their chips from skipping what lies behind */if(o.alphaTest>0||f.fade&&!PHONE)m.defines.FADE='';
+ if(f.leaf)m.defines.LEAF='';if(f.rim||PL)m.defines.RIM='';if(f.gloss||PL)m.defines.GLOSS='';if(f.chrome)m.defines.CHROME='';if(f.sss)m.defines.SSS='';if(f.wind)m.defines.WIND='';if(f.water)m.defines.WATER='';if(f.puff)m.defines.PUFF='';if(f.ub)m.defines.UBER='';
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{eL:FU.eL,fSd:FU.sd,fSc:FU.sc,fZc:FU.zc,fHc:FU.hc,fGc:FU.gc,fRc:FU.rc,fNight:FU.night,uT:FU.uT,mvT:FU.mvT,mvM:FU.mvM,uM,uN});f.uni&&Object.assign(s.uniforms,f.uni);
+  s.vertexShader='uniform float uT;uniform vec4 uM;varying vec3 vWp;\n#ifdef FADE\nvarying vec2 vFd;\n#endif\n'+(f.wh?'attribute vec2 wh;uniform float wD;\n':'')+(f.ub?'attribute vec4 ms;varying vec4 vMs;uniform vec3 tC;\n':'')+(f.vp||'')+'\n'+(f.wh?s.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
 mat2 wr=mat2(1.);if(wh.x>0.){float a=wD/wh.x,c=cos(a),n=sin(a);wr=mat2(c,n,-n,c);objectNormal.yz=wr*objectNormal.yz;}`):s.vertexShader).replace('#include <begin_vertex>',`#include <begin_vertex>
 ${f.wh?'if(wh.x>0.){transformed.yz=wh+wr*(transformed.yz-wh);}':''}
 #ifdef WIND
@@ -39,7 +40,7 @@ float wp=instanceMatrix[3].x*.31+instanceMatrix[3].z*.23;
 #else
 float wp=0.;
 #endif
-transformed.x+=sin(uT*1.5+wp+position.y*.9)*WIND*max(position.y,.2);transformed.z+=cos(uT*1.9+wp+position.x*1.3)*WIND*.8*max(position.y,.2);
+transformed.x+=sin(uT*1.5+wp+position.y*.9)*uM.w*max(position.y,.2);transformed.z+=cos(uT*1.9+wp+position.x*1.3)*uM.w*.8*max(position.y,.2);
 #endif
 ${f.ub?`vMs=ms;
 #ifdef USE_INSTANCING_COLOR
@@ -73,7 +74,7 @@ if(vFd.x<1.||vFd.y>0.){float n=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2
  reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.42,.30)*fSc*.10*smoothstep(-.5,.25,nl)*(1.-smoothstep(.1,.6,nl));
 #endif
 #ifdef RIM
- float rm=pow(1.-nv,3.2);reflectedLight.indirectDiffuse+=(diffuseColor.rgb*.75+.12)*fRc*rm*RIM*(.35+.65*clamp(wn.y+.35,0.,1.))*(.4+.6*smoothstep(-.8,.4,nl));
+ if(uM.y>0.){float rm=pow(1.-nv,3.2);reflectedLight.indirectDiffuse+=(diffuseColor.rgb*.75+.12)*fRc*rm*uM.y*(.35+.65*clamp(wn.y+.35,0.,1.))*(.4+.6*smoothstep(-.8,.4,nl));}
 #endif
 #ifdef CHROME
  vec3 rr_=reflect(-wv,wn);reflectedLight.directDiffuse*=.12;reflectedLight.indirectDiffuse=reflectedLight.indirectDiffuse*.15+diffuseColor.rgb*envA(rr_,.02)*(.8+.4*pow(1.-nv,4.));
@@ -86,7 +87,7 @@ if(vFd.x<1.||vFd.y>0.){float n=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2
  if(mw>1.5)totalEmissiveRadiance+=mw<2.5?vec3(1.,.791,.434)*eL.x:vec3(1.,.021,.007)*eL.y;}
 #endif
 #ifdef GLOSS
- {vec3 r_=reflect(-wv,wn);float fr=.06+.70*pow(1.-nv,4.2);reflectedLight.indirectDiffuse+=envA(r_,.04)*fr*GLOSS;}
+ if(uM.z>0.){vec3 r_=reflect(-wv,wn);float fr=.06+.70*pow(1.-nv,4.2);reflectedLight.indirectDiffuse+=envA(r_,.04)*fr*uM.z;}
 #endif
 }`).replace('#include <output_fragment>',(f.fo||'')+'\n#include <output_fragment>')};
  m.customProgramCacheKey=()=>JSON.stringify([f.ub,f.wh,m.defines,f.vp,f.vb,f.fp,f.fc,f.fo]);return m}
