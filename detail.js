@@ -1,6 +1,6 @@
 /* detail: painted road, street furniture, race gates and more monuments */
 const BOOST=[],KEEP=[[-462,158,16],[-432,152,16],[-368,208,20],[-428,206,7],[-474,-88,30],[-258,-108,12],[-700,-430,48],[-1012,-482,72],[-912,-450,56],[-955,-350,46],[26,-122,30]];
-for(const[k,a]of Object.entries({bin:[220,120],naso:[260,150],sign:[200,190],boll:[180,110],hedge:[80,120],kio:[400,220],stop:[400,200],tl:[300,170],bike:[260,110],cat:[260,80]}))I[k]=new Inst(...a);
+for(const[k,a]of Object.entries({bin:[220,140],naso:[260,150],sign:[200,190],boll:[180,110],hedge:[80,220],kio:[400,220],stop:[400,200],tl:[300,170],bike:[260,110],cat:[260,80]}))I[k]=new Inst(...a);
 function detailMaterials(){
  /* one sheet of painted road marks, 4 x 4 */
  const cell=(x,n,f)=>{x.save();x.translate((n%4)*256,Math.floor(n/4)*256);x.beginPath();x.rect(4,4,248,248);x.clip();f(x);x.restore()},spl=(x,n,R,c,w=.35)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<=n;i++){const a=i/n*6.283,r=R*(1-w/2+w*vn(Math.cos(a)*2+5+n,Math.sin(a)*2+5,64));x.lineTo(128+Math.cos(a)*r,128+Math.sin(a)*r)}x.fill()};
@@ -24,8 +24,8 @@ function detailMaterials(){
  /* cells 2 and 3 become real broken asphalt (from a scan) as soon as the picture is there */
  {const m=new Image();m.onload=()=>{const x=sheet.image.getContext('2d');x.clearRect(512,0,512,256);x.drawImage(m,512,0);sheet.needsUpdate=true};m.src='a/crk.webp'}
  M.decal=film({map:sheet,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
- /* boards with words: 2 columns, 16 rows */
- M.words=film({map:cnv(1024,1024,x=>{x.fillStyle='#fff';x.fillRect(0,0,1024,1024);WORDS.forEach(([s,k],i)=>{const X=i%2*512,Y=Math.floor(i/2)*64,[bg,fg,ft]=WSTY[k];x.fillStyle=bg;x.fillRect(X,Y,512,64);x.strokeStyle=fg;x.lineWidth=3;if(k!='cut'&&k!='red')x.strokeRect(X+6,Y+6,500,52);x.fillStyle=fg;x.textAlign='center';let z=k=='cut'?40:36;do x.font=`${z}px ${ft}`;while(x.measureText(s).width>470&&--z>12);x.font=`700 ${z}px ${ft}`;x.fillText(s,X+256,Y+33+z*.34)})}),side:THREE.DoubleSide});
+ /* boards with words (2 columns, 16 rows) and the banner over the finish: tools/tex/words.js */
+ M.words=film({map:ptx('words',1),side:THREE.DoubleSide});{const map=ptx('banner',1);M.banner=film({map,emissiveMap:map,emissive:C('#ffffff'),emissiveIntensity:.22},{wrap:.45})}
  M.chev=film({map:cnv(128,128,x=>{x.fillStyle='#16181c';x.fillRect(0,0,128,128);x.strokeStyle='#f4f4ef';x.lineWidth=5;x.strokeRect(5,5,118,118);x.lineWidth=26;x.beginPath();x.moveTo(40,22);x.lineTo(84,64);x.lineTo(40,106);x.stroke()})},{gloss:.2});
  M.flag=film({side:THREE.DoubleSide},{wrap:.5,rim:.3,vb:'{float q_=sin(uT*4.+position.x*1.1+position.z*.9);float w_=1.-smoothstep(0.,1.,uv.x)*0.;transformed.z+=q_*.22*uv.x;transformed.x+=q_*.10*uv.x;}'});
  M.lawn=film({map:ptx('p_gra',5),color:C('#dcecae')},{rim:.3,wrap:.4});
@@ -42,9 +42,13 @@ function strip(B,mat,s0,s1,o1,o2,col,dy=.05){const n=Math.ceil((s1-s0)/2.5),a=B.
 const slab=(B,mat,x,z,w,d,h,r,col,ry=0)=>{const s=new THREE.Shape(),a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);B.add(mat,new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:8}).rotateX(-Math.PI/2),mx4(x,0,z,ry),col)};
 const flagIT=(B,x,y,z,w=3,h=2)=>['#2f9a58','#fbf6ea','#d8342c'].forEach((c,i)=>{const g=new THREE.PlaneGeometry(w/3,h,4,1).translate(w/6+i*w/3,0,0),u=g.attributes.uv;for(let k=0;k<u.count;k++)u.setX(k,(i+u.getX(k))/3);g.type='W';B.add('flag',g,mx4(x,y,z,0),c,[1,1])});
 const pole=(B,x,z,h,w=3)=>{B.cy('metal',x,0,z,.05,.09,h,8,'#f4efe4');B.sp('gold',x,h,z,.16,.16,.16,'#ffd070',10);flagIT(B,x+.05,h-w*.36,z,w,w*.64)};
-/* start, checkpoint and finish arches */
-function gate(B,s,i,w=5.6){const p=at(s);B.r='st'+Math.floor(s/300);B.loc(p.x,p.y+.05,p.z,p.ry+Math.PI,()=>{for(const q of[-1,1]){for(let k=0;k<11;k++)B.cy('solid',q*w,k*.5,0,.17,.17,.5,14,k%2?'#fff6e8':'#d8342c');B.cy('stone',q*w,0,0,.42,.5,.35,16,'#e8dcc4');B.sp('gold',q*w,5.7,0,.26,.26,.26,'#ffd070',14);B.loc(q*w,5.7,0,q>0?0:Math.PI,()=>flagIT(B,.1,.75,0,1.5,1));B.cy('metal',q*w,5.7,0,.03,.03,1.5,6,'#fff')}
-  B.bx('solid',0,4.35,0,w*2,1.25,.16,'#c4161c');for(const z of[-.09,.09]){board(B,16,0,5.05,z,w*1.75,.72,z<0?Math.PI:0);board(B,i,0,4.55,z,w*.8,.34,z<0?Math.PI:0)}for(let k=0;k<Math.round(w*2/.4);k++)for(const y of[0,1])B.bx('solid',-w+.2+k*.4,5.6+y*.16,0,.4,.16,.14,(k+y)%2?'#2a2030':'#fff8ec')});
+/* the one arch of the ride, over start and finish: a stage truss with the tour's banner tied into it */
+function gate(B,s,w=6.5){const p=at(s),A='#b4b9bd',D='#23262a',T=(...q)=>B.tube('metal',q,.021,A,1,5),H=6.35,k=.15;B.r='st'+Math.floor(s/300);B.loc(p.x,p.y+.05,p.z,p.ry+Math.PI,()=>{
+  for(const q of[-1,1]){const x=q*w;for(const a of[-k,k])for(const b of[-k,k])B.tube('metal',[[x+a,.1,b],[x+a,H,b]],.026,A,1,6);for(let y=.1,i=0;y<H-.4;y+=.46,i++){const e=i%2?k:-k;T([x-e,y,k],[x+e,y+.46,k]);T([x-e,y,-k],[x+e,y+.46,-k]);T([x-k,y,e],[x-k,y+.46,-e]);T([x+k,y,e],[x+k,y+.46,-e])}
+   B.bx('solid',x,0,0,1.15,.09,1.15,D);for(const a of[-.36,.36])B.bx('solid',x,.09,a,.8,.2,.3,'#34383d')}
+  for(const y of[H-.3,H])for(const z of[-k,k])B.tube('metal',[[-w-k,y,z],[w+k,y,z]],.026,A,1,6);for(let x=-w,i=0;x<w-.1;x+=.5,i++){const e=i%2;for(const z of[-k,k])T([x,H-.3*e,z],[x+.5,H-.3*(1-e),z]);T([x,H,e?k:-k],[x+.5,H,e?-k:k])}
+  const bw=10.6,bh=1.66,yb=H-.42-bh/2;for(const f of[1,-1]){const g=new THREE.PlaneGeometry(bw,bh,30,3),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i)*f,y=P.getY(i);P.setZ(i,(Math.sin(x*1.7+y*.8)*.028+Math.sin(x*4.1-y*1.3)*.012)*f+.004)}g.computeVertexNormals();g.type='W';B.add('banner',g,mx4(0,yb,0,f>0?0:Math.PI),'#ffffff',[1,1])}
+  for(let i=0;i<=10;i++){const x=(i/10-.5)*(bw-.1);B.tube('metal',[[x,yb+bh/2-.04,0],[x+.05,H-.3,.13]],.008,'#e9e6dc',1,4)}for(const q of[-1,1])for(const y of[-.76,0,.76])B.tube('metal',[[q*bw/2-q*.05,yb+y,0],[q*(w-k),yb+y*1.12,0]],.008,'#e9e6dc',1,4)});
  for(let o=-hw(s)+.5;o<hw(s);o+=1)dec(B,10,s,o,1,1.2)}
 /* ---------- monuments ---------- */
 function hercules(B){const c='#f3e6cc';for(let i=0;i<4;i++)B.cy('marble',0,i*.36,0,9.6-i*.55,9.6-i*.55,.36,44,c);for(let i=0;i<20;i++){const a=i/20*6.2832;column(B,'marble',Math.cos(a)*7.4,1.44,Math.sin(a)*7.4,.5,9.4,'#efe0c2',12)}B.cy('marble',0,1.44,0,5.1,5.1,9.2,36,'#e6d3b0');B.bx('solid',0,1.44,5.02,1.9,4.6,.3,'#3a2a26');B.bx('marble',0,1.44,5.0,2.7,5.2,.2,'#f7ecd6');B.cy('marble',0,10.84,0,8.1,8.1,.55,44,c);const n=40;for(let i=0;i<n;i++){const a=i/n*6.2832;B.bx('solid',Math.cos(a)*8.6,11.3,Math.sin(a)*8.6,.3,.16,1.6,'#c96a42',-a+Math.PI/2)}B.cy('roof',0,11.4,0,.25,9.3,3.1,40,'#ffffff',[22,4]);B.cy('marble',0,14.4,0,.3,.5,.5,10,c)}
@@ -78,9 +82,9 @@ function details(B,sc){const asp=s=>{const c=[[0,E_(140,22)],[TR0-30,TR1+34],[FQ
  /* tram rails by the Colosseum */B.r='st0';for(const c of[-2.4,2.0])for(const q of[-.72,.72]){ribbon(B,'solid',9,E_(140,22),c+q-.10,c+q+.09,.062,'#4a4846');ribbon(B,'solid',9,E_(140,22),c+q-.035,c+q+.03,.069,'#a09c96')}
  /* turbo strips on the road */
  const bs=[[95,1.6],[330,-1.8],[505,1.8],[690,-1.5],[790,1.6],[SA+90,1.8],[SA+170,-1.6],[TR0-60,1.8],[TR0+90,-.6],[TR1-20,.7],[TR1+70,-1.5],[SB-150,1.6],[SB+90,1.5],[SB+200,-1.7],[SB+330,1.6],[SB+450,-1.6],[SB+570,1.6],[PL-190,-1.5],[PL-110,1.5]];for(const[s,o]of bs){BOOST.push([s,o]);B.r='st'+Math.floor(s/300);dec(B,7,s,o,1.9,2.3,0,'#ffffff',.09);dec(B,7,s+2.2,o,1.9,2.3,0,'#ffffff',.09)}
- gate(B,15,17);gate(B,SA-24,24);gate(B,SB-26,25);
- for(const[s,o]of RAMP){const p=at(s+1.3,o);B.r='st'+Math.floor(s/300);const a=at(s,o),b=at(s+2.6,o);B.loc(a.x,a.y+.05,a.z,a.ry-Math.atan2(0,1),()=>{const h=new THREE.Shape();h.moveTo(0,0);h.lineTo(2.6,0);h.lineTo(2.6,.62);h.closePath();B.add('solid',new THREE.ExtrudeGeometry(h,{depth:2.1,bevelEnabled:false}).rotateY(-Math.PI/2).translate(1.05,0,0),null,'#b97a3e');for(let i=0;i<7;i++)B.bx('solid',0,.02+i*.0885+.03,.19+i*.372,2.16,.035,.33,i%2?'#e2a35e':'#d1904c',0,-.234);for(const s_ of[-1,1])for(let i=0;i<6;i++)B.bx('solid',s_*1.02,.07+i*.103,.22+i*.434,.14,.05,.42,i%2?'#fff6e8':'#d8342c',0,-.234);B.bx('solid',0,.10,2.62,1.5,.4,.03,'#fff6e8');board(B,16,0,.36,2.65,1.4,.2,0)})}
- gate(B,PL-32,18);
+ 
+ for(const[s,o]of RAMP){const p=at(s+1.3,o);B.r='st'+Math.floor(s/300);const a=at(s,o),b=at(s+2.6,o);B.loc(a.x,a.y+.05,a.z,a.ry-Math.atan2(0,1),()=>{const h=new THREE.Shape();h.moveTo(0,0);h.lineTo(2.6,0);h.lineTo(2.6,.62);h.closePath();B.add('solid',new THREE.ExtrudeGeometry(h,{depth:2.1,bevelEnabled:false}).rotateY(-Math.PI/2).translate(1.05,0,0),null,'#b97a3e');for(let i=0;i<7;i++)B.bx('solid',0,.02+i*.0885+.03,.19+i*.372,2.16,.035,.36,['#a98a63','#9d7e58','#b08f68'][i*2%3],0,-.234);for(const s_ of[-1,1])B.bx('solid',s_*1.06,.0,2.5,.05,.62,.05,'#6d553b')})}
+ gate(B,PL-13);
  /* green verges, hedges and railings: no more bare sand beside the road */
  const ver=(a,b,q,w=9,h=1)=>{for(let s=a;s<b;s+=60){const e=Math.min(b,s+60);B.r='vg'+Math.floor(s/240);strip(B,'lawn',s,e,q*8.05,q*(8.05+w),'#ffffff')}if(h)for(let s=a+1;s<b-1;s+=2.25){const p=at(s,q*8.75);if(!wet(s))I.hedge.add(p.x,gy(p.x,p.z),p.z,p.ry,1)}};
  ver(SG0-10,SG1,1,14,1);ver(SG0-10,SG1,-1,9,0);ver(VM0+6,VM1,1,8);ver(VM0+6,VM1-20,-1,8,0);ver(VM1+34,SA-30,1,8);ver(VM1+34,SA-30,-1,9,0);ver(SA+34,sNear(-416,236),-1,9);ver(sNear(-485,187),PSU-40,-1,9);ver(sNear(-485,187),PSU-40,1,9);ver(sNear(-255,-143),PL-88,1,11);ver(sNear(-230,-148),PL-88,-1,9);ver(LU0,LU1,-1,7,0);ver(E_(136,40),E_(70,106),1,8);for(let s=22;s<112;s+=30)strip(B,'lawn',s,s+30,-44,-10.6,'#ffffff');

@@ -7,7 +7,7 @@ THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_f
 /* soft shadow edge from nine texel reads instead of sixteen: the same look, almost half the reading */
 {const c=THREE.ShaderChunk.shadowmap_pars_fragment,a=c.indexOf('vec2 texelSize',c.indexOf('defined( SHADOWMAP_TYPE_PCF_SOFT )')),b=c.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )');THREE.ShaderChunk.shadowmap_pars_fragment=c.slice(0,a)+`vec2 st_=shadowCoord.xy*shadowMapSize;vec2 f=fract(st_);ivec2 b_=ivec2(floor(st_));float z_=shadowCoord.z;
 #define SHT(X,Y) step(z_,unpackRGBAToDepth(texelFetch(shadowMap,b_+ivec2(X,Y),0)))
-shadow=((SHT(-1,-1)*(1.-f.x)+SHT(0,-1)+SHT(1,-1)*f.x)*(1.-f.y)+(SHT(-1,0)*(1.-f.x)+SHT(0,0)+SHT(1,0)*f.x)+(SHT(-1,1)*(1.-f.x)+SHT(0,1)+SHT(1,1)*f.x)*f.y)*.25;
+/* towards the edge of the picture of shadows they fade, instead of ending in a line that runs ahead of you */vec2 e_=abs(shadowCoord.xy-.5);shadow=((SHT(-1,-1)*(1.-f.x)+SHT(0,-1)+SHT(1,-1)*f.x)*(1.-f.y)+(SHT(-1,0)*(1.-f.x)+SHT(0,0)+SHT(1,0)*f.x)+(SHT(-1,1)*(1.-f.x)+SHT(0,1)+SHT(1,1)*f.x)*f.y)*.25;shadow=mix(shadow,1.,smoothstep(.36,.495,max(e_.x,e_.y)));
 `+c.slice(b).replace(/#endif\s*$/,`#if NUM_DIR_LIGHT_SHADOWS > 0
 uniform sampler2D mvT;uniform highp mat4 mvM;
 float mvSh(vec4 c){if(mvM[3][3]==0.)return 1.;vec3 p=(mvM*vec4(c.xyz/c.w,1.)).xyz;if(p.x<.004||p.x>.996||p.y<.004||p.y>.996||p.z>1.)return 1.;float z=p.z-.0005;vec2 s=p.xy*vec2(textureSize(mvT,0))-.5,f=fract(s);ivec2 b=ivec2(floor(s));
@@ -21,10 +21,16 @@ THREE.ShaderChunk.lights_lambert_pars_fragment=THREE.ShaderChunk.lights_lambert_
 const FP=`uniform vec3 fSd,fSc,fZc,fHc,fGc,fRc;uniform float fNight;varying vec3 vWp;
 vec3 envA(vec3 r,float s){float y=r.y;float a=max(dot(normalize(r.xz+1e-4),normalize(fSd.xz)),0.);vec3 h=fHc*mix(.75,1.55,a*a);vec3 k=mix(h,fZc*1.15,smoothstep(0.,.55,y));k+=vec3(1.)*fHc*.55*smoothstep(.28,.34,y)*(1.-smoothstep(.44,.5,y))*smoothstep(-.2,.6,sin(r.x*3.1+r.z*2.3));vec3 g=fGc*mix(.55,.22,smoothstep(0.,-.5,y));k=mix(g,k,smoothstep(-.02-s,.03+s,y));return k+fSc*(pow(max(dot(r,fSd),0.),mix(900.,60.,s*4.))*5.+pow(max(dot(r,fSd),0.),24.)*.35);}
 `;
-function film(o={},f={}){const m=new THREE.MeshLambertMaterial({vertexColors:true,...o});m.defines={WRAP:(f.wrap??.22).toFixed(2)};
+/* repeated things dissolve from their full shape into the light one (and at the end into nothing) dot by dot instead of jumping: SPAN writes the two distances into cells of the matrix that are always 0, iMx() takes them out again */
+for(const k of['project_vertex','worldpos_vertex'])THREE.ShaderChunk[k]=THREE.ShaderChunk[k].replace('= instanceMatrix *','= iMx() *');THREE.ShaderChunk.common+=`
+#ifdef USE_INSTANCING
+mat4 iMx(){mat4 m=instanceMatrix;m[0][3]=0.;m[1][3]=0.;return m;}
+#endif
+`;
+function film(o={},f={}){const m=new THREE.MeshLambertMaterial({vertexColors:true,...o});m.defines={WRAP:(f.wrap??.22).toFixed(2)};if(o.alphaTest>0||f.fade)m.defines.FADE='';
  if(f.leaf)m.defines.LEAF='';if(f.rim)m.defines.RIM=f.rim.toFixed(2);if(f.gloss)m.defines.GLOSS=f.gloss.toFixed(2);if(f.chrome)m.defines.CHROME='';if(f.sss)m.defines.SSS='';if(f.wind)m.defines.WIND=f.wind.toFixed(3);if(f.water)m.defines.WATER='';if(f.puff)m.defines.PUFF='';if(f.ub)m.defines.UBER='';
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{eL:FU.eL,fSd:FU.sd,fSc:FU.sc,fZc:FU.zc,fHc:FU.hc,fGc:FU.gc,fRc:FU.rc,fNight:FU.night,uT:FU.uT,mvT:FU.mvT,mvM:FU.mvM});f.uni&&Object.assign(s.uniforms,f.uni);
-  s.vertexShader='uniform float uT;varying vec3 vWp;\n'+(f.wh?'attribute vec2 wh;uniform float wD;\n':'')+(f.ub?'attribute vec4 ms;varying vec4 vMs;uniform vec3 tC;\n':'')+(f.vp||'')+'\n'+(f.wh?s.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
+  s.vertexShader='uniform float uT;varying vec3 vWp;\n#ifdef FADE\nvarying vec2 vFd;\n#endif\n'+(f.wh?'attribute vec2 wh;uniform float wD;\n':'')+(f.ub?'attribute vec4 ms;varying vec4 vMs;uniform vec3 tC;\n':'')+(f.vp||'')+'\n'+(f.wh?s.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
 mat2 wr=mat2(1.);if(wh.x>0.){float a=wD/wh.x,c=cos(a),n=sin(a);wr=mat2(c,n,-n,c);objectNormal.yz=wr*objectNormal.yz;}`):s.vertexShader).replace('#include <begin_vertex>',`#include <begin_vertex>
 ${f.wh?'if(wh.x>0.){transformed.yz=wh+wr*(transformed.yz-wh);}':''}
 #ifdef WIND
@@ -44,10 +50,19 @@ if(floor(ms.w*255.+.5)==1.)vColor.xyz*=tC;
 `:''}${f.vb||''}`).replace('#include <project_vertex>',`#include <project_vertex>
 {vec4 wq=vec4(transformed,1.);
 #ifdef USE_INSTANCING
-wq=instanceMatrix*wq;
+wq=iMx()*wq;
+#endif
+#ifdef FADE
+vFd=vec2(1.,0.);
+#ifdef USE_INSTANCING
+{float a=instanceMatrix[0][3],b=instanceMatrix[1][3],d=distance((-viewMatrix[3].xyz*mat3(viewMatrix)).xz,instanceMatrix[3].xz);/* cameraPosition is not filled in for this kind of material */if(a>0.)vFd.x=clamp((d/a-.9)*10.,0.,1.);if(b>0.)vFd.y=clamp((d/b-.9)*10.,0.,1.);}
+#endif
 #endif
 vWp=(modelMatrix*wq).xyz;}`);
-  s.fragmentShader=FP+(f.ub?'varying vec4 vMs;uniform vec2 eL;\n':'')+(f.fp||'')+'\nuniform float uT;\n'+s.fragmentShader.replace('#include <normal_fragment_begin>',f.leaf?THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0','1.0'):'#include <normal_fragment_begin>').replace('#include <color_fragment>','#include <color_fragment>\n'+(f.fc||'')).replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+  s.fragmentShader=FP+(f.ub?'varying vec4 vMs;uniform vec2 eL;\n':'')+(f.fp||'')+'\nuniform float uT;\n#ifdef FADE\nvarying vec2 vFd;\n#endif\n'+s.fragmentShader.replace('#include <map_fragment>',`#ifdef FADE
+if(vFd.x<1.||vFd.y>0.){float n=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))));if(n>=vFd.x||n<vFd.y)discard;}
+#endif
+#include <map_fragment>`).replace('#include <normal_fragment_begin>',f.leaf?THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0','1.0'):'#include <normal_fragment_begin>').replace('#include <color_fragment>','#include <color_fragment>\n'+(f.fc||'')).replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
 {vec3 wn=inverseTransformDirection(normal,viewMatrix),wv=inverseTransformDirection(normalize(vViewPosition),viewMatrix);float nv=clamp(dot(wn,wv),0.,1.);float nl=dot(wn,fSd);
  /* horizon glow on walls that face the sun, bounce from below */
  reflectedLight.indirectDiffuse+=diffuseColor.rgb*(fHc*.16*clamp(nl*.5+.5,0.,1.)+fGc*.20*clamp(.45-wn.y*.55,0.,1.));
@@ -77,7 +92,7 @@ vWp=(modelMatrix*wq).xyz;}`);
  m.customProgramCacheKey=()=>JSON.stringify([f.ub,f.wh,m.defines,f.vp,f.vb,f.fp,f.fc,f.fo]);return m}
 /* packed coloured models */
 const BK={};const b64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
-async function bload(n){if(BK[n])return BK[n];const d=(await(await fetch('a/'+n+'.b.json?u=4')).json())[0];
+async function bload(n){if(BK[n])return BK[n];const d=(await(await fetch('a/'+n+'.b.json?u='+(n=='helm'?5:4))).json())[0];
  /* U: one mesh with material marks per vertex; three levels of detail share the same vertices */
  const N=d.V,P=new Uint16Array(b64(d.P)),A=new Int8Array(b64(d.M)),K=new Uint8Array(b64(d.C)),p=new Float32Array(N*3),nn=new Int8Array(N*4),c=new Uint16Array(N*4);for(let i=0;i<N;i++){for(let j=0;j<3;j++){p[i*3+j]=P[i*3+j]/65535*d.ex[j]+d.lo[j];nn[i*4+j]=A[i*3+j];const k=K[i*3+j]/255;c[i*4+j]=k*k*65535}c[i*4+3]=65535}
  const at={position:new THREE.BufferAttribute(p,3),normal:new THREE.BufferAttribute(nn,4,true),color:new THREE.BufferAttribute(c,4,true),ms:new THREE.BufferAttribute(new Uint8Array(b64(d.S)),4,true)};if(d.rl){/* wheels: height and place of the axle each point turns around */const w=new Uint8Array(b64(d.rl)),h=new Float32Array(N*2);for(let i=0;i<N;i++)if(w[i])h.set(d.wc[w[i]-1].slice(0,2),i*2);at.wh=new THREE.BufferAttribute(h,2)}if(d.u)at.uv=new THREE.BufferAttribute(new Uint16Array(b64(d.u)),2,true);if(d.T)at.uv=new THREE.BufferAttribute(new Float32Array(b64(d.T)),2);if(d.I){at.skinIndex=new THREE.BufferAttribute(new Uint8Array(b64(d.I)),4);at.skinWeight=new THREE.BufferAttribute(new Uint8Array(b64(d.W)),4,true)}
