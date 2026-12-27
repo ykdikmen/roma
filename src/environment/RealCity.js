@@ -8,7 +8,7 @@ function realTown(B){let vi=0;
  for(const b of REAL.b){let[k,h]=b,P=[];for(let i=2;i<b.length;i+=2)P.push([b[i]/10,b[i+1]/10]);
   let A=0,cx=0,cz=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length];A+=p[0]*q[1]-q[0]*p[1];cx+=p[0]/P.length;cz+=p[1]/P.length});if(A<0)P.reverse();A=Math.abs(A)/2;
   if(SPEC.some(q=>Math.hypot(q[0]-cx,q[1]-cz)<14))continue;
-  const isl=k=='I',old=isl||k=='t'||k=='C',vis=old&&REAL.v[vi++],R_=Math.max(...P.map(p=>Math.hypot(p[0]-cx,p[1]-cz))),fao=A>1e4,ch=k=='c'||k=='C',ys=P.map(p=>isl?1.5:gy(p[0],p[1])),y0=Math.min(...ys),y=lerp(y0,Math.max(...ys),.6);reg(cx,cz);KEEP.push([cx,cz,Math.min(R_,60)]);P.c=[cx,cz,R_];HOLE.push(P);
+  const isl=k=='I',old=isl||k=='t'||k=='C',vis=old&&REAL.v[vi++],R_=Math.max(...P.map(p=>Math.hypot(p[0]-cx,p[1]-cz))),fao=A>1e4,ch=k=='c'||k=='C',ys=P.map(p=>isl?1.5:gy(p[0],p[1])),y0=Math.min(...ys),y=lerp(y0,Math.max(...ys),.6);reg(cx,cz);KEEP.push([cx,cz,Math.min(R_,60)]);P.c=[cx,cz,R_];P.ch=ch;HOLE.push(P);
   const ed=f=>P.forEach((p,i)=>{const q=P[(i+1)%P.length],dx=q[0]-p[0],dz=q[1]-p[1],l=Math.hypot(dx,dz);if(l>.4)f((p[0]+q[0])/2,(p[1]+q[1])/2,l,Math.atan2(dz,-dx),dz/l,-dx/l,i)});
   if(k=='r'){/* brick ruin: every wall breaks off at its own height */const H=A>700?9:A>250?7:4.5;ed((x,z,l,ry)=>{if(l<1.3)return;const n=Math.max(1,Math.round(l/4.6)),w=l/n;B.loc(x,gy(x,z),z,ry,()=>{for(let i=0;i<n;i++){const e=H*rr(.45,1.1),X=(i-(n-1)/2)*w,c=pick(['#f3dfc4','#e6cdaa','#d9ba94']);B.bx('brick',X,-2.5,0,w,2.6,.9,c);if(w>3.4&&e>4&&rr()<.6)B.aw('brick',X,0,0,w,e,.9,[[0,w*.5,e*.72]],c,0,5);else B.bx('brick',X,0,0,w,e,.9,c)}})});continue}
   if(!h)h=ch?13:fao?26:old?(A<45?rr(4,6.5):A<900?rr(9.5,15.5):15):A<90?5:A<260?rr(8,11.5):rr(11.5,16);

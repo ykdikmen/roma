@@ -90,6 +90,7 @@ src/render/sky.js         hour-of-day sky dome shader, HOUR keyframe table, dist
 world.js             monuments, houses, street rows, trees/plants, buildWorld() generator that assembles the whole city
 src/environment/EnvironmentSpawner.js  NEW: the small-object population pass of buildWorld() — far-city filler, tree
                      scatter, street lamps, parked vehicles, crowd NPCs, the Colosseum-square terrace dressing
+src/environment/Roma.js   what makes it Rome: wall writing, tabacchi signs, spritz posters, CAPVT MVNDI, scarf stalls, bins, rental scooters, pink trees, Piazza Venezia, waiters and rose sellers
 detail.js            road paint/decals, street furniture, signs, gates, a second batch of monuments, detailGeos()
 people.js            Person class: skinned, bone-animated characters (riders, pedestrians), helmet()
 actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade, DYN set + lodMesh for all moving meshes
@@ -110,8 +111,9 @@ src/effects/contact.js     dark patch under everything that stands on the road (
 src/effects/glow.js        screen-space bloom post-process (bright-pass + blur + screen blend)
 src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's initR()) + the #vig vignette overlay, see below
 src/audio/melody.js        the horn fanfare sequencer
+src/audio/Cries.js          what waiters, sellers and tourists call after you (`CRY.add(s,o,words,f)`)
 src/audio/Voice.js          the spoken shouts of riders and drivers (a/vox.mp3 + a/vox.json)
-tools/sound/                bake.py makes the short sounds, voices.py packs the recorded shouts
+tools/sound/                real.py cuts the real recordings, bake.py makes a few short sounds, voices.py packs the recorded shouts
 src/audio/Engine.js         the player's own engine, wind and tyres, from two scooter recordings
 ```
 
@@ -691,9 +693,11 @@ above before considering it done.
   few sums and no extra picture. The sun is strong and the ambient low (`HOUR`): shade
   has to look like shade. The owner wants it as close to a real, professional game as
   a phone can draw: judge every change in screenshots, avoid candy colours.
-- **Sounds.** Knocks, kicks, landings, the rush of air, the rewards (a plucked mandolin)
-  and the city hum are made by `tools/sound/bake.py`, not recorded: change them there and
-  bump `?u=` in `wake()`. `VAR_` lists sounds with several versions. `ech` is the echo of
+- **Sounds.** The owner found the made-up ones bad, so engine, streets (Pantheon square,
+  St Peter's, Via Flaminia, Piazza di Spagna's fountain), bells, swifts, knocks, kicks,
+  tyres and steps are real recordings (Freesound, CC0 or CC BY; `tools/sound/real.py` says
+  which one and cuts them). Only landings, the rush of air and the rewards (a plucked
+  mandolin) come from `bake.py`. Bump `?u=` in `wake()` after a change. `VAR_` lists sounds with several versions. `ech` is the echo of
   the house walls, open only in the lanes. Two compressors sit before the exit, the second is
   a ceiling. `snd`-type checks: record the output while riding and measure loudness and peak.
 - **Shouts and swearing.** `shout()` shows the bubble and `voice()` speaks it, if the word is
@@ -702,6 +706,17 @@ above before considering it done.
   coming in online is shown as a tame one. They sit at the end of `WORDS_`: append only. **Never a made (text to
   speech) voice**: the owner heard at once that it was a robot. Only recordings of real people in
   `tools/sound/own/<speaker>/` (`m_`/`f_`: for whom), packed by `voices.py`; a word without one is a bubble only.
+  `m_cv`/`f_cv` are volunteers of Mozilla Common Voice (CC0). `FALLS`, `BUMPS`, `HORNS`, `KICKS`
+  hold mostly words that exist as a recording; `rude()` prefers those in the speaker's own voice
+  (`fem(p)`). Still missing: daje, ahó, vattene, figlio di puttana, ma sti cazzi.
+- **What makes it Rome (`Roma.js`).** The owner's list: bins (a hoop with a clear bag, rows with
+  coloured lids), tabacchi T, spritz posters, CAPVT MVNDI, yellow and red scarves and shirts, writing
+  on walls, green rental scooters, Judas trees on the Aventine, Piazza Venezia. The game advertises a
+  business: **no real brand, no club badge**, everything is drawn by us in `a/roma.webp`. The words sit
+  on walls without a door or window (`BLIND`, `facade_()`), on closed shutters and on hoardings
+  (`ROMAW`), never on churches or ruins. `spot_()` finds free ground beside the road, `ROMAP` are the
+  people who hold something (`romaHold()`) and call. `VT` is the Vittoriano: it is turned to the bend
+  of Corso Vittorio and nothing may stand between it and s 3640-3760; `CO_(a,k)` is Via del Corso.
 - **Clear screen.** `labs()` keeps names and bubbles off the standings (`HY`) and the
   pop-ups (`PB`); through the eyes the waiting powers sit above the mirror. On phones the
   finish shows names on the podium only (`.pod`).
