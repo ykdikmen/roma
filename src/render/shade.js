@@ -24,4 +24,4 @@ let lodT=0;const LV=new THREE.Vector3();function lodTick(cam,q,scene){const z=cl
  if(lodT%8==1)nearTick(p,z);
  for(const o of DYN){if(o.lv==-1)continue;const d=LV.setFromMatrixPosition(o.matrixWorld).distanceTo(p);const k=d<o.far*z*(o.lv?.95:1.05)?0:1;o.lv=k;o.geometry=o.G[k&&d>o.far*z*3.4&&o.G[2]?2:k]}
  for(const c of FARL){const d=(Math.hypot(c.x-p.x,c.z-p.z)-c.r)/(z>1.6?z:1),k=c.k|0,e=k?5:0;c.o.geometry=c.o.F[c.k=d>260-(k>1?10:0)?2:d>90-e?1:0]}
- for(const c of CULL)if(c.o.G&&c.o.visible){const d=Math.max(0,Math.hypot(c.x-p.x,c.z-p.z)-c.r*.75);c.o.geometry=c.o.G[d<(c.o.name=='ppl'?17:45)*z*DET?1:2]}}
+ for(const c of CULL)if(c.o.G&&c.o.visible){const d=Math.max(0,Math.hypot(c.x-p.x,c.z-p.z)-c.r*.75);c.o.geometry=c.o.G[d<(c.o.name=='ppl'?36:45)*z*DET?1:2]}}

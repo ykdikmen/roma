@@ -55,7 +55,7 @@ wq=iMx()*wq;
 #ifdef FADE
 vFd=vec2(1.,0.);
 #ifdef USE_INSTANCING
-{float a=instanceMatrix[0][3],b=instanceMatrix[1][3],d=distance((-viewMatrix[3].xyz*mat3(viewMatrix)).xz,instanceMatrix[3].xz);/* cameraPosition is not filled in for this kind of material */if(a>0.)vFd.x=clamp((d/a-.8)*5.,0.,1.);if(b>0.)vFd.y=clamp((d/b-.8)*5.,0.,1.);}
+{float a=instanceMatrix[0][3],b=instanceMatrix[1][3],d=distance((-viewMatrix[3].xyz*mat3(viewMatrix)).xz,instanceMatrix[3].xz);/* cameraPosition is not filled in for this kind of material */if(a>0.)vFd.x=clamp((d/a-.9)*10.,0.,1.);if(b>0.)vFd.y=clamp((d/b-.9)*10.,0.,1.);}
 #endif
 #endif
 vWp=(modelMatrix*wq).xyz;}`);
@@ -92,7 +92,7 @@ if(vFd.x<1.||vFd.y>0.){float n=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2
  m.customProgramCacheKey=()=>JSON.stringify([f.ub,f.wh,m.defines,f.vp,f.vb,f.fp,f.fc,f.fo]);return m}
 /* packed coloured models */
 const BK={};const b64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
-async function bload(n){if(BK[n])return BK[n];const d=(await(await fetch('a/'+n+'.b.json?u=4')).json())[0];
+async function bload(n){if(BK[n])return BK[n];const d=(await(await fetch('a/'+n+'.b.json?u='+(n=='helm'?5:4))).json())[0];
  /* U: one mesh with material marks per vertex; three levels of detail share the same vertices */
  const N=d.V,P=new Uint16Array(b64(d.P)),A=new Int8Array(b64(d.M)),K=new Uint8Array(b64(d.C)),p=new Float32Array(N*3),nn=new Int8Array(N*4),c=new Uint16Array(N*4);for(let i=0;i<N;i++){for(let j=0;j<3;j++){p[i*3+j]=P[i*3+j]/65535*d.ex[j]+d.lo[j];nn[i*4+j]=A[i*3+j];const k=K[i*3+j]/255;c[i*4+j]=k*k*65535}c[i*4+3]=65535}
  const at={position:new THREE.BufferAttribute(p,3),normal:new THREE.BufferAttribute(nn,4,true),color:new THREE.BufferAttribute(c,4,true),ms:new THREE.BufferAttribute(new Uint8Array(b64(d.S)),4,true)};if(d.rl){/* wheels: height and place of the axle each point turns around */const w=new Uint8Array(b64(d.rl)),h=new Float32Array(N*2);for(let i=0;i<N;i++)if(w[i])h.set(d.wc[w[i]-1].slice(0,2),i*2);at.wh=new THREE.BufferAttribute(h,2)}if(d.u)at.uv=new THREE.BufferAttribute(new Uint16Array(b64(d.u)),2,true);if(d.T)at.uv=new THREE.BufferAttribute(new Float32Array(b64(d.T)),2);if(d.I){at.skinIndex=new THREE.BufferAttribute(new Uint8Array(b64(d.I)),4);at.skinWeight=new THREE.BufferAttribute(new Uint8Array(b64(d.W)),4,true)}

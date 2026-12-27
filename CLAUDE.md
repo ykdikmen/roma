@@ -94,7 +94,8 @@ src/environment/Roma.js   what makes it Rome: wall writing, tabacchi signs, spri
 detail.js            road paint/decals, street furniture, signs, gates, a second batch of monuments, detailGeos()
 people.js            Person class: skinned, bone-animated characters (riders, pedestrians), getting on, helmet()
 actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade, DYN set + lodMesh for all moving meshes
-src/entities/BikePhysics.js  NEW: the suspension-pitch visual add-on (nose dips/lifts under braking/acceleration) — see below
+src/entities/BikePhysics.js  springs you see: lean, brake dive and road bumps of every Vespa, rocking of cars — see below
+src/entities/Scarf.js        the riders' scarves: real cloth (see "Scarves" below)
 src/entities/Traffic.js     Carabinieri patrols (livery shader, lamps, siren, chase), the city bus and the Ape (public/models/*.glb) — see below
 src/multiplayer/Social.js   drawing for playing together: live standings, name tags, map dots, reactions, gelato-on-screen, podium, souvenir — see below
 src/ui/Powers.js            the power icons, the coin on the road and the slots on the screen (only draws) — see "Riding screen..." below
@@ -113,7 +114,8 @@ src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's i
 src/audio/melody.js        the horn fanfare sequencer
 src/audio/Cries.js          what waiters, sellers and tourists call after you (`CRY.add(s,o,words,f)`)
 src/audio/Voice.js          the spoken shouts of riders and drivers (a/vox.mp3 + a/vox.json)
-tools/tex/                  relief.py (depth of road and wall pictures), leaves.py (leaf cards)
+tools/tex/                  relief.py (depth of road and wall pictures), leaves.py (leaf cards), words.js (street signs and the finish banner)
+tools/helm/fit.py            fits the owner's helmet tighter to the head -> a/helm.b.json
 tools/sound/                real.py cuts the real recordings, bake.py makes a few short sounds, voices.py packs the recorded shouts
 src/audio/Engine.js         the player's own engine, wind and tyres, from two scooter recordings
 ```
@@ -264,11 +266,13 @@ in `LICENSES.txt` and in `album()`.
 widening with speed, the camera's lean into corners, the Vespa model's own
 lean, exhaust smoke, and the `#spl` speed-line overlay all already existed
 in `game.js`/`src/effects/particles.js` before these two files; don't
-re-invent them. `BikePhysics.js`'s `BIKE.pitch(v, vel, d)` is the one
-genuinely new, self-contained visual add-on — a small suspension-style
-nose dip under braking / lift under acceleration, keyed per rider's Vespa
-`Group` (via a `WeakMap`, so it needs no change to the shared rider state
-objects) and added into `setV()`'s existing `rotateX` in one line.
+re-invent them. `BikePhysics.js`'s `BIKE.tick(v, p, d)` works out what `setV()`
+shows: roll (weight against centrifugal force from `kapAt()`, on a spring), pitch
+(brake dive, front and rear wheel over the same uneven road), height, and how far
+the rider is pushed forward; knocks and jumps come in as `x`/`y`, so nothing ever
+jumps from one picture to the next. `BIKE.car()` does the same for traffic, whose
+speed is eased too (`o.va`). State is keyed per Vespa `Group` via a `WeakMap`.
+Through the rider's eyes the horizon tips at most .15 (more made it hard to look at).
 `PostProcessing.js`'s `POST.tick(vel, turbo, on)` is called from `hud()`
 and drives `#vig`, a DOM vignette overlay — the same technique the game
 already uses for `#fla`/`#fade`/`#spl` — rather than a WebGL post pass,
@@ -478,8 +482,24 @@ above before considering it done.
   up (`DN`), runs back (`UP`), lifts the Vespa (`AT`) and gets on. At the start everybody gets on while the
   count runs. Never set a bone's place from a remembered value: the rider's head once stayed in the air
   during a fall because of that.
-- **Helmet.** `a/helm.b.json`, from an open-face helmet the owner sent; `helmet(col,stripe)` paints it. The
+- **Helmet.** `a/helm.b.json`, from an open-face helmet the owner sent, narrowed and set closer to the head by
+  `tools/helm/fit.py`; `helmet(col,stripe)` paints it. The owner likes its colours and shape. The
   other one they sent carries a Harley-Davidson badge and may not be used.
+- **Scarves (`Scarf.js`, `romaHold()` in `Roma.js`).** A rider's scarf is a ring round the neck and two ends of
+  cloth (points that keep their distances, held off the back by an oval); `SCARF.tick()` costs a few hundred sums and
+  runs only for scarves in sight. The supporters' ones are still shapes with folds. No flat ribbons again.
+- **One finish.** `gate()` in `detail.js` stands once, 13 m before the end at the Colosseum. The arches at start,
+  Aventino and Gianicolo and the second CAPVT MVNDI banner were taken for further finishes: don't bring them back.
+  All signs and the banner are pictures drawn with real fonts (`tools/tex/words.js`), not canvas text.
+- **Nothing may spring up (`SPAN`, `DEND()`, `FADE`).** The owner saw the world "being written" while riding. Rules:
+  how far a thing is drawn at all follows `DEND()` (nearly the full way on phones), only the change to its light shape
+  follows `DET`. Things grow in over the last third of their range; materials with `alphaTest` or `fade:1` dissolve
+  dot by dot between near and light shape (two distances in unused cells of the instance matrix, read in `film()`;
+  other code must read places through `SPAN.off()` or the last column only). All shapes of one group are written
+  together (`q.f`), or a thing blinks. Shadows fade towards the edge of their map. Cars and walkers appear far out and
+  grow. To check: draw the state of the next step from the old camera place and count the dots that differ.
+- **A calm screen.** `pop()` shows one word at a time and drops small news within 1.7 s of another; only one stranger's
+  bubble at once; ice creams come in fours with long gaps, each worth more turbo.
 - **Hands on the grips (`people.js`).** Bodies have no finger bones: while riding
   `handless()` leaves their hands out of the near shape and `grip.glb` (our own closed
   hand, tinted with `SKIN`) holds the grip; `hold(c)` switches (bits: 1 left, 2 right),

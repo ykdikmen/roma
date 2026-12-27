@@ -25,7 +25,7 @@ function detailMaterials(){
  {const m=new Image();m.onload=()=>{const x=sheet.image.getContext('2d');x.clearRect(512,0,512,256);x.drawImage(m,512,0);sheet.needsUpdate=true};m.src='a/crk.webp'}
  M.decal=film({map:sheet,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
  /* boards with words (2 columns, 16 rows) and the banner over the finish: tools/tex/words.js */
- M.words=film({map:ptx('words',1),side:THREE.DoubleSide});M.banner=film({map:ptx('banner',1)},{wrap:.45});
+ M.words=film({map:ptx('words',1),side:THREE.DoubleSide});{const map=ptx('banner',1);M.banner=film({map,emissiveMap:map,emissive:C('#ffffff'),emissiveIntensity:.22},{wrap:.45})}
  M.chev=film({map:cnv(128,128,x=>{x.fillStyle='#16181c';x.fillRect(0,0,128,128);x.strokeStyle='#f4f4ef';x.lineWidth=5;x.strokeRect(5,5,118,118);x.lineWidth=26;x.beginPath();x.moveTo(40,22);x.lineTo(84,64);x.lineTo(40,106);x.stroke()})},{gloss:.2});
  M.flag=film({side:THREE.DoubleSide},{wrap:.5,rim:.3,vb:'{float q_=sin(uT*4.+position.x*1.1+position.z*.9);float w_=1.-smoothstep(0.,1.,uv.x)*0.;transformed.z+=q_*.22*uv.x;transformed.x+=q_*.10*uv.x;}'});
  M.lawn=film({map:ptx('p_gra',5),color:C('#dcecae')},{rim:.3,wrap:.4});
