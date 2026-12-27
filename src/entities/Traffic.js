@@ -4,18 +4,18 @@
    everything else. Needs bmesh/lodMesh/BK (actors.js, film.js), ASSET, Bld/cnv/C/clamp (core.js), at/hw/narrow (road.js), SHADE at runtime. */
 const TRAF=(()=>{let mat,bar,glowT,sir=null;const PAT=[],lerpV=(a,b,k)=>a+(b-a)*Math.min(1,k);
  const livery=()=>{if(mat)return mat;const tex=cnv(512,64,x=>{x.fillStyle='#000';x.fillRect(0,0,512,64);x.fillStyle='#fff';x.font='bold 54px Arial,Helvetica,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CARABINIERI',256,35,500)});
-  return mat=uber(C('#ffffff'),{gloss:0,uni:{lt:{value:tex}},vp:'varying vec3 vOp;',vb:'vOp=position;',fp:'varying vec3 vOp;uniform sampler2D lt;',
-   fc:`if(abs(vMs.w*255.-1.)<.08){vec3 lv=vec3(.006,.014,.062);if(vOp.y>1.30)lv=vec3(.80);float sd=step(.55,abs(vOp.x));
+  return mat=w=>carM('#ffffff',w,{uni:{lt:{value:tex}},vp:'varying vec3 vOp;',vb:'vOp=position;',fp:'varying vec3 vOp;uniform sampler2D lt;',
+   fc:`if(abs(vMs.w*255.-1.)<.08){float bl=smoothstep(.02,.55,dot(diffuseColor.rgb,vec3(.34)));vec3 lv=vec3(.006,.014,.062);if(vOp.y>1.30)lv=vec3(.80);float sd=step(.55,abs(vOp.x));
     lv=mix(lv,vec3(.62,.012,.018),sd*step(.565,vOp.y)*step(vOp.y,.635));
-    vec2 q=vec2(-sign(vOp.x)*(vOp.z+.05)/1.7+.5,(vOp.y-.665)/.20);if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)lv=mix(lv,vec3(.85),sd*texture2D(lt,q).r);diffuseColor.rgb=lv;}`})};
- function patrol(){const g=lodMesh(lods(BK.chatch),livery());g.name='patrol';g.L=BK.chatch.ex[2]/2;g.cc=1;
+    vec2 q=vec2(-sign(vOp.x)*(vOp.z+.05)/1.7+.5,(vOp.y-.665)/.20);if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)lv=mix(lv,vec3(.85),sd*texture2D(lt,q).r);diffuseColor.rgb=lv*bl;}`})};
+ function patrol(){const g=roll(lodMesh(lods(BK.chatch),uMat('')),livery());g.name='patrol';g.L=BK.chatch.ex[2]/2;g.cc=1;
   if(!bar){const b=new Bld();b.bx('solid',0,0,0,1.02,.03,.24,'#20242c');b.bx('solid',0,.03,0,.26,.09,.2,'#c8ccd2');bar=b.geo('|solid');const c=new Bld();c.bx('solid',0,0,0,.36,.11,.22,'#2a6cff');bar.lamp=c.geo('|solid')}
   const top=new THREE.Mesh(bar,M.solid);top.position.set(0,BK.chatch.ex[1]-.015,-.12);g.add(top);
   g.lamps=[-1,1].map(q=>{const m=new THREE.Mesh(bar.lamp,film({emissive:C('#1a5cff'),emissiveIntensity:.2},{gloss:.8}));m.position.set(q*.33,.025,0);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:C('#2f6dff'),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false}));s.scale.setScalar(1.9);s.position.y=.08;s.visible=false;m.add(s);m.glow=s;top.add(m);return m});
   PAT.push(g);return g}
  const flash=(g,on,t)=>g.lamps.forEach((m,i)=>{const k=on&&Math.sin(t*19)>0&&(Math.sin(t*7.5)>0)==!!i;m.material.emissiveIntensity=k?3:.2;m.glow.visible=k});
  /* one shared shape and texture per model, any number of vehicles */
- const model=async(url,L,W)=>{const s=await ASSET.glb(url);let q=null,fa=null;s&&s.traverse(o=>{if(o.isMesh)o.name=='far'?fa=o:q=o});if(!q)return null;const m=film({map:q.material.map,vertexColors:false},{gloss:.18,rim:.2}),f_=(fa||q).geometry,G=[q.geometry,f_,f_];return()=>{const g=lodMesh(G,m);g.L=L;g.W=W;return g}};
+ const model=async(url,L,W)=>{const s=await ASSET.glb(url);let q=null,fa=null;s&&s.traverse(o=>{if(o.isMesh)o.name=='far'?fa=o:q=o});if(!q)return null;for(const e of[q,fa])e&&rolls(e.geometry.attributes,[e.geometry.index]);const m=w=>film({map:q.material.map,vertexColors:false},{gloss:.18,rim:.2,wh:1,uni:{wD:w}}),f_=(fa||q).geometry,G=[q.geometry,f_,f_];return()=>{const g=roll(lodMesh(G,m({value:0})),m);g.L=L;g.W=W;return g}};
  /* the open red Fiat 500 of the real tour: the game's own 500 with everything above the belt line and the door openings cut away, then windscreen, seats, rope and picnic basket put in */
  let jo;function jolly(){if(!jo){const d=BK.c500,P=d.at.position,cut=(i,j,k)=>{const y=(P.getY(i)+P.getY(j)+P.getY(k))/3,z=(P.getZ(i)+P.getZ(j)+P.getZ(k))/3,x=Math.abs(P.getX(i)+P.getX(j)+P.getX(k))/3;return y>.86&&z<.62||x>.5&&y>.5&&z>-.62&&z<.40};
    jo=lods({ix:d.ix.map(X=>{const q=[];for(let i=0;i<X.count;i+=3){const a=X.getX(i),b=X.getX(i+1),c=X.getX(i+2);if(!cut(a,b,c))q.push(a,b,c)}return new THREE.BufferAttribute(new Uint16Array(q),1)}),at:d.at,sp:d.sp});
@@ -32,7 +32,7 @@ const TRAF=(()=>{let mat,bar,glowT,sir=null;const PAT=[],lerpV=(a,b,k)=>a+(b-a)*
   const g=lodMesh(jo,uMat('#c4121a'));g.name='jolly';g.L=1.6;const m=new THREE.Mesh(jo.in,M.solid),w=new THREE.Mesh(jo.gl,jo.gm||(jo.gm=film({transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false},{gloss:1.6})));m.castShadow=m.receiveShadow=true;g.add(m,w);return g}
  return{init(glow){glowT=glow},patrol,jolly,
   /* the downloaded ones join the pool when they arrive: the game never waits for them */
-  async load(scene,pool){/* old Fiat 500s instead of the drawn cars; the taxis and patrols stay */const fi=await ASSET.glb('public/models/fiat.glb'),F=[];fi&&fi.traverse(o=>{if(o.isMesh)F.push(o)});if(F.length){const m=film({map:F[0].material.map,vertexColors:false},{gloss:.3,rim:.12});let k=0;F.forEach(o=>o.L3=[o.geometry,thin(o.geometry,.05),thin(o.geometry,.1)]);pool.forEach((c,i)=>{if(!/c500|chatch|cvan/.test(c.name)||c.cc)return;const o=F[k++%F.length],g=lodMesh(o.L3,m,24);g.L=1.49;g.W=.7;g.name='fiat';g.visible=false;scene.remove(c);DYN.delete(c);scene.add(g);pool[i]=g})}
+  async load(scene,pool){/* old Fiat 500s instead of the drawn cars; the taxis and patrols stay */const fi=await ASSET.glb('public/models/fiat.glb'),F=[];fi&&fi.traverse(o=>{if(o.isMesh)F.push(o)});if(F.length){const m=w=>film({map:F[0].material.map,vertexColors:false},{gloss:.3,rim:.12,wh:1,uni:{wD:w}});let k=0;F.forEach(o=>{rolls(o.geometry.attributes,[o.geometry.index])});F.forEach(o=>o.L3=[o.geometry,thin(o.geometry,.05),thin(o.geometry,.1)]);pool.forEach((c,i)=>{if(c.name!='c500')return;const o=F[k++%F.length],g=roll(lodMesh(o.L3,m({value:0}),24),m);g.L=1.49;g.W=.7;g.name='fiat';g.visible=false;scene.remove(c);DYN.delete(c);scene.add(g);pool[i]=g})}
    const[ape,bus,lady]=await Promise.all([model('public/models/ape.glb',1.38,.72),model('public/models/bus.glb',5.2,1.32),model('public/models/lady.glb',.9,.42)]);const add=g=>{g.visible=false;scene.add(g);pool.splice(Math.floor(Math.random()*(pool.length+1)),0,g)};
    if(ape)for(let i=0;i<3;i++)add(ape());if(bus)add(bus());if(lady)add(lady());
    const still=[],put=(g,s,o,r)=>{const p=at(s,o);g.position.set(p.x,p.y+.17,p.z);g.rotation.y=p.ry+r;scene.add(g);still.push(g)};
