@@ -79,6 +79,7 @@ a/                   baked assets: packed binary models (*.b.json), webp texture
 tools/pvs/bake.js    works out what can be seen from where along the route -> a/pvs.json (see "Fluid ride")
 lib/                 vendored third-party libs: three.min.js (classic global build, loaded always), rapier.js (WASM physics), mqtt.min.js,
                      three.module.js + GLTFLoader.js (ES-module build of the same three.js, loaded lazily — see AssetLoader below)
+src/render/lean.js   what phones hold on the graphics chip: smaller pictures, packed normals (loads before film.js)
 film.js              core shader system: film()/uber() material factory, packed-model (BK) loader, Person-less skinning glue
 assets.js            texture/material loader for the OTHER packed-model format (AS registry, amesh/ainst)
 core.js              colour & procedural-texture helpers, the Bld geometry builder, instancing (Inst) + culling (CULL)
@@ -505,8 +506,18 @@ above before considering it done.
   people whose bones may wait a picture or two (`draw()`), `SPAN.tick` writes at most about six lists a picture, colours only
   when the list changed, `DEND(far)` never lengthens anything beyond 230 m. Before a release count `bufferSubData` and
   `texSubImage2D` per picture, triangles and calls over the whole loop **against the published version**, not on their own.
-  `HF` (`tune()`) is the last resort: at the lowest setting and still stopping, an iPhone gets half the pictures, evenly, for 40 s
-  (`1/2` in the report's last line).
+  **That was not the cause, or not all of it:** v48100 had every one of these numbers back at the level of v47300 and still stopped
+  370 times. Halving the pictures (`HF`) did not help either and is gone. Look at how it stops: 17 ms pictures, then suddenly one of
+  100-170 ms with the game's own thread awake; per version it is nearly never or hundreds of times; more sharpness makes it worse.
+- **What lies on the graphics chip must fit (`src/render/lean.js`).** The present explanation, not yet proven on the phone: pictures and
+  shapes took 355 MB (346 in v47300), the picture of all people alone 38, for a screen of 488x844. `LEAN.go()` runs before `WARM.all()` on
+  phones: halves pictures that hold far more than such a screen shows (road, writing and sky stay), packs normals into four bytes;
+  `LEAN.done()` lets the large copies go. Now 236 MB. A new picture beyond 1024 needs a reason, and never call `needsUpdate` on a picture
+  after loading (its copy may be gone). Solid things do not dissolve on phones (`fade:1`), a shader with `discard` keeps the chip from
+  skipping hidden dots.
+- **`onceki/`** is v47300, the last version that was smooth on the owner's phone, at `/roma/onceki/` with everything it shares taken from the
+  main folder. It only exists to compare on the same phone on the same day: if both stop, it is the phone's state (heat, battery), not
+  the game. Don't edit it; delete the folder when the question is settled.
 - **A calm screen.** `pop()` shows one word at a time and drops small news within 1.7 s of another; only one stranger's
   bubble at once; ice creams come in fours with long gaps, each worth more turbo.
 - **Hands on the grips (`people.js`).** Bodies have no finger bones: while riding
