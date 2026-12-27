@@ -92,7 +92,7 @@ src/environment/EnvironmentSpawner.js  NEW: the small-object population pass of 
                      scatter, street lamps, parked vehicles, crowd NPCs, the Colosseum-square terrace dressing
 src/environment/Roma.js   what makes it Rome: wall writing, tabacchi signs, spritz posters, CAPVT MVNDI, scarf stalls, bins, rental scooters, pink trees, Piazza Venezia, waiters and rose sellers
 detail.js            road paint/decals, street furniture, signs, gates, a second batch of monuments, detailGeos()
-people.js            Person class: skinned, bone-animated characters (riders, pedestrians), helmet()
+people.js            Person class: skinned, bone-animated characters (riders, pedestrians), getting on, helmet()
 actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade, DYN set + lodMesh for all moving meshes
 src/entities/BikePhysics.js  NEW: the suspension-pitch visual add-on (nose dips/lifts under braking/acceleration) — see below
 src/entities/Traffic.js     Carabinieri patrols (livery shader, lamps, siren, chase), the city bus and the Ape (public/models/*.glb) — see below
@@ -449,28 +449,41 @@ above before considering it done.
   `tab`/`cha` meshes and, through `STREET.dress()`, of the ones that fly.
   `a/cross.webp` is the lit cross hung beside every `I.shop5` (farmacia).
   `M.rub` is the rubble core seen at the broken ends of Ponte Rotto.
-- **Riders and people are the realistic ones.** `pglb()` runs during boot and gives
-  the old names (`p1`-`p5` riders, `gd` guide, `c1`-`c6`) to people of `people.glb`
-  in other clothes: `dye()` recolours cloth and leaves skin, hair and head alone.
-  Only if that file fails are the drawn `a/p*.b.json`/`c*` characters loaded. The
-  Fiat 500s of `fiat.glb` replace the drawn cars in traffic (`TRAF.load()`) and the
-  parked `c500`; taxis and patrols stay. `plate()` is the Vespa's number plate, `dash()` its instruments (drawn, with a needle
+- **People (`people.js`, `public/models/people.glb`).** Everybody is one of twelve figures of the
+  Microsoft Rocketbox library (MIT; its text stands in `LICENSES.txt`): `n0`-`n9`, `na`, `nb`, one mesh
+  each on the game's 22 bones, one shared picture with see-through hair cards (`alphaTest`). `userData.k`
+  = sizes of the near, far and shadow shapes. `pglb()` gives the old names (`p1`-`p5` riders, `gd` guide,
+  `c1`-`c6`, `cam` waiter, `rose`, `tif`, `vig` officer) to them, some with `dye()`d clothes. What a helmet
+  covers comes last in every shape and is left out under it (`index.a`). Only if the file fails are the
+  drawn `a/p*.b.json`/`c*` loaded. `P.wear(n)` puts another body on the same bones.
+  Movements in `a/anim.b.json` come from the same library (15 pictures a second, `a/people.json` `an`).
+  **The crowd moves (`live()` in `game.js`).** The people of `NPC`/`SITS` stand frozen in shared shapes
+  (`ppl`); up to eight near the camera are swapped for real figures (`LVR`) that go on from the same pose.
+  The rest of a `ppl` mesh is rewritten to those ahead and near enough, so its `count` changes.
+  `plate()` is the Vespa's number plate, `dash()` its instruments (drawn, with a needle
   that shows the real speed; `setV()` turns it). The eyes camera looks down just far
   enough to keep them above the phone's buttons; further back it sees the rider's own
   body. It is tied to the Vespa (heading and lean, which is 60% there), so bars and
-  instruments stay straight; `straight()` undoes the turned bars of the source model. `lady.glb` (mesh `far` is its light version) is one Vespa rider in the traffic.
+  instruments stay straight; `straight()` undoes the turned bars of the source model.
+- **Cars.** Six cars by one author share `a/cars.webp`; their packs carry `u` (uv), `rl`/`wc` (which points
+  belong to a wheel, where its axle is). `film`'s `wh` flag turns those points in the shader by the metres
+  ridden (`roll(o,m)`, `o.wD`), so a car stays one draw. `rolls(at,ix)` finds the wheels of any one-piece
+  shape by itself (round and standing on the ground): Fiats, Ape, bus, rivals' Vespas. `carM()` is their
+  material, `makeCar()`/`CAR`/`CARP` the kinds and paints; taxi sign and police livery are ours.
+- **Falling and getting on (`tumble()` in `game.js`, `P.mount(k)` in `people.js`).** `FD` seconds in all: the
+  Vespa tips over and slides on its side (worked out by hand: as a loose body it somersaulted), the rider is
+  a loose body whose muscles pull the arms before the face and the knees in (`MUS` in `bodies.js`), stands
+  up (`DN`), runs back (`UP`), lifts the Vespa (`AT`) and gets on. At the start everybody gets on while the
+  count runs. Never set a bone's place from a remembered value: the rider's head once stayed in the air
+  during a fall because of that.
+- **Helmet.** `a/helm.b.json`, from an open-face helmet the owner sent; `helmet(col,stripe)` paints it. The
+  other one they sent carries a Harley-Davidson badge and may not be used.
 - **Hands on the grips (`people.js`).** Bodies have no finger bones: while riding
   `handless()` leaves their hands out of the near shape and `grip.glb` (our own closed
   hand, tinted with `SKIN`) holds the grip; `hold(c)` switches (bits: 1 left, 2 right),
   so a hand that waves or slaps is the open one again.
-- **Passers-by (`pglb()` in `people.js`, `latePeople()` in `game.js`).**
-  `people.glb` holds nine realistic people `n0`-`n8`, one mesh each (near
-  triangles first, then far: `userData.n`), one shared 2400x2400 picture. `n0`-
-  `n5` carry the game's 22 bones and were turned offline into the bind pose of
-  `c1`/`c4`, so all clips fit; `n6`-`n8` have no bones and only stand. Every
-  third place of `NPC` is theirs in their own clothes (`LATE`). Two are scans of real people: their faces are
-  softened on purpose, keep it so. Ready Player Me avatars (`Wolf3D_*`
-  materials) are non-commercial whatever the download page says: don't use.
+- Ready Player Me avatars (`Wolf3D_*` materials) are non-commercial whatever the download page says: don't
+  use. `lady.glb` (mesh `far` is its light version) is one Vespa rider in the traffic.
 - **Names and playing together (`src/multiplayer/Social.js` + `game.js`).**
   `SOC` only draws; `game.js` owns the state. Names go through `setNick()`
   (any `<input data-nm="1|2|3">`), `nameOf(p)` works for you, local players,
@@ -553,7 +566,10 @@ above before considering it done.
   and the light shape (`lite()` in `EnvironmentSpawner.js` adds a light one afterwards). So `o.count` and
   the matrices of an `Inst` mesh change while riding: call `SPAN.off()` before reading them. `ptx()` gives
   all materials with the same picture one copy on the graphics chip.
-  `thin(geo,cell)` makes a light far version of any mesh. The standing shadows are
+  `thin(geo,cell)` makes a light far version of any mesh. `farShapes()` (`shade.js`) gives every large standing
+  piece two such versions for beyond 90 and 260 m (`o.F`): masses of triangles smaller than a dot were what still
+  stopped the owner's phone at Piazza Venezia. `pineFar()` is the far crown, `lite()` takes a material and a limit.
+  `b.E` is your own Vespa without what lies behind your eyes. The standing shadows are
   drawn in 12 small bites on phones, and never all at once during a ride. Bones are
   uploaded before the picture begins (`draw()`). Settings show `frText()` after a
   ride: frames per second and the worst stutters (ms @metre, own ms, what happened:

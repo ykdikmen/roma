@@ -24,7 +24,9 @@ vec3 envA(vec3 r,float s){float y=r.y;float a=max(dot(normalize(r.xz+1e-4),norma
 function film(o={},f={}){const m=new THREE.MeshLambertMaterial({vertexColors:true,...o});m.defines={WRAP:(f.wrap??.22).toFixed(2)};
  if(f.leaf)m.defines.LEAF='';if(f.rim)m.defines.RIM=f.rim.toFixed(2);if(f.gloss)m.defines.GLOSS=f.gloss.toFixed(2);if(f.chrome)m.defines.CHROME='';if(f.sss)m.defines.SSS='';if(f.wind)m.defines.WIND=f.wind.toFixed(3);if(f.water)m.defines.WATER='';if(f.puff)m.defines.PUFF='';if(f.ub)m.defines.UBER='';
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{eL:FU.eL,fSd:FU.sd,fSc:FU.sc,fZc:FU.zc,fHc:FU.hc,fGc:FU.gc,fRc:FU.rc,fNight:FU.night,uT:FU.uT,mvT:FU.mvT,mvM:FU.mvM});f.uni&&Object.assign(s.uniforms,f.uni);
-  s.vertexShader='uniform float uT;varying vec3 vWp;\n'+(f.ub?'attribute vec4 ms;varying vec4 vMs;uniform vec3 tC;\n':'')+(f.vp||'')+'\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+  s.vertexShader='uniform float uT;varying vec3 vWp;\n'+(f.wh?'attribute vec2 wh;uniform float wD;\n':'')+(f.ub?'attribute vec4 ms;varying vec4 vMs;uniform vec3 tC;\n':'')+(f.vp||'')+'\n'+(f.wh?s.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
+mat2 wr=mat2(1.);if(wh.x>0.){float a=wD/wh.x,c=cos(a),n=sin(a);wr=mat2(c,n,-n,c);objectNormal.yz=wr*objectNormal.yz;}`):s.vertexShader).replace('#include <begin_vertex>',`#include <begin_vertex>
+${f.wh?'if(wh.x>0.){transformed.yz=wh+wr*(transformed.yz-wh);}':''}
 #ifdef WIND
 #ifdef USE_INSTANCING
 float wp=instanceMatrix[3].x*.31+instanceMatrix[3].z*.23;
@@ -72,14 +74,21 @@ vWp=(modelMatrix*wq).xyz;}`);
  {vec3 r_=reflect(-wv,wn);float fr=.06+.70*pow(1.-nv,4.2);reflectedLight.indirectDiffuse+=envA(r_,.04)*fr*GLOSS;}
 #endif
 }`).replace('#include <output_fragment>',(f.fo||'')+'\n#include <output_fragment>')};
- m.customProgramCacheKey=()=>JSON.stringify([f.ub,m.defines,f.vp,f.vb,f.fp,f.fc,f.fo]);return m}
+ m.customProgramCacheKey=()=>JSON.stringify([f.ub,f.wh,m.defines,f.vp,f.vb,f.fp,f.fc,f.fo]);return m}
 /* packed coloured models */
 const BK={};const b64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
-async function bload(n){if(BK[n])return BK[n];const d=(await(await fetch('a/'+n+'.b.json?u=2')).json())[0];
+async function bload(n){if(BK[n])return BK[n];const d=(await(await fetch('a/'+n+'.b.json?u=4')).json())[0];
  /* U: one mesh with material marks per vertex; three levels of detail share the same vertices */
  const N=d.V,P=new Uint16Array(b64(d.P)),A=new Int8Array(b64(d.M)),K=new Uint8Array(b64(d.C)),p=new Float32Array(N*3),nn=new Int8Array(N*4),c=new Uint16Array(N*4);for(let i=0;i<N;i++){for(let j=0;j<3;j++){p[i*3+j]=P[i*3+j]/65535*d.ex[j]+d.lo[j];nn[i*4+j]=A[i*3+j];const k=K[i*3+j]/255;c[i*4+j]=k*k*65535}c[i*4+3]=65535}
- const at={position:new THREE.BufferAttribute(p,3),normal:new THREE.BufferAttribute(nn,4,true),color:new THREE.BufferAttribute(c,4,true),ms:new THREE.BufferAttribute(new Uint8Array(b64(d.S)),4,true)};if(d.T)at.uv=new THREE.BufferAttribute(new Float32Array(b64(d.T)),2);if(d.I){at.skinIndex=new THREE.BufferAttribute(new Uint8Array(b64(d.I)),4);at.skinWeight=new THREE.BufferAttribute(new Uint8Array(b64(d.W)),4,true)}
- d.at=at;d.ix=d.L.map(l=>{const ib=b64(l.i),x=new THREE.BufferAttribute(d.z==2?new Uint16Array(ib):new Uint32Array(ib),1);x.a=l.a;return x});const g=new THREE.BufferGeometry();g.attributes=at;g.computeBoundingSphere();d.sp=g.boundingSphere;for(const k of 'PMCSTIWL')delete d[k];return BK[n]=d}
+ const at={position:new THREE.BufferAttribute(p,3),normal:new THREE.BufferAttribute(nn,4,true),color:new THREE.BufferAttribute(c,4,true),ms:new THREE.BufferAttribute(new Uint8Array(b64(d.S)),4,true)};if(d.rl){/* wheels: height and place of the axle each point turns around */const w=new Uint8Array(b64(d.rl)),h=new Float32Array(N*2);for(let i=0;i<N;i++)if(w[i])h.set(d.wc[w[i]-1].slice(0,2),i*2);at.wh=new THREE.BufferAttribute(h,2)}if(d.u)at.uv=new THREE.BufferAttribute(new Uint16Array(b64(d.u)),2,true);if(d.T)at.uv=new THREE.BufferAttribute(new Float32Array(b64(d.T)),2);if(d.I){at.skinIndex=new THREE.BufferAttribute(new Uint8Array(b64(d.I)),4);at.skinWeight=new THREE.BufferAttribute(new Uint8Array(b64(d.W)),4,true)}
+ d.at=at;d.ix=d.L.map(l=>{const ib=b64(l.i),x=new THREE.BufferAttribute(d.z==2?new Uint16Array(ib):new Uint32Array(ib),1);x.a=l.a;return x});const g=new THREE.BufferGeometry();g.attributes=at;g.computeBoundingSphere();d.sp=g.boundingSphere;if(d.rl)d.car=1;delete d.rl;for(const k of 'PMCSTIWLu')delete d[k];return BK[n]=d}
+/* wheels of a shape that is one piece: the round parts that stand on the ground, and everything inside them. Turned in the shader (film's wh) by the metres ridden (wD), so a car stays one draw */
+function rolls(at,ix){if(at.wh)return at.wh;const P=at.position,N=P.count,par=new Int32Array(N).map((_,i)=>i),f=x=>{while(par[x]!=x)x=par[x]=par[par[x]];return x},M=new Map();for(let i=0;i<N;i++){const k=Math.round(P.getX(i)*1500)+','+Math.round(P.getY(i)*1500)+','+Math.round(P.getZ(i)*1500),q=M.get(k);q==null?M.set(k,i):par[f(i)]=f(q)}
+ for(const x of ix)for(let i=0;i<x.count;i+=3){const a=f(x.getX(i));par[f(x.getX(i+1))]=a;par[f(x.getX(i+2))]=f(a)}
+ const C=new Map();for(let i=0;i<N;i++){const r=f(i),c=C.get(r)||C.set(r,{l:[9,9,9],h:[-9,-9,-9],p:[]}).get(r),v=[P.getX(i),P.getY(i),P.getZ(i)];for(let j=0;j<3;j++){c.l[j]=Math.min(c.l[j],v[j]);c.h[j]=Math.max(c.h[j],v[j])}c.p.push(i)}
+ const T=[],h=new Float32Array(N*2);for(const c of C.values()){const y=c.h[1]-c.l[1],z=c.h[2]-c.l[2];if(y>.28&&y<1.1&&Math.abs(y-z)<y*.1&&c.l[1]<.07&&c.h[0]-c.l[0]<.45)T.push([(c.h[1]+c.l[1])/2,(c.h[2]+c.l[2])/2,y/2,c.l[0]-.06,c.h[0]+.06])}
+ for(const c of C.values())for(const t of T)if(c.l[0]>t[3]&&c.h[0]<t[4]&&c.p.every(i=>Math.hypot(P.getY(i)-t[0],P.getZ(i)-t[1])<t[2]*1.015)){for(const i of c.p){h[i*2]=t[0];h[i*2+1]=t[1]}break}
+ at.wh=new THREE.BufferAttribute(h,2);at.wh.n=T.length;return at.wh}
 /* three geometries per model: near, far, shadow. The last part of each (stand, hair under a helmet) can be left out */
 function lods(d,at=d.at,sp=d.sp){return d.ix.map(x=>{const g=new THREE.BufferGeometry();g.attributes=at;g.index=x;g.boundingSphere=sp;return g})}
 const lodP=(G,on)=>G.forEach(g=>g.setDrawRange(0,on?Infinity:g.index.a));
