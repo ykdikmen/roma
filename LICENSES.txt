@@ -16,6 +16,7 @@ public/models/gate.glb: from "Door_ Doors" by adventurer (sketchfab.com/ahmagh2e
 a/p_doo.webp house doors: from "Door_Wooden_Old" by Mehdi Shahsavan (sketchfab.com/ahmagh2e), CC BY 4.0, turned into a small picture
 a/p_blk.webp river walls: from "Limestone Wall | Tile Texture" by CATholic (sketchfab.com/CATholic), CC BY 4.0, joints recoloured
 public/models/fiat.glb: from "Fiat 500 Low-poly" by denoises (sketchfab.com/denoises), CC BY 4.0, simplified, wheels rebuilt, number plates removed
+a/oak.webp, a/ash.webp leaves of trees and ivy: laid together from the leaf pictures of @dgreenheck/ez-tree (MIT, Copyright (c) 2024 Daniel Greenheck; same text as below)
 public/models/people.glb riders, waiters, officer and passers-by, and most movements in a/anim.b.json: Microsoft Rocketbox avatar library (MIT, text below), 12 figures simplified, clothes recoloured in the game, lettering on the uniform removed
 a/cars.webp, a/chatch, ctaxi, cvan, csmart, cpunto, csuv (.b.json): from "Modern Hatchback", "Generic sedan 2010", "Light Commercial Truck '07", "Smart ForTwo w451", "Fiat Punto mk2" and "Generic SUV" by Daniel Zhabotinsky (sketchfab.com/DanielZhabotinsky), CC BY 4.0, simplified, recoloured, badges and number plates left out, taxi sign and police livery added
 a/helm.b.json helmet: from "Moto helmet with Vertigo logo" by Aleksandr Sagidullin (sketchfab.com/jintrim3), CC BY 4.0, simplified, logo removed, recoloured, strap rebuilt
@@ -27,7 +28,7 @@ a/menu.webp cafe board: from "Welcome Sign Restaurant" by Yudhist.K.A (sketchfab
 a/segn.webp street signs: from "Chinese Road Signs" by bobymonsuta (sketchfab.com/bobymonsuta), CC BY 4.0, four signs that are the same in Italy
 a/p_rub.webp rubble core of Ponte Rotto: from "Stone Bridge" by xplanepilot (sketchfab.com/xplanepilot), CC BY 4.0, recoloured and made to tile
 public/models/fence.glb: rebuilt with the surfaces of "Old Sidewalk" by GilbertoMartini (sketchfab.com/GilbertoMartini), CC BY 4.0
-a/p_*.webp wall, brick and stone surfaces: made from Poly Haven scans (CC0) by Rob Tuytel and Charlotte Baglioni; grass, gravel, roof and bark generated
+a/p_*.webp wall, brick and stone surfaces: made from Poly Haven scans (CC0) by Rob Tuytel, Charlotte Baglioni and Jandre van Heerden, and their relief a/n_*.webp; grass, gravel, roof and bark generated
 src/environment/real.js building outlines, trees and walls: (c) OpenStreetMap contributors, via Overture Maps Foundation, Open Database License (ODbL) 1.0, openstreetmap.org/copyright
 Movements: Microsoft Rocketbox (MIT). Bust, cannon, street lamps (Josh Dean), terracotta pot (Rico Cilliers), covered car (MP): Poly Haven (CC0). Sounds (cut, looped and evened out by tools/sound/real.py), all from freesound.org:
   CC BY 4.0: the square (a/s_piaz.mp3) "parthenon 02" by volivieri (57066); St Peter's (s_vat) "STE-038 vatican walkway" by tim.kahn (28430); fountain (s_foun) "Ambience Rome Piazza di Spagna fountain" (237137) and Vespa ticking over (s_idle) "Vespa Piaggio ignition start 01" (237144) by GiovanniProvenzale; swifts (s_swif) "20200409.passing.swifts.13" by dobroide (512467)
