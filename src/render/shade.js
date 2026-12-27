@@ -12,7 +12,10 @@ const SHADE=(()=>{let R,sun,scene,orig,A,B,D,cur=null,job=null,sig='',still=[],m
   /* what moves: a small picture of its own, near the rider. It stays put for a few metres, so that edges do not crawl */
   const m=sun.shadow.mapSize,q=want.q;if(!mv||mv.s!=want.r||mv.d!=cur.d||mv.p.distanceToSquared(q)>25)mv={p:q.clone(),d:cur.d,s:want.r};m.set(MS,MS);sun.shadow.map=D;pose(mv);const g=[],D_=[...DYN];for(const o of D_){g.push(o.geometry);o.geometry=o.G[2]}dR.children=mov;try{orig(L,dR,cm)}finally{D_.forEach((o,i)=>o.geometry=g[i]);m.set(n,n)}
   FU.mvM.value.copy(sun.shadow.matrix);pose(cur);sun.shadow.map=A;sun.shadow.updateMatrices(sun);FU.mvM.value.multiply(IM.copy(sun.shadow.matrix).invert());FU.mvT.value=D.texture}
- return{init(r,s,sc){R=r;sun=s;scene=sc;if(!R.capabilities.isWebGL2)return;orig=R.shadowMap.render.bind(R.shadowMap);R.shadowMap.render=render;sun.shadow.autoUpdate=true},
+ return{init(r,s,sc){R=r;sun=s;scene=sc;if(!R.capabilities.isWebGL2)return;orig=R.shadowMap.render.bind(R.shadowMap);R.shadowMap.render=render;
+  /* few programs for the shadows too: a picture matters only where it is cut out, and whether both sides are drawn is no matter for the shader, only for the chip */
+  {const f=R.renderBufferDirect,sm=R.state.setMaterial;let two=0;R.state.setMaterial=(m,w)=>{sm(m,w);if(two)R.state.disable(R.getContext().CULL_FACE)};
+   R.renderBufferDirect=(c,s,g,m,o,gr)=>{if(m.isMeshDepthMaterial){if(!(m.alphaTest>0))m.map=null;if(m.side==2){m.side=0;two=1}}f(c,s,g,m,o,gr);two=0}}sun.shadow.autoUpdate=true},
   aim(p,d,s,q,r){want.p.copy(p);want.d.copy(d);want.s=s;want.q.copy(q||p);want.r=r||s;if(!orig)pose(want)},
   /* scenery: never moves again, so its matrices are settled once */
   fix(L){for(const o of L)if(!o.P&&!o.body&&!o.isLight&&!o.isSprite&&!o.isPoints&&!o.free&&!o.st){o.st=1;o.updateMatrixWorld(true);o.traverse(q=>q.matrixAutoUpdate=false);o.matrixWorldAutoUpdate=false}n0=-1},

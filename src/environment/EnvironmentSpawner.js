@@ -103,7 +103,7 @@ async function lateScenery(sc){const[be,we,vx,fe,pi,pn,ga,fi,ca,st]=await Promis
   SHADE.redo()}
  /* one scan, four paints: only what is red in the picture takes the new colour */
  {const q=one(vx);if(q){const full=[],far_=thin(q.geometry,.075);for(const k of['bin','naso','boll','bike','kio','stop','bench','lampP','sign','tl','cat'])for(const c in I[k].k)for(const[m]of I[k].k[c])full.push([m.elements[12],m.elements[14],k=='kio'||k=='stop'?3:1.1]);
-  const K=['','.62,.56,.42','.10,.23,.22','.05,.10,.24'].map(c=>[new Inst(200,120),film({map:q.material.map,vertexColors:false},{gloss:.25,rim:.15,fc:c&&`{vec3 c_=diffuseColor.rgb;float r_=smoothstep(.45,.8,(c_.r-max(c_.g,c_.b))/(c_.r+.02))*smoothstep(.03,.12,c_.r);diffuseColor.rgb=mix(c_,vec3(${c})*(c_.r*1.9+.05),r_);}`})]);const D=new Bld();
+  const K=[0,[.62,.56,.42],[.10,.23,.22],[.05,.10,.24]].map(c=>[new Inst(200,120),film({map:q.material.map,vertexColors:false},{gloss:.25,rim:.15,n:c||[],fc:c&&`{vec3 c_=diffuseColor.rgb;float r_=smoothstep(.45,.8,(c_.r-max(c_.g,c_.b))/(c_.r+.02))*smoothstep(.03,.12,c_.r);diffuseColor.rgb=mix(c_,uN.xyz*(c_.r*1.9+.05),r_);}`})]);const D=new Bld();
   const busy=[62,PL-44,sNear(-903,10)+5,E_(30,-100),E_(-15,109),SB+110];
   for(let s=70,i=0;s<PL-30;s+=62,i++){const c=at(s);if(narrow(s)>.05||rd(c.x,c.z)<44||busy.some(b=>Math.abs(b-s)<12)||s>SA-40&&s<SA+24)continue;for(let j=0;j<2+i%3;j++){const g=i%2?1:-1,z=s+j*1.05,p=at(z,g*6.05);if(full.some(f=>Math.hypot(f[0]-p.x,f[1]-p.z)<f[2]+.35))continue;K[(i*3+j*j+(j>>1))%4][0].add(p.x,p.y+.17,p.z,p.ry-g*(1.95+Math.sin(z*7)*.08),1);D.r='px'+Math.floor(s/300);dec(D,15,z,g*6.05,.95,2.3,g*1.95,'#ffffff',.18);dec(D,15,z,g*6.05,.6,2.0,g*1.95,'#ffffff',.182)}}
   sc.add(D.group(false));
