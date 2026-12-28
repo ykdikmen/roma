@@ -525,8 +525,6 @@ above before considering it done.
   bytes; `LEAN.done()` lets the large copies go. Now 236 MB. It did not end the stops (v49000 had 373), but is right anyway. A new picture
   beyond 1024 needs a reason, and never call `needsUpdate` on a picture after loading (its copy may be gone). Solid things do not dissolve on
   phones (`fade:1`), a shader with `discard` keeps the chip from skipping hidden dots.
-- **`onceki/`** is v47300 at `/roma/onceki/`, with everything it shares taken from the main folder. It only exists to compare on the same
-  phone. Don't edit it (a shared file that changes is copied there first); delete the folder when the question is settled.
 - **A calm screen.** `pop()` shows one word at a time and drops small news within 1.7 s of another; only one stranger's
   bubble at once; ice creams come in fours with long gaps, each worth more turbo.
 - **Hands on the grips (`people.js`).** Bodies have no finger bones: while riding
