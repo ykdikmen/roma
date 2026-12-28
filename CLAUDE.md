@@ -116,7 +116,8 @@ src/effects/PostProcessing.js  NEW: ACES Filmic tone mapping (set in game.js's i
 src/audio/melody.js        the horn fanfare sequencer
 src/audio/Cries.js          what waiters, sellers and tourists call after you (`CRY.add(s,o,words,f)`)
 src/audio/Voice.js          the spoken shouts of riders and drivers (a/vox.mp3 + a/vox.json)
-tools/tex/                  relief.py (depth of road and wall pictures), leaves.py (leaf cards), words.js (street signs and the finish banner)
+tools/tex/                  relief.py (depth of road and wall pictures), leaves.py (leaf cards), words.js (street signs and the finish banner),
+                            shrine.js (painting of the street shrines, into words.webp: run it after words.js), sky.py (clouds from sky photographs)
 tools/helm/fit.py            fits the owner's helmet tighter to the head -> a/helm.b.json
 tools/sound/                real.py cuts the real recordings, bake.py makes a few short sounds, voices.py packs the recorded shouts
 src/audio/Engine.js         the player's own engine, wind and tyres, from two scooter recordings
@@ -515,18 +516,21 @@ above before considering it done.
   comes it throws away all but the 64 used last. We had 255 after loading and some 116 on the way, and `WARM.keep()`, meant as a cure,
   touched them all every five seconds: by that rule 2700 were built again in one ride (270 without it). That fits everything seen: nearly
   none or hundreds of stops, 170 ms each with the game's own thread awake, more through the eyes (the mirrors' picture needed a second set). Now
-  73, up to 77 with the tour, and none is built again. Still to be confirmed by a report from the owner's phone (`p71` in its first line = shaders).
+  73, up to 77 with the tour, and none is built again. The owner's phone confirmed it: with v50000 only a few stops were left, all
+  at the ramps (see "In the air").
   Rules: **a strength is a number, not text in a shader** (`uM` wrap/rim/gloss/wind, `f.n` -> `uN` for a material's own snippets); no
   new target to draw scenery into (the mirrors are drawn in a corner of the screen and copied); shadows know only plain and cut-out things
   (`renderBufferDirect` in `shade.js`); a new `fc`/`vb`, attribute format or `side` costs a program. Before a release run
   `node tools/gpu/programs.js` for both cameras: `ever` well below 96, `again` 0.
+- **In the air (`ahead()`, `PVS`).** Every sudden jump of the load in a whole race came from flying off a ramp: above 0.9 m the hidden city was
+  switched back on, for half a second three times the triangles and calls. `bake.js` now also looks from 5.6 m up behind each of `RAMP`, so `PVS`
+  stays on. `m` in `a/pvs.json` is what the cameras of title, garage, room and finish can see (`PVS.tick(2)`). A short swerve does not switch it off either (`ahT`), nor the finish (`stop`). To measure: turbo and jumps on, note
+  every picture in which `PVS.tick` is called with 0. (`window.__nd` in a test page switches drawing off: don't use that name for anything else.)
 - **What lies on the graphics chip (`src/render/lean.js`).** Pictures and shapes took 355 MB for a screen of 488x844. `LEAN.go()` runs before
   `WARM.all()` on phones: halves pictures that hold far more than such a screen shows (road, writing and sky stay), packs normals into four
   bytes; `LEAN.done()` lets the large copies go. Now 236 MB. It did not end the stops (v49000 had 373), but is right anyway. A new picture
   beyond 1024 needs a reason, and never call `needsUpdate` on a picture after loading (its copy may be gone). Solid things do not dissolve on
   phones (`fade:1`), a shader with `discard` keeps the chip from skipping hidden dots.
-- **`onceki/`** is v47300 at `/roma/onceki/`, with everything it shares taken from the main folder. It only exists to compare on the same
-  phone. Don't edit it (a shared file that changes is copied there first); delete the folder when the question is settled.
 - **A calm screen.** `pop()` shows one word at a time and drops small news within 1.7 s of another; only one stranger's
   bubble at once; ice creams come in fours with long gaps, each worth more turbo.
 - **Hands on the grips (`people.js`).** Bodies have no finger bones: while riding
@@ -772,6 +776,12 @@ above before considering it done.
   — warm and golden is the intended look, reinforced in this pass by ACES
   Filmic tone mapping and the `#vig` vignette (`src/effects/PostProcessing.js`),
   not introduced by it.
+- **The sky.** `a/clouds.webp` holds only what the clouds of two real skies do (red how bright, green how thick; day above, evening below), the
+  shader paints the colours of the hour. The old drawn clouds looked like eggs. Don't draw clouds again: take another photograph through `sky.py`.
+- **Blind walls.** `side_()` in `world.js` gives the end walls of rows and side walls seen from the road a few small windows. It must not use the
+  dice (`rr`, `pick`): one more throw and the whole city behind it changes. The same goes for anything else added in the middle of `buildWorld()`.
+  `church()` is a baroque church with a proper front; the one opposite Ponte Vittorio faces the bridge. Madonnelle (`MADO` in `Roma.js`) hang on free walls in Trastevere.
+- **Lettering.** Oleo Script has no Turkish letters: headings use `var(--hd)`, which is Lobster for `lang=tr`. Only the title keeps Oleo Script.
 - **The grade.** `film.js` adds a contrast curve, slightly less colour, calmer greens
   and cool shade / warm light after ACES, inside the tone mapping chunk, so it costs a
   few sums and no extra picture. The sun is strong and the ambient low (`HOUR`): shade
