@@ -121,6 +121,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 #card:has(#rnew){position:relative}#card:has(#rnew)>.row button:last-child{position:absolute;right:12px;top:12px;min-height:40px;padding:4px 14px;font-size:15px}#card:has(#rnew)>p{font-size:15px;margin-bottom:10px}#card:has(#rnew) #net{margin:0}#card:has(#rnew)>.row:has(button:nth-child(2)){margin-top:9px}
 /* upright phone: the Vespa stays free to see between the name of the game and the buttons */@media(max-width:760px) and (orientation:portrait){#ttl #tag{display:none}#ttl #logo{grid-row:auto}#ttl #menu{grid-template-columns:repeat(4,1fr)}#ttl #menu button:nth-child(-n+3){grid-column:1/5}#ttl #menu button:nth-child(n+4){grid-column:auto;font-size:13px;line-height:1.15;min-height:48px;padding:6px 4px;text-align:center;background:#2a1020b8;color:#fff;box-shadow:none}#ttl .ft{margin-top:8px;min-height:0}#ttl #lang0{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;font-size:13px;padding:8px 11px;min-height:40px;background:#2a1020a0;color:#fff;box-shadow:none;border:0}#ttl .hd{gap:0 12px}#ttl h1{font-size:clamp(26px,7.8vw,40px);white-space:nowrap}}
 /* Oleo Script has no Turkish letters */html[lang=tr]{--hd:Lobster,Georgia,serif;font-synthesis:none}
+@media(max-width:760px){#card .emo{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;touch-action:pan-x;scrollbar-width:none}#card .emo button{flex:none;min-height:42px;padding:4px 11px}#card .emo b{font-size:16px}}
 #card:has(#lbs) h2{font:800 25px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.04em}
 @media(max-width:760px) and (max-height:600px){#ttl #tag{display:none}}
 /* a phone held sideways: the big buttons in one row, cards on the right half beside the riders */
@@ -147,39 +148,39 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
 <script src="lib/three.min.js"></script>
-<script src="src/render/lean.js?v=1805000000"></script><script src="film.js?v=1805000000"></script>
-<script src="assets.js?v=1805000000"></script>
-<script src="core.js?v=1805000000"></script>
-<script src="src/core/AssetLoader.js?v=1805000000"></script>
-<script src="src/environment/road.js?v=1805000000"></script>
-<script src="src/render/sky.js?v=1805000000"></script>
-<script src="world.js?v=1805000000"></script>
-<script src="src/environment/real.js?v=1805000000"></script>
-<script src="src/environment/RealCity.js?v=1805000000"></script>
-<script src="src/environment/EnvironmentSpawner.js?v=1805000000"></script>
-<script src="detail.js?v=1805000000"></script>
-<script src="src/environment/Roma.js?v=1805000000"></script>
-<script src="people.js?v=1805000000"></script>
-<script src="actors.js?v=1805000000"></script>
-<script src="src/entities/BikePhysics.js?v=1805000000"></script>
-<script src="src/entities/Scarf.js?v=1805000000"></script>
-<script src="src/entities/Traffic.js?v=1805000000"></script>
-<script src="src/render/shade.js?v=1805000000"></script>
-<script src="src/render/mirror.js?v=1805000000"></script><script src="src/render/warm.js?v=1805000000"></script>
-<script src="src/effects/particles.js?v=1805000000"></script>
-<script src="src/effects/contact.js?v=1805000000"></script>
-<script src="src/effects/glow.js?v=1805000000"></script>
-<script src="src/effects/PostProcessing.js?v=1805000000"></script>
-<script src="src/audio/melody.js?v=1805000000"></script>
-<script src="src/audio/Engine.js?v=1805000000"></script>
-<script src="src/audio/Voice.js?v=1805000000"></script>
-<script src="src/audio/Cries.js?v=1805000000"></script>
-<script src="src/physics/bodies.js?v=1805000000"></script>
-<script src="src/environment/street.js?v=1805000000"></script>
-<script src="src/ui/Powers.js?v=1805000000"></script>
-<script src="src/multiplayer/Social.js?v=1805000000"></script>
+<script src="src/render/lean.js?v=1805100000"></script><script src="film.js?v=1805100000"></script>
+<script src="assets.js?v=1805100000"></script>
+<script src="core.js?v=1805100000"></script>
+<script src="src/core/AssetLoader.js?v=1805100000"></script>
+<script src="src/environment/road.js?v=1805100000"></script>
+<script src="src/render/sky.js?v=1805100000"></script>
+<script src="world.js?v=1805100000"></script>
+<script src="src/environment/real.js?v=1805100000"></script>
+<script src="src/environment/RealCity.js?v=1805100000"></script>
+<script src="src/environment/EnvironmentSpawner.js?v=1805100000"></script>
+<script src="detail.js?v=1805100000"></script>
+<script src="src/environment/Roma.js?v=1805100000"></script>
+<script src="people.js?v=1805100000"></script>
+<script src="actors.js?v=1805100000"></script>
+<script src="src/entities/BikePhysics.js?v=1805100000"></script>
+<script src="src/entities/Scarf.js?v=1805100000"></script>
+<script src="src/entities/Traffic.js?v=1805100000"></script>
+<script src="src/render/shade.js?v=1805100000"></script>
+<script src="src/render/mirror.js?v=1805100000"></script><script src="src/render/warm.js?v=1805100000"></script>
+<script src="src/effects/particles.js?v=1805100000"></script>
+<script src="src/effects/contact.js?v=1805100000"></script>
+<script src="src/effects/glow.js?v=1805100000"></script>
+<script src="src/effects/PostProcessing.js?v=1805100000"></script>
+<script src="src/audio/melody.js?v=1805100000"></script>
+<script src="src/audio/Engine.js?v=1805100000"></script>
+<script src="src/audio/Voice.js?v=1805100000"></script>
+<script src="src/audio/Cries.js?v=1805100000"></script>
+<script src="src/physics/bodies.js?v=1805100000"></script>
+<script src="src/environment/street.js?v=1805100000"></script>
+<script src="src/ui/Powers.js?v=1805100000"></script>
+<script src="src/multiplayer/Social.js?v=1805100000"></script>
 <script src="lib/mqtt.min.js"></script>
-<script src="net.js?v=1805000000"></script>
-<script src="game.js?v=1805000000"></script>
+<script src="net.js?v=1805100000"></script>
+<script src="game.js?v=1805100000"></script>
 
 </body></html>
