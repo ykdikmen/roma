@@ -873,3 +873,5 @@ The owner filmed the whole real tour in December 2026. The videos show guests' f
   a thin green and gold crown without a hull near by. Lighter than before. A row of them stands along the Lungotevere (end of `trastevere()`).
 - **`muro(B,L,h,[c1,c2])`** draws a long blind garden wall along a line of points, following the slope, with weather stains in
   its vertex colours and tiles on top. The ochre one stands on the left where the lane becomes Via Garibaldi (`TR1+10` to `TR1+64`).
+- **Kerbs that went missing** (3850 m, also in v51100). `farShapes` gives big pieces light shapes for the distance, and the bake asked with the
+  ones chosen at 100 m, in which kerbs hardly exist. `bake.js` now puts the full shapes back first. Any new kind of shape swap has to be undone there too.

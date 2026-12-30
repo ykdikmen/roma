@@ -1,5 +1,5 @@
 # The same work as bake.js for a computer without Node and Playwright: a small server that lets an ordinary browser do it.
-#   perl tools/pvs/page.pl          then open http://localhost:8765/ in a window at least 768 wide and keep it in front.
+#   perl tools/pvs/page.pl          then open http://localhost:8765/ in a window at least 768 wide.
 #   The title counts the stations (about 6 minutes) and says "done"; a/pvs.json is written by then. Stop the server with Ctrl+C.
 #   perl tools/pvs/page.pl x.json   only writes a/pvs.json from a kept result.
 # It takes the page function out of bake.js, with three differences: queries are waited for by the clock, the picture is 1200 wide (at 500 far things thinner than a dot were missed), and the full reach is drawn (DET=1).
@@ -13,7 +13,7 @@ if(@ARGV){keep(slurp($ARGV[0]));exit}
 my($f)=slurp("$D/bake.js")=~/return p\.evaluate\((async\(.*?dup:L\.length-new Set\(L\.map\(PVS\.key\)\)\.size\}\}),\[k,N,STEP/s or die 'bake.js has changed';
 $f=~s/setTimeout\(r,2\)/__mc(r)/ or die;$f=~s/st\.push\(\[/document.title=j+'\/'+S.length;st.push([/ or die;$f=~s/WebGLRenderTarget\(500,308\)/WebGLRenderTarget(1200,740)/ or die;
 my $J=<<'JS';
-window.__still=window.__nospan=1;window.__nopvs=1;{const c=new MessageChannel(),Q=[];c.port1.onmessage=()=>Q.shift()();window.__mc=r=>{const t=performance.now(),f=()=>{if(performance.now()-t>3)r();else{Q.push(f);c.port2.postMessage(0)}};f()}}
+window.__still=window.__nospan=1;window.__nopvs=1;/* a covered window draws no pictures: loading goes on by the clock */window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16);{const c=new MessageChannel(),Q=[];c.port1.onmessage=()=>Q.shift()();window.__mc=r=>{const t=performance.now(),f=()=>{if(performance.now()-t>3)r();else{Q.push(f);c.port2.postMessage(0)}};f()}}
 addEventListener('load',async()=>{while(!document.getElementById('bar').hidden)await new Promise(r=>setTimeout(r,500));await new Promise(r=>setTimeout(r,4000));DET=1;try{const a=await __bake([0,1,10,null,'']);document.title=(await fetch('/__save',{method:'POST',body:JSON.stringify(a)})).ok?'done':'not saved'}catch(e){document.title='failed: '+e}});
 JS
 $J.="window.__bake=$f;";
