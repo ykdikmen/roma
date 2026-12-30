@@ -98,6 +98,8 @@ people.js            Person class: skinned, bone-animated characters (riders, pe
 actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade, DYN set + lodMesh for all moving meshes
 src/entities/BikePhysics.js  springs you see: lean, brake dive and road bumps of every Vespa, rocking of cars — see below
 src/entities/Scarf.js        the riders' scarves: real cloth (see "Scarves" below)
+src/entities/Us.js           the two hidden riders (names "Kerem" and "Ipo"): files a/us/, clothes, hats, glasses, hair — see "Since v51300"
+tools/us/                   the workshop in which those two were made; runs in the browser console, writes a/us/
 src/entities/Traffic.js     Carabinieri patrols (livery shader, lamps, siren, chase), the city bus and the Ape (public/models/*.glb) — see below
 src/multiplayer/Social.js   drawing for playing together: live standings, name tags, map dots, reactions, gelato-on-screen, podium, souvenir — see below
 src/ui/Powers.js            the power icons, the coin on the road and the slots on the screen (only draws) — see "Riding screen..." below
@@ -875,3 +877,18 @@ The owner filmed the whole real tour in December 2026. The videos show guests' f
   its vertex colours and tiles on top. The ochre one stands on the left where the lane becomes Via Garibaldi (`TR1+10` to `TR1+64`).
 - **Kerbs that went missing** (3850 m, also in v51100). `farShapes` gives big pieces light shapes for the distance, and the bake asked with the
   ones chosen at 100 m, in which kerbs hardly exist. `bake.js` now puts the full shapes back first. Any new kind of shape swap has to be undone there too.
+
+## Since v51300 (two hidden riders)
+
+The owner and İpek ride in the game, but only when a player is called **Kerem** or **Ipo** (any capitals, `İ`/`ı` too). It is a secret:
+nothing in the game mentions it, and they are not in `RID`. Their photographs were only looked at: **no photograph, and nothing cut
+from one, belongs in this repository**. Everything is modelled and painted by `tools/us/`.
+- **`US.of(name)`** gives `ker`, `ipo` or `''`. `who` stays the ordinary rider chosen before, so another name brings that one back.
+- **Nobody else pays for them.** One outfit is fetched (0.4 to 0.9 MB) when the name is typed, or when a friend with that name comes in.
+  Until then, and when it does not come, an ordinary rider stands in (`usGet`, five more tries).
+- **`US.Rider`** is a `Person`. What is worn are groups of triangles in one file (`groups()`): hats and loose hair go under the helmet,
+  half of the coat's fur is left out while riding, hair is gone in one's own eyes. Two unused toe bones carry the coat tail and long hair (`blow()`).
+  All outfits share one drawing program: 75 ever, again 0, both cameras, with four of them in a room.
+- **Choices** (`rv_us` on the phone, `uz` to friends) come from `US.ui()` in the garage; older versions see an ordinary rider.
+- **To change one:** in the console of the running game load `tools/us/` kit, wear, view, ker, ipo, bake, then `USB.bake(USK.ipo(0),'ipo0')`,
+  on a computer-wide window (a phone lets the large pictures go). Raise `V` in `Us.js` afterwards.

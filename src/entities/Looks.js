@@ -3,11 +3,11 @@
    LOOKS.dress(vespa body, its main mesh, paint, z) after the Vespa is made; LOOKS.kit(z) -> [helmet colours, scarf colour] for mk(). */
 const LOOKS=(()=>{const
  ST=['#8a5030','#1c1a19','#e4d4b0','#6b1a1e'],/* the first seat and helmet and scarf are the ones of always */
- HC=[['#fbf6ea','#d8342c'],['#fbf6ea','#2a8f96'],['#23406e','#f4f1e8'],['#c4161c','#fbf6ea'],['#26262c','#e8a520'],['#9fd6b8','#fbf6ea']],
+ HC=[['#fbf6ea','#d8342c'],['#fbf6ea','#2a8f96'],['#23406e','#f4f1e8'],['#c4161c','#fbf6ea'],['#26262c','#e8a520'],['#9fd6b8','#fbf6ea'],['#17171a','#e8641e']],
  SC=['#d8342c','#2f9a58','#2a6fb0','#f4b62e','#f2efe6','#5b3a7a'],
  EX=[[1,'Fly screen','Rüzgar siperi'],[2,'Front rack','Ön bagaj'],[4,'Leather case','Deri çanta'],[8,'Flower basket','Çiçek sepeti'],[16,'Crash bars','Koruma demiri'],[32,'Tricolore','İtalyan flaması'],[64,'Top case','Arka çanta'],[128,'Windshield','Uzun ön cam']],
  /* two that want the same place */VS={1:128,128:1,4:64,64:4},
- MAX=[3,255,5,5],P={},G={},
+ MAX=[3,255,6,5],P={},G={},
  clean=a=>MAX.map((m,i)=>{const v=Array.isArray(a)?a[i]:0;return Number.isInteger(v)&&v>=0&&v<=m?v:0});
  let saved={};try{saved=JSON.parse(localStorage.getItem('rv_look'))||{}}catch(e){}let z=clean(saved.z),tab=0;
 
@@ -46,14 +46,14 @@ const LOOKS=(()=>{const
   paint=()=>'<div class="cg">'+Object.keys(VCOL).map((x,i)=>`<button class="sw" data-c="${x}" aria-pressed="${x==w.col}" aria-label="${L('Colour','Renk')} ${i+1}" style="background:${VCOL[x]}"></button>`).join('')+'</div>',
   riders=()=>`<div class="ln"><span>${L('Rider','Sürücü')}</span>`+RID.map((n,i)=>`<button class="rd ${n==w.who?'':'b2'}" data-r="${n}" aria-label="${L('Rider','Sürücü')} ${i+1}">${i+1}</button>`).join('')+'</div>',
   row=(name,k,i,list,bg)=>`<div class="ln"><span>${name}</span>`+list.map((c,j)=>b(k,j,j==z[i],'sw','',`aria-label="${name} ${j+1}" style="background:${bg(c)}"`)).join('')+'</div>';
-  if(!own)return'<div class="lk">'+paint()+riders()+'</div>';
-  return'<div class="lk"><div class="tb">'+['Vespa',L('Extras','Aksesuar'),L('Rider','Sürücü')].map((n,i)=>b('tab',i,i==tab,i==tab?'':'b2',n)).join('')+b('x',0,false,'x',L('Surprise me','Şaşırt beni'))+'</div>'+
-   (tab==0?paint()+row(L('Seat','Sele'),'s',0,ST,c=>c):tab==1?'<div class="ex">'+EX.map(([k,e,t])=>b('a',k,!!(z[1]&k),'b2',L(e,t))).join('')+'</div>':riders()+row(L('Helmet','Kask'),'h',2,HC,([c,s])=>`linear-gradient(90deg,${c} 40%,${s} 40% 60%,${c} 60%)`)+row(L('Scarf','Atkı'),'f',3,SC,c=>c))+'</div>'};
+  if(!own)return'<div class="lk">'+paint()+(w.us?US.ui(w.us,L):riders())+'</div>';if(!w.us&&tab>2)tab=2;const hr=()=>row(L('Helmet','Kask'),'h',2,HC,([c,s])=>`linear-gradient(90deg,${c} 40%,${s} 40% 60%,${c} 60%)`);
+  return'<div class="lk"><div class="tb">'+['Vespa',L('Extras','Aksesuar'),...w.us?[US.NA[w.us],L('Helmet','Kask')]:[L('Rider','Sürücü')]].map((n,i)=>b('tab',i,i==tab,i==tab?'':'b2',n)).join('')+b('x',0,false,'x',L('Surprise me','Şaşırt beni'))+'</div>'+
+   (tab==0?paint()+row(L('Seat','Sele'),'s',0,ST,c=>c):tab==1?'<div class="ex">'+EX.map(([k,e,t])=>b('a',k,!!(z[1]&k),'b2',L(e,t))).join('')+'</div>':w.us?tab==2?US.ui(w.us,L):hr():riders()+hr()+row(L('Scarf','Atkı'),'f',3,SC,c=>c))+'</div>'};
 
  /* a press on one of the buttons above (its data-k, data-v): what has to be made anew: v the Vespa, r the rider, c a new paint */
  const tap=({k,v},col,cols)=>{v=+v;if(k=='tab'){tab=v;return{}}if(k=='s'){z[0]=v;return{v:1}}if(k=='a'){z[1]^=v;if(z[1]&v)z[1]&=~VS[v];return{v:1}}if(k=='h'){z[2]=v;return{r:1}}if(k=='f'){z[3]=v;return{r:1}}
-  const n=m=>Math.floor(Math.random()*m),o=cols.filter(c=>c!=col);let a=0;for(let i=1+n(3);i>0;i--){const v=1<<n(8);a=a&~VS[v]|v}z=[n(4),a,n(6),n(6)];return{v:1,r:1,c:o[n(o.length)]}};
+  const n=m=>Math.floor(Math.random()*m),o=cols.filter(c=>c!=col);let a=0;for(let i=1+n(3);i>0;i--){const v=1<<n(8);a=a&~VS[v]|v}z=[n(4),a,n(HC.length),n(6)];return{v:1,r:1,c:o[n(o.length)]}};
 
- return{saved,ui,tap,clean,get z(){return z},kit:(a=z)=>[HC[a[2]],SC[a[3]]],
+ return{saved,ui,tap,clean,get z(){return z},set z(a){z=clean(a)},get tab(){return tab},kit:(a=z)=>[HC[a[2]],SC[a[3]]],
   dress(body,main,q,a){if(a[0])main.material=seat(q,a[0]);if(a[1])body.add(...extras(a[1],q))},
   save(c,w){try{localStorage.setItem('rv_look',JSON.stringify({c,w,z}))}catch(e){}}}})();
