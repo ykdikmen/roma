@@ -128,7 +128,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 @media(orientation:landscape) and (max-height:520px){#ttl{padding-top:14px;padding-bottom:14px}#ttl #menu{width:100%;grid-template-columns:repeat(12,1fr)}#ttl #menu button:nth-child(-n+3){grid-column:span 4;font-size:19px;min-height:52px}#ttl #menu button:nth-child(n+4){grid-column:span 3;font-size:15px}#ttl .ft{margin-top:8px}}
 #card:has(#lbs)>*{flex:none}@media(max-height:420px){#card:has(#lbs){gap:6px;padding:9px 14px}#card:has(#lbs) .emo small{display:none}#card:has(#lbs) .emo button,#lm button{min-height:34px;padding:3px 10px}#lg button{min-height:46px}.lb{min-height:32px;padding:3px 10px 3px 6px;font-size:15px}#card #ls{font-size:14px}}@media(orientation:landscape){#box:has(#lbs),#box:has(#rnew){left:auto;right:0;width:min(54vw,520px)}#box:has(#lbs) #card,#box:has(#rnew) #card{max-height:calc(100vh - 28px)}}
 /* the rehearsal behind the loading screen shows nothing of the ride */.reh>:not(#cv):not(#pos):not(#ttl):not(#pan){visibility:hidden!important}.reh>* *{animation:none!important}
-</style></head><body>
+.lk{width:100%;display:grid;gap:7px;margin-bottom:10px}.lk .tb,.lk .ln{display:flex;gap:5px;align-items:center;justify-content:center}.lk .tb button{flex:1 1 auto;min-height:36px;padding:4px 6px;font-size:14px;line-height:1.15;border-radius:10px}.lk .tb .x{background:var(--teal);color:#fff}.lk .cg{display:grid;grid-template-columns:repeat(6,38px);gap:8px;justify-content:center;padding:4px 0}.lk .sw{flex:none;width:38px;height:38px;min-height:0}.lk .ln span{font-weight:800;font-size:14px;min-width:38px}.lk .rd{flex:1;min-height:40px;padding:6px 8px}.lk .ex{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lk .ex button{min-height:38px;padding:5px 8px;font-size:15px}#card .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:none}#pan .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff}.gar #card>p{font-size:14px;line-height:1.35;margin-bottom:10px}</style></head><body>
 <canvas id="cv" aria-label="3D tour of Rome"></canvas><div id="vig"></div>
 <div class="bar_ t"></div><div class="bar_ b"></div>
 <div id="tags" hidden></div>
@@ -165,6 +165,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 <script src="actors.js?v=1805110000"></script>
 <script src="src/entities/BikePhysics.js?v=1805110000"></script>
 <script src="src/entities/Scarf.js?v=1805110000"></script>
+<script src="src/entities/Looks.js?v=1805110000"></script>
 <script src="src/entities/Traffic.js?v=1805110000"></script>
 <script src="src/render/shade.js?v=1805110000"></script>
 <script src="src/render/mirror.js?v=1805110000"></script><script src="src/render/warm.js?v=1805110000"></script>

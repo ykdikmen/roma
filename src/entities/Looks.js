@@ -1,0 +1,51 @@
+/* what the garage offers besides paint and rider: seat, extras on the Vespa, helmet and scarf colours; kept as z=[seat, extras (bits), helmet, scarf].
+   Extras are our own shapes on M.paint and M.solid, the seat is a number in the Vespa's shader: nothing here needs a drawing program of its own.
+   LOOKS.dress(vespa body, its main mesh, paint, z) after the Vespa is made; LOOKS.kit(z) -> [helmet colours, scarf colour] for mk(). */
+const LOOKS=(()=>{const
+ ST=['#8a5030','#1c1a19','#e4d4b0','#6b1a1e'],/* the first seat and helmet and scarf are the ones of always */
+ HC=[['#fbf6ea','#d8342c'],['#fbf6ea','#2a8f96'],['#23406e','#f4f1e8'],['#c4161c','#fbf6ea'],['#26262c','#e8a520'],['#9fd6b8','#fbf6ea']],
+ SC=['#d8342c','#2f9a58','#2a6fb0','#f4b62e','#f2efe6','#5b3a7a'],
+ EX=[[1,'Fly screen','Rüzgar siperi'],[2,'Front rack','Ön bagaj'],[4,'Leather case','Deri çanta'],[8,'Flower basket','Çiçek sepeti'],[16,'Crash bars','Koruma demiri'],[32,'Tricolore','İtalyan flaması']],
+ MAX=[3,63,5,5],P={},G={},
+ clean=a=>MAX.map((m,i)=>{const v=Array.isArray(a)?a[i]:0;return Number.isInteger(v)&&v>=0&&v<=m?v:0});
+ let saved={};try{saved=JSON.parse(localStorage.getItem('rv_look'))||{}}catch(e){}let z=clean(saved.z),tab=0;
+
+ const CR='#c9d0d8';
+ const make={
+  /* a little screen over the headlamp, low: the road is seen over it */
+  1(B){B.tube('paint',[[-.105,1.135,.40],[-.10,1.205,.385],[-.06,1.25,.368],[0,1.262,.362],[.06,1.25,.368],[.10,1.205,.385],[.105,1.135,.40]],.008,CR,20,6);B.bx('solid',0,1.172,.402,.18,.05,.006,'#26323c',0,-.22)},
+  2(B){B.tube('paint',[[-.12,.815,.57],[-.14,.815,.73],[-.10,.815,.775],[.10,.815,.775],[.14,.815,.73],[.12,.815,.57],[-.12,.815,.57]],.009,CR,36,5);for(const x of[-.06,0,.06])B.tube('paint',[[x,.815,.572],[x,.815,.773]],.006,CR,2,5);
+   for(const s of[-1,1]){B.tube('paint',[[s*.10,.815,.75],[s*.05,.70,.63]],.008,CR,2,5);B.tube('paint',[[s*.10,.815,.58],[s*.07,.77,.52]],.008,CR,2,5)}},
+  /* leather case on a small carrier behind the seat */
+  4(B){B.tube('paint',[[-.12,.845,-.70],[-.12,.845,-.93],[.12,.845,-.93],[.12,.845,-.70]],.009,CR,24,5);for(const s of[-1,1])B.tube('paint',[[s*.11,.845,-.84],[s*.09,.70,-.78]],.008,CR,2,5);
+   B.bx('leather',0,.935,-.835,.30,.16,.21,'#8a5530');B.bx('leather',0,1.035,-.835,.315,.045,.225,'#77461f');for(const x of[-.085,.085]){B.bx('solid',x,.958,-.835,.03,.205,.232,'#4a2a16');B.bx('paint',x,.99,-.953,.042,.034,.008,CR)}
+   B.tube('leather',[[-.05,1.057,-.835],[-.035,1.085,-.835],[.035,1.085,-.835],[.05,1.057,-.835]],.009,'#4a2a16',8,5)},
+  8(B){for(const s of[-1,1])B.tube('paint',[[s*.05,.83,.66],[s*.035,.72,.61]],.007,CR,2,5);B.cy('solid',0,.82,.675,.10,.075,.12,12,'#b98a4e');for(const[y,r]of[[.855,.087],[.94,.102]]){const L=[];for(let i=0;i<=12;i++){const a=i/12*6.2832;L.push([Math.cos(a)*r,y,.675+Math.sin(a)*r])}B.tube('solid',L,.008,'#8d6234',24,4)}
+   for(let i=0;i<12;i++){const a=i*2.4,r=.024*Math.sqrt(i),x=Math.cos(a)*r,q=.675+Math.sin(a)*r;B.sp('solid',x*1.15,.944,.675+(q-.675)*1.15,.026,.014,.026,'#4f8c3a',6);B.sp('solid',x,.965+(i%3)*.012,q,.023,.020,.023,['#e2455c','#f28aa0','#fbf6ea','#f4b62e'][i%4],7);if(i%4!=3)B.sp('solid',x,.985+(i%3)*.012,q,.007,.006,.007,'#f7d24a',6)}},
+  16(B){for(const s of[-1,1]){B.tube('paint',[[s*.18,.66,-.29],[s*.262,.60,-.36],[s*.278,.52,-.50],[s*.272,.52,-.67],[s*.245,.62,-.79],[s*.14,.70,-.83]],.013,CR,24,6);B.tube('paint',[[s*.275,.52,-.56],[s*.18,.50,-.56]],.009,CR,2,5)}},
+  /* a pennant in green, white and red, seen from both sides */
+  32(B){B.tube('paint',[[-.12,.66,-.85],[-.17,.74,-.89],[-.185,.90,-.90],[-.185,1.37,-.90]],.007,CR,16,5);B.sp('paint',-.185,1.378,-.90,.014,.014,.014,CR,8);
+   ['#1f9a4c','#f4f1e8','#d2262e'].forEach((c,i)=>{for(const s of[1,-1]){const g=new THREE.BufferGeometry(),at=k=>[-.185+s*.001,-.90-k*.085],h=k=>.07*(1-k*.27),[x,a]=at(i),[,b]=at(i+1),p=[x,1.29+h(i),a,x,1.29-h(i),a,x,1.29-h(i+1),b,x,1.29+h(i+1),b];
+    g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute([s,0,0,s,0,0,s,0,0,s,0,0],3));g.setIndex(s>0?[0,1,2,0,2,3]:[0,2,1,0,3,2]);B.add('solid',g,null,c,[1,1])}})}};
+
+ /* one shape per material for each combination that is worn, built once */
+ const extras=bits=>{if(!G[bits]){const B=new Bld();for(const[k]of EX)if(bits&k)make[k](B);G[bits]=Object.values(B.m).map(a=>[B.geo('|'+a.mat),a.mat])}
+  const L=G[bits].map(([g,m])=>{const o=new THREE.Mesh(g,M[m]);o.castShadow=o.receiveShadow=true;return o});LEAN.go(L);return L};
+ const seat=(q,i)=>{const k=q+i;if(!P[k]){const c=C(ST[i]);P[k]=uber(C(q),{uni:{sTc:{value:new THREE.Vector4(c.r,c.g,c.b,1)}}})}return P[k]};
+
+ /* the card in the garage; own: whose extras these are (player 1 only) */
+ const ui=(w,own,VCOL,RID,L)=>{const b=(k,v,on,cls,txt,more='')=>`<button class="${cls}" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${more}>${txt}</button>`,
+  paint=()=>'<div class="cg">'+Object.keys(VCOL).map((x,i)=>`<button class="sw" data-c="${x}" aria-pressed="${x==w.col}" aria-label="${L('Colour','Renk')} ${i+1}" style="background:${VCOL[x]}"></button>`).join('')+'</div>',
+  riders=()=>'<div class="ln">'+RID.map((n,i)=>`<button class="rd ${n==w.who?'':'b2'}" data-r="${n}">${L('Rider','Sürücü')} ${i+1}</button>`).join('')+'</div>',
+  row=(name,k,i,list,bg)=>`<div class="ln"><span>${name}</span>`+list.map((c,j)=>b(k,j,j==z[i],'sw','',`aria-label="${name} ${j+1}" style="background:${bg(c)}"`)).join('')+'</div>';
+  if(!own)return'<div class="lk">'+paint()+riders()+'</div>';
+  return'<div class="lk"><div class="tb">'+['Vespa',L('Extras','Aksesuar'),L('Rider','Sürücü')].map((n,i)=>b('tab',i,i==tab,i==tab?'':'b2',n)).join('')+b('x',0,false,'x',L('Surprise me','Şaşırt beni'))+'</div>'+
+   (tab==0?paint()+row(L('Seat','Sele'),'s',0,ST,c=>c):tab==1?'<div class="ex">'+EX.map(([k,e,t])=>b('a',k,!!(z[1]&k),'b2',L(e,t))).join('')+'</div>':riders()+row(L('Helmet','Kask'),'h',2,HC,([c,s])=>`linear-gradient(90deg,${c} 40%,${s} 40% 60%,${c} 60%)`)+row(L('Scarf','Atkı'),'f',3,SC,c=>c))+'</div>'};
+
+ /* a press on one of the buttons above (its data-k, data-v): what has to be made anew: v the Vespa, r the rider, c a new paint */
+ const tap=({k,v},col,cols)=>{v=+v;if(k=='tab'){tab=v;return{}}if(k=='s'){z[0]=v;return{v:1}}if(k=='a'){z[1]^=v;return{v:1}}if(k=='h'){z[2]=v;return{r:1}}if(k=='f'){z[3]=v;return{r:1}}
+  const n=m=>Math.floor(Math.random()*m),o=cols.filter(c=>c!=col);let a=0;for(let i=1+n(3);i>0;i--)a|=1<<n(6);z=[n(4),a,n(6),n(6)];return{v:1,r:1,c:o[n(o.length)]}};
+
+ return{saved,ui,tap,clean,get z(){return z},kit:(a=z)=>[HC[a[2]],SC[a[3]]],
+  dress(body,main,q,a){if(a[0])main.material=seat(q,a[0]);if(a[1])body.add(...extras(a[1]))},
+  save(c,w){try{localStorage.setItem('rv_look',JSON.stringify({c,w,z}))}catch(e){}}}})();
