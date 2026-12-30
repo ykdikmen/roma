@@ -130,6 +130,8 @@ button.b2{background:var(--paper);color:var(--ink)}
 .rd .nm{font-size:13px;padding:2px 9px;border-radius:9px;border-bottom-width:3px;box-shadow:0 2px 5px #0003}
 /* through your own eyes the hands, the bars and the mirrors are seen through the buttons; the finger still finds them where they were */.eye #tpad button{opacity:.5}.eye #pw .pb{opacity:.82}.eye #pw .ps{opacity:.55}.eye #tpad button:active,.eye #pw button:active,.eye #pw .ps.bt{opacity:1}
 /* the rehearsal behind the loading screen shows nothing of the ride */.reh>:not(#cv):not(#pos):not(#ttl):not(#pan){visibility:hidden!important}.reh>* *{animation:none!important}
+.lk{width:100%;display:grid;gap:7px;margin-bottom:10px}.lk .tb,.lk .ln{display:flex;gap:5px;align-items:center;justify-content:center}.lk .tb button{flex:1 1 auto;min-height:36px;padding:4px 6px;font-size:14px;line-height:1.15;border-radius:10px}.lk .tb .x{background:var(--teal);color:#fff}.lk .cg{display:grid;grid-template-columns:repeat(6,38px);gap:8px;justify-content:center;padding:4px 0}.lk .sw{flex:none;width:38px;height:38px;min-height:0}.lk .ln span{font-weight:800;font-size:14px;min-width:38px}.lk .rd{flex:1;min-height:40px;padding:6px 8px}.lk .ex{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lk .ex button{min-height:38px;padding:5px 8px;font-size:15px}#card .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:none}#pan .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff}.gar #card>p{font-size:14px;line-height:1.35;margin-bottom:10px}/* upright phone: the garage is there to look at the Vespa, so the card keeps to what one chooses */@media(max-width:760px) and (orientation:portrait){.gar #card{padding:12px 14px}.gar #card>h2,.gar #card>p{display:none}.gar #card .nin{min-height:40px;font-size:16px;padding:5px 12px;margin-bottom:8px}.gar #card>.row:last-child button{min-height:46px;padding:8px 14px;font-size:16px}.gar .lk{margin-bottom:8px}}
+.lk .ln span{min-width:52px}
 </style></head><body>
 <canvas id="cv" aria-label="3D tour of Rome"></canvas><div id="vig"></div>
 <div class="bar_ t"></div><div class="bar_ b"></div>
@@ -167,6 +169,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 <script src="actors.js?v=1805110000"></script>
 <script src="src/entities/BikePhysics.js?v=1805110000"></script>
 <script src="src/entities/Scarf.js?v=1805110000"></script>
+<script src="src/entities/Looks.js?v=1805110000"></script>
 <script src="src/entities/Traffic.js?v=1805110000"></script>
 <script src="src/render/shade.js?v=1805110000"></script>
 <script src="src/render/mirror.js?v=1805110000"></script><script src="src/render/warm.js?v=1805110000"></script>
