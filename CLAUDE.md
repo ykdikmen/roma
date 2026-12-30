@@ -842,3 +842,24 @@ above before considering it done.
 - **Credits/licensing** live in `LICENSES.txt` and are also shown in-game
   (`album()` in `game.js`). Don't remove attributions when touching nearby
   code.
+
+## Since v51100 (friends, bones, garage, files kept)
+
+- **Clocks (`net.js` `clock()`).** Every message carries `t` (the sender's `performance.now()`) and `e` (the last time it had
+  from each friend, and how long it held it). From the quickest ways there and back comes `off`, the difference of the two
+  clocks; presence `T` is the moment of the place in it, so `f.at` in `peers_()` is when the friend was really there.
+  `netUp()` lets a friend ride on by himself (`f.S+=v*d`) and puts right only the rest. With 80-300 ms of delay a friend was
+  4.7-6.3 m behind and is now within 0.4 m (95 %). Old versions send neither: then the old way is used.
+  `g` carries the moment of the start as a third number, so everybody's count ends together.
+- **A friend who stands still** is no wall: `bumps()` lets you through after half a second.
+- **Bones (`BONES` in `people.js`).** One texture for everybody, a row per skeleton; `boneTextureSize` is the row, and
+  `skinning_pars_vertex` is replaced to read it. One upload per picture (was up to 19). `BONES.hold` keeps the mirrors from
+  working them out again. 64 rows; who has not been seen the longest gives up the row.
+- **Garage (`src/entities/Looks.js`).** `z=[seat, extras (bits), helmet, scarf]`, kept in `rv_look`, sent as presence `z2`
+  (validated by `LOOKS.clean`). Extras use `M.paint`/`M.solid`/`M.leather`, the seat a uniform: no new drawing programs
+  (still 74 ever, again 0, both cameras). Players 2 and 3 on one screen have paint and rider only.
+- **`sw.js`** keeps the files on the phone. The page always comes from the network; `?v=`/`?u=` files are never asked for
+  again; files without a number are asked for once more with every new `?v=`. **So a file that changes still needs its number
+  bumped.** `SW=0` in `index.html` removes it everywhere. It does not run on localhost unless the address has `?sw`.
+- **`vs`** (how fast the screen is) is corrected during the ride when pictures come quicker than first measured; bans of a
+  sharpness from before v50000 are forgotten once (`rv_qv`).

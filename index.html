@@ -113,7 +113,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 .co #spd div{display:none}
 #fin{position:fixed;left:calc(50% - 54px);bottom:calc(env(safe-area-inset-bottom,0px) + 34px);width:108px;height:42px;border-radius:21px;background:#fffaf02e;border:2px solid #fffaf080;pointer-events:none;margin-left:-50px}#fin i{position:absolute;left:33px;top:-2px;width:42px;height:42px;border-radius:50%;background:#fffaf0;box-shadow:0 3px 10px #2a102080;animation:fin 1.8s ease-in-out infinite}@keyframes fin{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}
 .pop.tip{position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 138px);width:max-content;max-width:min(86vw,560px);white-space:pre-line;font-size:18px;background:#2a1020d0;border-radius:14px;padding:9px 18px;text-shadow:none}
-@media(max-width:760px){.pop.tip{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 176px);font-size:16px}}
+@media(max-width:760px){.pop.tip{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 244px);font-size:16px}}
 @media(max-width:760px) and (min-height:481px){.arr #tpad #cB{position:absolute;left:18px;bottom:84px}.arr.slim #spd{bottom:calc(env(safe-area-inset-bottom,0px) + 186px)}}
 .slim #say{justify-content:center}@media(max-width:760px){.slim #say{top:calc(env(safe-area-inset-top,0px) + 124px)}.slim #say p{max-width:90vw}}
 @media(max-height:480px){.co.slim #spd{right:auto;left:calc(max(18px,env(safe-area-inset-left,0px)) + 88px);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);text-align:left}.co.slim #spd b{font-size:42px}.co #fin{display:none}.co .pop.tip{top:calc(env(safe-area-inset-top,0px) + 12px);bottom:auto;max-width:300px;font-size:15px}.co.rd:not(.cine) #ctl{flex-direction:row;max-width:470px}.arr.slim #spd{left:calc(max(18px,env(safe-area-inset-left,0px)) + 248px)}.arr .pop.tip{bottom:calc(env(safe-area-inset-bottom,0px) + 98px)}.slim #say{top:calc(env(safe-area-inset-top,0px) + 62px)}}
@@ -129,9 +129,11 @@ button.b2{background:var(--paper);color:var(--ink)}
 #card:has(#lbs)>*{flex:none}@media(max-height:420px){#card:has(#lbs){gap:6px;padding:9px 14px}#card:has(#lbs) .emo small{display:none}#card:has(#lbs) .emo button,#lm button{min-height:34px;padding:3px 10px}#lg button{min-height:46px}.lb{min-height:32px;padding:3px 10px 3px 6px;font-size:15px}#card #ls{font-size:14px}}@media(orientation:landscape){#box:has(#lbs),#box:has(#rnew){left:auto;right:0;width:min(54vw,520px)}#box:has(#lbs) #card,#box:has(#rnew) #card{max-height:calc(100vh - 28px)}}
 .rd .nm{font-size:13px;padding:2px 9px;border-radius:9px;border-bottom-width:3px;box-shadow:0 2px 5px #0003}
 /* through your own eyes the hands, the bars and the mirrors are seen through the buttons; the finger still finds them where they were */.eye #tpad button{opacity:.5}.eye #pw .pb{opacity:.82}.eye #pw .ps{opacity:.55}.eye #tpad button:active,.eye #pw button:active,.eye #pw .ps.bt{opacity:1}
+/* one thing at a time: while it says how to ride, no other words */body:has(.pop.tip) .pop:not(.tip):not(.cnt){visibility:hidden}
 /* the rehearsal behind the loading screen shows nothing of the ride */.reh>:not(#cv):not(#pos):not(#ttl):not(#pan){visibility:hidden!important}.reh>* *{animation:none!important}
 .lk{width:100%;display:grid;gap:7px;margin-bottom:10px}.lk .tb,.lk .ln{display:flex;gap:5px;align-items:center;justify-content:center}.lk .tb button{flex:1 1 auto;min-height:36px;padding:4px 6px;font-size:14px;line-height:1.15;border-radius:10px}.lk .tb .x{background:var(--teal);color:#fff}.lk .cg{display:grid;grid-template-columns:repeat(6,38px);gap:8px;justify-content:center;padding:4px 0}.lk .sw{flex:none;width:38px;height:38px;min-height:0}.lk .ln span{font-weight:800;font-size:14px;min-width:38px}.lk .rd{flex:1;min-height:40px;padding:6px 8px}.lk .ex{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lk .ex button{min-height:38px;padding:5px 8px;font-size:15px}#card .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:none}#pan .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff}.gar #card>p{font-size:14px;line-height:1.35;margin-bottom:10px}/* upright phone: the garage is there to look at the Vespa, so the card keeps to what one chooses */@media(max-width:760px) and (orientation:portrait){.gar #card{padding:12px 14px}.gar #card>h2,.gar #card>p{display:none}.gar #card .nin{min-height:40px;font-size:16px;padding:5px 12px;margin-bottom:8px}.gar #card>.row:last-child button{min-height:46px;padding:8px 14px;font-size:16px}.gar .lk{margin-bottom:8px}}
 .lk .ln span{min-width:52px}
+/* sideways: the card on the right, the Vespa on the left */@media(orientation:landscape) and (max-height:520px){.gar #box{left:auto;right:0;width:min(50vw,430px)}.gar #card{max-height:calc(100vh - 20px);padding:9px 12px}.gar #card>h2,.gar #card>p{display:none}.gar #card .nin{min-height:36px;font-size:15px;padding:4px 12px;margin-bottom:6px}.gar .lk{gap:5px;margin-bottom:6px}.gar .lk .sw{width:33px;height:33px}.gar .lk .cg{grid-template-columns:repeat(6,33px);gap:6px;padding:2px 0}.gar #card>.row:last-child button{min-height:40px;padding:6px 12px;font-size:15px}}
 </style></head><body>
 <canvas id="cv" aria-label="3D tour of Rome"></canvas><div id="vig"></div>
 <div class="bar_ t"></div><div class="bar_ b"></div>
@@ -152,7 +154,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 <figure id="real" hidden><img alt=""><figcaption></figcaption></figure><div id="pano" hidden><img src="a/r_gar.webp" alt="Real photo of Rome from the Orange Garden"><button id="pnx" class="b2"></button></div><div id="fla"></div><div id="fade"></div>
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
-<script src="lib/three.min.js"></script>
+<script>performance.setResourceTimingBufferSize&&performance.setResourceTimingBufferSize(600)</script><script src="lib/three.min.js"></script>
 <script src="src/render/lean.js?v=1805110000"></script><script src="film.js?v=1805110000"></script>
 <script src="assets.js?v=1805110000"></script>
 <script src="core.js?v=1805110000"></script>
@@ -188,5 +190,11 @@ button.b2{background:var(--paper);color:var(--ink)}
 <script src="lib/mqtt.min.js"></script>
 <script src="net.js?v=1805110000"></script>
 <script src="game.js?v=1805110000"></script>
+<script>
+/* sw.js keeps the files for the next start. SW=0 takes it away again */
+{const SW=1,q=new URLSearchParams(location.search),sw=navigator.serviceWorker;if(sw&&(location.protocol=='https:'||q.has('sw'))){if(!SW||q.has('nosw'))sw.getRegistrations().then(l=>l.forEach(r=>r.active&&/\/sw\.js$/.test(r.active.scriptURL)&&r.unregister())).catch(()=>{});
+else addEventListener('load',()=>{const go=()=>{/* not while somebody rides */if(!document.getElementById('bar').hidden||document.body.classList.contains('rd'))return setTimeout(go,4000);sw.register('sw.js').then(()=>sw.ready).then(r=>{const v=(document.querySelector('script[src^="game.js"]').src.match(/v=(\d+)/)||[])[1];try{if(localStorage.getItem('rv_kept')==v)return;localStorage.setItem('rv_kept',v)}catch(e){}r.active.postMessage({rel:v,keep:[...new Set(performance.getEntriesByType('resource').map(e=>e.name))]})}).catch(()=>{})};setTimeout(go,5000)})}}
+</script>
+
 
 </body></html>
