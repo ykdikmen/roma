@@ -857,7 +857,8 @@ above before considering it done.
   working them out again. 64 rows; who has not been seen the longest gives up the row.
 - **Garage (`src/entities/Looks.js`).** `z=[seat, extras (bits), helmet, scarf]`, kept in `rv_look`, sent as presence `z2`
   (validated by `LOOKS.clean`). Extras use `M.paint`/`M.solid`/`M.leather`, the seat a uniform: no new drawing programs
-  (still 74 ever, again 0, both cameras). Players 2 and 3 on one screen have paint and rider only.
+  (still 74 ever, again 0, both cameras). Players 2 and 3 on one screen have paint and rider only. The top case (64, in the paint's colour) and the tall
+  windshield (128, `M.shield`, made when first worn) are those of the real tour Vespas; `VS` names extras that want the same place.
 - **`sw.js`** keeps the files on the phone. The page always comes from the network; `?v=`/`?u=` files are never asked for
   again; files without a number are asked for once more with every new `?v=`. **So a file that changes still needs its number
   bumped.** `SW=0` in `index.html` removes it everywhere. It does not run on localhost unless the address has `?sw`.

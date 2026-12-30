@@ -5,13 +5,21 @@ const LOOKS=(()=>{const
  ST=['#8a5030','#1c1a19','#e4d4b0','#6b1a1e'],/* the first seat and helmet and scarf are the ones of always */
  HC=[['#fbf6ea','#d8342c'],['#fbf6ea','#2a8f96'],['#23406e','#f4f1e8'],['#c4161c','#fbf6ea'],['#26262c','#e8a520'],['#9fd6b8','#fbf6ea']],
  SC=['#d8342c','#2f9a58','#2a6fb0','#f4b62e','#f2efe6','#5b3a7a'],
- EX=[[1,'Fly screen','Rüzgar siperi'],[2,'Front rack','Ön bagaj'],[4,'Leather case','Deri çanta'],[8,'Flower basket','Çiçek sepeti'],[16,'Crash bars','Koruma demiri'],[32,'Tricolore','İtalyan flaması']],
- MAX=[3,63,5,5],P={},G={},
+ EX=[[1,'Fly screen','Rüzgar siperi'],[2,'Front rack','Ön bagaj'],[4,'Leather case','Deri çanta'],[8,'Flower basket','Çiçek sepeti'],[16,'Crash bars','Koruma demiri'],[32,'Tricolore','İtalyan flaması'],[64,'Top case','Arka çanta'],[128,'Windshield','Uzun ön cam']],
+ /* two that want the same place */VS={1:128,128:1,4:64,64:4},
+ MAX=[3,255,5,5],P={},G={},
  clean=a=>MAX.map((m,i)=>{const v=Array.isArray(a)?a[i]:0;return Number.isInteger(v)&&v>=0&&v<=m?v:0});
  let saved={};try{saved=JSON.parse(localStorage.getItem('rv_look'))||{}}catch(e){}let z=clean(saved.z),tab=0;
 
  const CR='#7f868e';
  const make={
+  /* the two that the Vespas of the real tours wear: a case in the colour of the body, and a tall clear screen one looks through */
+  64(B,q){B.tube('paint',[[-.11,.845,-.70],[-.11,.845,-.96],[.11,.845,-.96],[.11,.845,-.70]],.009,CR,24,5);for(const s of[-1,1])B.tube('paint',[[s*.10,.845,-.84],[s*.09,.70,-.78]],.008,CR,2,5);
+   const g=new THREE.SphereGeometry(1,20,12),P=g.attributes.position,r=v=>Math.sign(v)*Math.abs(v)**.5;for(let i=0;i<P.count;i++)P.setXYZ(i,r(P.getX(i))*.168,r(P.getY(i))*.135,r(P.getZ(i))*.165);g.computeVertexNormals();B.add('paint',g,new THREE.Matrix4().makeTranslation(0,.99,-.87),q,[1,1]);
+   B.bx('solid',0,.972,-.87,.336,.012,.33,'#1b1c1f');B.bx('solid',0,.972,-1.034,.07,.045,.012,'#1b1c1f');for(const s of[-1,1])B.bx('solid',s*.105,.935,-1.026,.07,.03,.016,'#a3141a')},
+  128(B){const p=[],n=[],ix=[],U=12,W=9,w=v=>.235*Math.sqrt(1-Math.max(0,(v-.55)/.45)**2*.72),at=(u,v)=>[u*w(v),1.10+.50*v-.02*u*u*v,.425-.17*v-.075*u*u],E=[];for(let j=0;j<=W;j++)for(let i=0;i<=U;i++){const u=i/U*2-1;p.push(...at(u,j/W));const l=Math.hypot(u*.55,.32,1);n.push(u*.55/l,.32/l,1/l);if(j<W&&i<U){const a=j*(U+1)+i;ix.push(a,a+1,a+U+2,a,a+U+2,a+U+1)}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setIndex(ix);B.add('shield',g,null,'#dbe8ee',[1,1]);
+   for(let j=0;j<=8;j++)E.push(at(-1,j/8));for(let i=1;i<8;i++)E.push(at(i/4-1,1));for(let j=8;j>=0;j--)E.push(at(1,j/8));B.tube('paint',E,.0045,CR,40,4);for(const s of[-1,1])B.tube('paint',[[s*.15,1.20,.365],[s*.10,1.09,.33]],.006,CR,2,5)},
   /* a little screen over the headlamp, low: the road is seen over it */
   1(B){B.tube('paint',[[-.105,1.135,.40],[-.10,1.205,.385],[-.06,1.25,.368],[0,1.262,.362],[.06,1.25,.368],[.10,1.205,.385],[.105,1.135,.40]],.008,CR,20,6);B.bx('solid',0,1.172,.402,.18,.05,.006,'#26323c',0,-.22)},
   2(B){B.tube('paint',[[-.12,.815,.57],[-.14,.815,.73],[-.10,.815,.775],[.10,.815,.775],[.14,.815,.73],[.12,.815,.57],[-.12,.815,.57]],.009,CR,36,5);for(const x of[-.06,0,.06])B.tube('paint',[[x,.815,.572],[x,.815,.773]],.006,CR,2,5);
@@ -29,8 +37,8 @@ const LOOKS=(()=>{const
     g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute([s,0,0,s,0,0,s,0,0,s,0,0],3));g.setIndex(s>0?[0,1,2,0,2,3]:[0,2,1,0,3,2]);B.add('solid',g,null,c,[1,1])}})}};
 
  /* one shape per material for each combination that is worn, built once */
- const extras=bits=>{if(!G[bits]){const B=new Bld();for(const[k]of EX)if(bits&k)make[k](B);G[bits]=Object.values(B.m).map(a=>[B.geo('|'+a.mat),a.mat])}
-  const L=G[bits].map(([g,m])=>{const o=new THREE.Mesh(g,M[m]);o.castShadow=o.receiveShadow=true;return o});LEAN.go(L);return L};
+ const extras=(bits,q)=>{if(bits&128&&!M.shield)M.shield=film({transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false},{gloss:1.6});const id=bits+(bits&64?q:'');if(!G[id]){const B=new Bld();for(const[k]of EX)if(bits&k)make[k](B,q);G[id]=Object.values(B.m).map(a=>[B.geo('|'+a.mat),a.mat])}
+  const L=G[id].map(([g,m])=>{const o=new THREE.Mesh(g,M[m]);o.castShadow=o.receiveShadow=m!='shield';return o});LEAN.go(L);return L};
  const seat=(q,i)=>{const k=q+i;if(!P[k]){const c=C(ST[i]);P[k]=uber(C(q),{uni:{sTc:{value:new THREE.Vector4(c.r,c.g,c.b,1)}}})}return P[k]};
 
  /* the card in the garage; own: whose extras these are (player 1 only) */
@@ -43,9 +51,9 @@ const LOOKS=(()=>{const
    (tab==0?paint()+row(L('Seat','Sele'),'s',0,ST,c=>c):tab==1?'<div class="ex">'+EX.map(([k,e,t])=>b('a',k,!!(z[1]&k),'b2',L(e,t))).join('')+'</div>':riders()+row(L('Helmet','Kask'),'h',2,HC,([c,s])=>`linear-gradient(90deg,${c} 40%,${s} 40% 60%,${c} 60%)`)+row(L('Scarf','Atkı'),'f',3,SC,c=>c))+'</div>'};
 
  /* a press on one of the buttons above (its data-k, data-v): what has to be made anew: v the Vespa, r the rider, c a new paint */
- const tap=({k,v},col,cols)=>{v=+v;if(k=='tab'){tab=v;return{}}if(k=='s'){z[0]=v;return{v:1}}if(k=='a'){z[1]^=v;return{v:1}}if(k=='h'){z[2]=v;return{r:1}}if(k=='f'){z[3]=v;return{r:1}}
-  const n=m=>Math.floor(Math.random()*m),o=cols.filter(c=>c!=col);let a=0;for(let i=1+n(3);i>0;i--)a|=1<<n(6);z=[n(4),a,n(6),n(6)];return{v:1,r:1,c:o[n(o.length)]}};
+ const tap=({k,v},col,cols)=>{v=+v;if(k=='tab'){tab=v;return{}}if(k=='s'){z[0]=v;return{v:1}}if(k=='a'){z[1]^=v;if(z[1]&v)z[1]&=~VS[v];return{v:1}}if(k=='h'){z[2]=v;return{r:1}}if(k=='f'){z[3]=v;return{r:1}}
+  const n=m=>Math.floor(Math.random()*m),o=cols.filter(c=>c!=col);let a=0;for(let i=1+n(3);i>0;i--){const v=1<<n(8);a=a&~VS[v]|v}z=[n(4),a,n(6),n(6)];return{v:1,r:1,c:o[n(o.length)]}};
 
  return{saved,ui,tap,clean,get z(){return z},kit:(a=z)=>[HC[a[2]],SC[a[3]]],
-  dress(body,main,q,a){if(a[0])main.material=seat(q,a[0]);if(a[1])body.add(...extras(a[1]))},
+  dress(body,main,q,a){if(a[0])main.material=seat(q,a[0]);if(a[1])body.add(...extras(a[1],q))},
   save(c,w){try{localStorage.setItem('rv_look',JSON.stringify({c,w,z}))}catch(e){}}}})();
