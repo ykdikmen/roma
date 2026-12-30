@@ -620,7 +620,7 @@ above before considering it done.
   `a/pvs.json` says for every ten metres of the route which standing pieces can be
   seen; `PVS.tick()` hides the rest while `ahead()` holds (riding, looking ahead).
   **After changing buildings, scenery, the route or the cameras run
-  `node tools/pvs/bake.js 2`** (about 8 minutes) and bump `?u=` in `PVS.load()`:
+  `node tools/pvs/bake.js 2`** (about 8 minutes; without Node: `perl tools/pvs/page.pl`, an ordinary browser does the work) and bump `?u=` in `PVS.load()`:
   a moved piece keeps its key only if name and rounded centre stay. `k` is the view
   ahead, `b` the one in the mirrors (`PVS.back()`; `ONLY=b` bakes it alone). Unknown pieces
   are always drawn, `window.__nopvs=1` switches it off. `DET` (.62 on phones) scales
@@ -864,3 +864,12 @@ above before considering it done.
   bumped.** `SW=0` in `index.html` removes it everywhere. It does not run on localhost unless the address has `?sw`.
 - **`vs`** (how fast the screen is) is corrected during the ride when pictures come quicker than first measured; bans of a
   sharpness from before v50000 are forgotten once (`rv_qv`).
+
+## Since v51200 (streets after the owner's own videos)
+
+The owner filmed the whole real tour in December 2026. The videos show guests' faces: reference only, never in the game or here.
+- **No rows of parked cars.** The videos show them everywhere, but the owner does not want them: "only more crowded and ugly".
+- **Plane trees (`treeGeos()`)**: pale patched trunk (vertex colours above 1, the bark picture is dark), low fork, long arms,
+  a thin green and gold crown without a hull near by. Lighter than before. A row of them stands along the Lungotevere (end of `trastevere()`).
+- **`muro(B,L,h,[c1,c2])`** draws a long blind garden wall along a line of points, following the slope, with weather stains in
+  its vertex colours and tiles on top. The ochre one stands on the left where the lane becomes Via Garibaldi (`TR1+10` to `TR1+64`).
