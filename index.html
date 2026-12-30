@@ -127,6 +127,8 @@ button.b2{background:var(--paper);color:var(--ink)}
 /* a phone held sideways: the big buttons in one row, cards on the right half beside the riders */
 @media(orientation:landscape) and (max-height:520px){#ttl{padding-top:14px;padding-bottom:14px}#ttl #menu{width:100%;grid-template-columns:repeat(12,1fr)}#ttl #menu button:nth-child(-n+3){grid-column:span 4;font-size:19px;min-height:52px}#ttl #menu button:nth-child(n+4){grid-column:span 3;font-size:15px}#ttl .ft{margin-top:8px}}
 #card:has(#lbs)>*{flex:none}@media(max-height:420px){#card:has(#lbs){gap:6px;padding:9px 14px}#card:has(#lbs) .emo small{display:none}#card:has(#lbs) .emo button,#lm button{min-height:34px;padding:3px 10px}#lg button{min-height:46px}.lb{min-height:32px;padding:3px 10px 3px 6px;font-size:15px}#card #ls{font-size:14px}}@media(orientation:landscape){#box:has(#lbs),#box:has(#rnew){left:auto;right:0;width:min(54vw,520px)}#box:has(#lbs) #card,#box:has(#rnew) #card{max-height:calc(100vh - 28px)}}
+.rd .nm{font-size:13px;padding:2px 9px;border-radius:9px;border-bottom-width:3px;box-shadow:0 2px 5px #0003}
+/* through your own eyes the hands, the bars and the mirrors are seen through the buttons; the finger still finds them where they were */.eye #tpad button{opacity:.5}.eye #pw .pb{opacity:.82}.eye #pw .ps{opacity:.55}.eye #tpad button:active,.eye #pw button:active,.eye #pw .ps.bt{opacity:1}
 /* the rehearsal behind the loading screen shows nothing of the ride */.reh>:not(#cv):not(#pos):not(#ttl):not(#pan){visibility:hidden!important}.reh>* *{animation:none!important}
 </style></head><body>
 <canvas id="cv" aria-label="3D tour of Rome"></canvas><div id="vig"></div>
