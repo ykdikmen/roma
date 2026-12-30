@@ -127,6 +127,7 @@ button.b2{background:var(--paper);color:var(--ink)}
 /* a phone held sideways: the big buttons in one row, cards on the right half beside the riders */
 @media(orientation:landscape) and (max-height:520px){#ttl{padding-top:14px;padding-bottom:14px}#ttl #menu{width:100%;grid-template-columns:repeat(12,1fr)}#ttl #menu button:nth-child(-n+3){grid-column:span 4;font-size:19px;min-height:52px}#ttl #menu button:nth-child(n+4){grid-column:span 3;font-size:15px}#ttl .ft{margin-top:8px}}
 #card:has(#lbs)>*{flex:none}@media(max-height:420px){#card:has(#lbs){gap:6px;padding:9px 14px}#card:has(#lbs) .emo small{display:none}#card:has(#lbs) .emo button,#lm button{min-height:34px;padding:3px 10px}#lg button{min-height:46px}.lb{min-height:32px;padding:3px 10px 3px 6px;font-size:15px}#card #ls{font-size:14px}}@media(orientation:landscape){#box:has(#lbs),#box:has(#rnew){left:auto;right:0;width:min(54vw,520px)}#box:has(#lbs) #card,#box:has(#rnew) #card{max-height:calc(100vh - 28px)}}
+/* the rehearsal behind the loading screen shows nothing of the ride */.reh>:not(#cv):not(#pos):not(#ttl):not(#pan){visibility:hidden!important}.reh>* *{animation:none!important}
 </style></head><body>
 <canvas id="cv" aria-label="3D tour of Rome"></canvas><div id="vig"></div>
 <div class="bar_ t"></div><div class="bar_ b"></div>
@@ -148,39 +149,39 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
 <script src="lib/three.min.js"></script>
-<script src="src/render/lean.js?v=1805100000"></script><script src="film.js?v=1805100000"></script>
-<script src="assets.js?v=1805100000"></script>
-<script src="core.js?v=1805100000"></script>
-<script src="src/core/AssetLoader.js?v=1805100000"></script>
-<script src="src/environment/road.js?v=1805100000"></script>
-<script src="src/render/sky.js?v=1805100000"></script>
-<script src="world.js?v=1805100000"></script>
-<script src="src/environment/real.js?v=1805100000"></script>
-<script src="src/environment/RealCity.js?v=1805100000"></script>
-<script src="src/environment/EnvironmentSpawner.js?v=1805100000"></script>
-<script src="detail.js?v=1805100000"></script>
-<script src="src/environment/Roma.js?v=1805100000"></script>
-<script src="people.js?v=1805100000"></script>
-<script src="actors.js?v=1805100000"></script>
-<script src="src/entities/BikePhysics.js?v=1805100000"></script>
-<script src="src/entities/Scarf.js?v=1805100000"></script>
-<script src="src/entities/Traffic.js?v=1805100000"></script>
-<script src="src/render/shade.js?v=1805100000"></script>
-<script src="src/render/mirror.js?v=1805100000"></script><script src="src/render/warm.js?v=1805100000"></script>
-<script src="src/effects/particles.js?v=1805100000"></script>
-<script src="src/effects/contact.js?v=1805100000"></script>
-<script src="src/effects/glow.js?v=1805100000"></script>
-<script src="src/effects/PostProcessing.js?v=1805100000"></script>
-<script src="src/audio/melody.js?v=1805100000"></script>
-<script src="src/audio/Engine.js?v=1805100000"></script>
-<script src="src/audio/Voice.js?v=1805100000"></script>
-<script src="src/audio/Cries.js?v=1805100000"></script>
-<script src="src/physics/bodies.js?v=1805100000"></script>
-<script src="src/environment/street.js?v=1805100000"></script>
-<script src="src/ui/Powers.js?v=1805100000"></script>
-<script src="src/multiplayer/Social.js?v=1805100000"></script>
+<script src="src/render/lean.js?v=1805110000"></script><script src="film.js?v=1805110000"></script>
+<script src="assets.js?v=1805110000"></script>
+<script src="core.js?v=1805110000"></script>
+<script src="src/core/AssetLoader.js?v=1805110000"></script>
+<script src="src/environment/road.js?v=1805110000"></script>
+<script src="src/render/sky.js?v=1805110000"></script>
+<script src="world.js?v=1805110000"></script>
+<script src="src/environment/real.js?v=1805110000"></script>
+<script src="src/environment/RealCity.js?v=1805110000"></script>
+<script src="src/environment/EnvironmentSpawner.js?v=1805110000"></script>
+<script src="detail.js?v=1805110000"></script>
+<script src="src/environment/Roma.js?v=1805110000"></script>
+<script src="people.js?v=1805110000"></script>
+<script src="actors.js?v=1805110000"></script>
+<script src="src/entities/BikePhysics.js?v=1805110000"></script>
+<script src="src/entities/Scarf.js?v=1805110000"></script>
+<script src="src/entities/Traffic.js?v=1805110000"></script>
+<script src="src/render/shade.js?v=1805110000"></script>
+<script src="src/render/mirror.js?v=1805110000"></script><script src="src/render/warm.js?v=1805110000"></script>
+<script src="src/effects/particles.js?v=1805110000"></script>
+<script src="src/effects/contact.js?v=1805110000"></script>
+<script src="src/effects/glow.js?v=1805110000"></script>
+<script src="src/effects/PostProcessing.js?v=1805110000"></script>
+<script src="src/audio/melody.js?v=1805110000"></script>
+<script src="src/audio/Engine.js?v=1805110000"></script>
+<script src="src/audio/Voice.js?v=1805110000"></script>
+<script src="src/audio/Cries.js?v=1805110000"></script>
+<script src="src/physics/bodies.js?v=1805110000"></script>
+<script src="src/environment/street.js?v=1805110000"></script>
+<script src="src/ui/Powers.js?v=1805110000"></script>
+<script src="src/multiplayer/Social.js?v=1805110000"></script>
 <script src="lib/mqtt.min.js"></script>
-<script src="net.js?v=1805100000"></script>
-<script src="game.js?v=1805100000"></script>
+<script src="net.js?v=1805110000"></script>
+<script src="game.js?v=1805110000"></script>
 
 </body></html>
