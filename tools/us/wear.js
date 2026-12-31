@@ -1,7 +1,7 @@
 /* hats and glasses for the hidden riders. m: {Q: triangles of the head, C: centre of the skull, e: [x,y] of an eye, w: half width at the temples, hair(a,e): how thick the hair stands there} */
 USK.wear=(k,m)=>{const{mix,clamp,ss,noi,hx}=USK,X=k.x,hw=k.bones({Head:1}),PI=Math.PI;
 /* tiles of 128 in the lower right corner of the picture, below the plain colours */
-const tile=(i,fn)=>{const x0=1536+(i%4)*128,y0=1152+(i>>2)*128,I=X.createImageData(128,128);for(let y=0;y<128;y++)for(let x=0;x<128;x++){const c=fn(x,y);I.data.set([c[0],c[1],c[2],c[3]??255],(y*128+x)*4)}X.putImageData(I,x0,y0);return(u,v)=>[x0+4+clamp(u)*120,y0+4+clamp(v)*120]};
+const tile=(i,fn)=>{const x0=1536+(i%4)*128,y0=1152+(i>>2)*128;k.tile(x0,y0,128,128,fn);return(u,v)=>[x0+4+clamp(u)*120,y0+4+clamp(v)*120]};
 const memo=new Map(),skull=(a,e)=>{const q=a.toFixed(3)+','+e.toFixed(3);let r=memo.get(q);if(r==null){r=k.castf(m.Q,m.C,[Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)])+(m.l||0);memo.set(q,r)}return r},dir=(a,e,r,c=m.C)=>[c[0]+Math.sin(a)*Math.cos(e)*r,c[1]+Math.sin(e)*r,c[2]+Math.cos(a)*Math.cos(e)*r];
 /* a crown: rim at elevation rim(a), h(a,v): how far off the skull; v 0 rim .. 1 top */
 const crown=(g,rim,h,t,o={})=>k.grid(g,32,o.V||12,(u,v)=>{const a=u*2*PI,e=mix(rim(a),PI/2-.001,v);let p=dir(a,e,skull(a,e)+h(a,v));if(o.f)p=o.f(p,a,v);return{p,t:t(u,v),b:hw}},{ring:1,flip:1,lod:[[1,1],[2,2],[4,4]]});

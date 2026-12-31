@@ -99,6 +99,7 @@ actors.js            cars (makeCar/binst/instM), near-camera instancing upgrade,
 src/entities/BikePhysics.js  springs you see: lean, brake dive and road bumps of every Vespa, rocking of cars — see below
 src/entities/Scarf.js        the riders' scarves: real cloth (see "Scarves" below)
 src/entities/Us.js           the two hidden riders (names "Kerem" and "Ipo"): files a/us/, clothes, hats, glasses, hair — see "Since v51300"
+src/entities/Own.js          what only those two have: black Roma Vespa, pink Vespa, their helmets, lettering, plates (see "Since v51400")
 tools/us/                   the workshop in which those two were made; runs in the browser console, writes a/us/
 src/entities/Traffic.js     Carabinieri patrols (livery shader, lamps, siren, chase), the city bus and the Ape (public/models/*.glb) — see below
 src/multiplayer/Social.js   drawing for playing together: live standings, name tags, map dots, reactions, gelato-on-screen, podium, souvenir — see below
@@ -892,3 +893,17 @@ from one, belongs in this repository**. Everything is modelled and painted by `t
 - **Choices** (`rv_us` on the phone, `uz` to friends) come from `US.ui()` in the garage; older versions see an ordinary rider.
 - **To change one:** in the console of the running game load `tools/us/` kit, wear, view, ker, ipo, bake, then `USB.bake(USK.ipo(0),'ipo0')`,
   on a computer-wide window (a phone lets the large pictures go). Raise `V` in `Us.js` afterwards.
+
+## Since v51400 (finer Kerem and İpek, their own Vespas, garage camera)
+
+- **Finer figures.** `ker0`, `ker4` (Roma shirt), `ipo0` and `ipo4` (pink dress) are built on the full Rocketbox shapes, drawn at 4096, kept at 3072 wide
+  and have a relief of their own (`<name>n.webp`, listed in `NRM` in `Us.js`). The other six outfits are still the old, plainer ones: `ker.js` fit 1 has
+  not been brought to the new kit (`k.tile`), the rest not been looked at. Phones shrink the pictures while loading. The originals of the
+  bodies (`tools/us/kit.js` reads them from `/__rb/`) are not in the repository.
+- **`Own.js`**: the paints `roma` and `rosa` can be looked up in `VCOL` through its prototype but are in no list, so nobody else is offered them; another
+  name takes them away again (`secret()`, `LOOKS.plain()`). Stripes and hearts are worked out in one shader for both Vespas and both helmets (78 programs
+  ever, again 0). **No club crest, no brand**, although the owner asked for the real ones: the files are public and the game advertises a business.
+  Each number plate carries the name of the other one.
+- **Garage camera (`look_()`, `GF`, `foc()` in `game.js`).** It goes to what is being chosen and centres it in the space the card leaves free (measured every
+  12 pictures). Pinch or wheel comes closer. In the garage, and only there, the picture is as sharp as the screen, twice at most (`gsz`, `size()`).
+- **One's own eyes**: `shapes()` leaves out neck and collar, and asks only for groups an outfit has (Kerem has no fur: v51300 stopped with an error there).

@@ -1,13 +1,14 @@
 /* the scarf of a rider: wound round the neck, two loose ends of real cloth. Each end is a net of points (two edges) that keep their
    distances, fall, are held back by the air and rest on the rider's back. Worked out in world metres, drawn in the rider's own space.
    SCARF.make(colour) -> mesh to hang on a rider's group; SCARF.tick(mesh, person, seconds, speed) once per picture. */
-const SCARF=(()=>{const N=8,SEG=.052,HW=.043,RA=16,RB=6,X=new THREE.Vector3(),Z=new THREE.Vector3(),U=new THREE.Vector3(),A=new THREE.Vector3(),B=new THREE.Vector3(),D=new THREE.Vector3(),I=new THREE.Matrix4();let map;
+const SCARF=(()=>{const N=8,SEG=.052,HW=.043,RA=16,RB=6,X=new THREE.Vector3(),Z=new THREE.Vector3(),U=new THREE.Vector3(),A=new THREE.Vector3(),B=new THREE.Vector3(),D=new THREE.Vector3(),I=new THREE.Matrix4();let map;const duo={};
  /* knitted wool: ribs along, stitches across, two pale bars and a fringe */
  const wool=()=>map||(map=cnv(128,512,x=>{x.clearRect(0,0,128,512);x.fillStyle='#e9e9e9';x.fillRect(0,0,128,470);x.fillStyle='#fffdf6';x.globalAlpha=1;for(let i=0;i<13;i++)x.fillRect(2+i*10,462,5,rr(34,48));
   for(let y=0;y<470;y+=6)for(let i=0;i<16;i++){const k=(i+y/6)%2;x.fillStyle=`rgba(0,0,0,${k?.16:.05})`;x.fillRect(i*8,y,3,5);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(i*8+4,y+1,3,3)}}));
  /* one shape for all scarves, which never changes: a phone chokes on shapes that are handed over anew for every picture. Only the 36 points of the net go to the graphics chip, as numbers; the cloth between them is made there. Points of the ends: x 0-2 across, y row, z 99 */
  const VP='uniform vec3 cn[36];uniform vec3 cq;\n',VB_=`{vec3 o_=normal;if(position.z>50.){int r=int(position.y+.5),b=r/9*9,p=max(r-1,b)*2,n=min(r+1,b+8)*2;vec3 l=cn[r*2],m=cn[r*2+1],w=m-l,u=normalize(w+vec3(1e-6,0.,0.)),v=normalize(cross(cn[n]+cn[n+1]-cn[p]-cn[p+1],w)+vec3(0.,0.,1e-7));transformed=position.x<.5?l:position.x>1.5?m:(l+m)*.5+v*.013;o_=v+u*.45*(position.x-1.);}else transformed=position+cq;vNormal=normalize(normalMatrix*o_);}`;
- const mat=c=>film({map:wool(),color:C(c),side:THREE.DoubleSide,alphaTest:.45},{wrap:.45,rim:.25,vp:VP,vb:VB_,uni:{cn:{value:new Float32Array(108)},cq:{value:new THREE.Vector3()}}});let GEO;
+ /* two colours: bars across, the same knit over them */const bars=([a,b])=>duo[a+b]||(duo[a+b]=cnv(128,512,x=>{x.drawImage(wool().image,0,0);x.globalCompositeOperation='source-atop';x.globalAlpha=.86;for(let i=0;i<8;i++){x.fillStyle=i%2?b:a;x.fillRect(0,i*64,128,64)}}));
+ const mat=c=>film({map:Array.isArray(c)?bars(c):wool(),color:C(Array.isArray(c)?'#fff':c),side:THREE.DoubleSide,alphaTest:.45},{wrap:.45,rim:.25,vp:VP,vb:VB_,uni:{cn:{value:new Float32Array(108)},cq:{value:new THREE.Vector3()}}});let GEO;
  const ix=[],uv=[],col=[];/* ring, then two ends of N+1 rows with three points */
  for(let i=0;i<=RA;i++)for(let j=0;j<=RB;j++){uv.push(j/RB,.25+i/RA*.5);const k=.72+.28*Math.sin(j/RB*6.28);col.push(k,k,k);if(i<RA&&j<RB){const a=i*(RB+1)+j,b=a+RB+1;ix.push(a,b,a+1,b,b+1,a+1)}}
  const R0=(RA+1)*(RB+1);for(let e=0;e<2;e++)for(let i=0;i<=N;i++)for(let j=0;j<3;j++){uv.push(j/2,1-(.14+.86*i/N));const w=i>N*.62&&i<N*.9?1.0:.86;col.push(w,w,w);if(i<N&&j<2){const a=R0+e*(N+1)*3+i*3+j;ix.push(a,a+3,a+1,a+3,a+4,a+1)}}

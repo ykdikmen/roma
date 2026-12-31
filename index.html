@@ -131,9 +131,9 @@ button.b2{background:var(--paper);color:var(--ink)}
 /* through your own eyes the hands, the bars and the mirrors are seen through the buttons; the finger still finds them where they were */.eye #tpad button{opacity:.5}.eye #pw .pb{opacity:.82}.eye #pw .ps{opacity:.55}.eye #tpad button:active,.eye #pw button:active,.eye #pw .ps.bt{opacity:1}
 /* one thing at a time: while it says how to ride, no other words */body:has(.pop.tip) .pop:not(.tip):not(.cnt){visibility:hidden}
 /* the rehearsal behind the loading screen shows nothing of the ride */.reh>:not(#cv):not(#pos):not(#ttl):not(#pan){visibility:hidden!important}.reh>* *{animation:none!important}
-.lk{width:100%;display:grid;gap:7px;margin-bottom:10px}.lk .tb,.lk .ln{display:flex;gap:5px;align-items:center;justify-content:center}.lk .tb button{flex:1 1 auto;min-height:36px;padding:4px 6px;font-size:14px;line-height:1.15;border-radius:10px}.lk .tb .x{background:var(--teal);color:#fff}.lk .cg{display:grid;grid-template-columns:repeat(6,38px);gap:8px;justify-content:center;padding:4px 0}.lk .sw{flex:none;width:38px;height:38px;min-height:0}.lk .ln span{font-weight:800;font-size:14px;min-width:38px}.lk .us b{flex:1;text-align:center;font-size:15px}.lk .ar{flex:none;width:44px;min-height:38px;padding:0;font-size:22px;line-height:1}.lk .rd{flex:1;min-height:40px;padding:6px 8px}.lk .ex{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lk .ex button{min-height:38px;padding:5px 8px;font-size:15px}#card .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:none}#pan .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff}.gar #card>p{font-size:14px;line-height:1.35;margin-bottom:10px}/* upright phone: the garage is there to look at the Vespa, so the card keeps to what one chooses */@media(max-width:760px) and (orientation:portrait){.gar #card{padding:12px 14px}.gar #card>h2,.gar #card>p{display:none}.gar #card .nin{min-height:40px;font-size:16px;padding:5px 12px;margin-bottom:8px}.gar #card>.row:last-child button{min-height:46px;padding:8px 14px;font-size:16px}.gar .lk{margin-bottom:8px}}
+.lk{width:100%;display:grid;gap:7px;margin-bottom:10px}.lk .tb,.lk .ln{display:flex;gap:5px;align-items:center;justify-content:center}.lk .tb button{flex:1 1 auto;min-height:36px;padding:4px 6px;font-size:14px;line-height:1.15;border-radius:10px}.lk .tb .x{background:var(--teal);color:#fff}.lk .cg{display:grid;grid-template-columns:repeat(6,38px);gap:8px;justify-content:center;padding:4px 0}.lk .sw{flex:none;width:38px;height:38px;min-height:0}.lk .ln span{font-weight:800;font-size:14px;min-width:38px}.lk .us b{flex:1;text-align:center;font-size:15px}.lk .ar{flex:none;width:44px;min-height:38px;padding:0;font-size:22px;line-height:1}.hrt{position:fixed;z-index:9;pointer-events:none;font-style:normal;opacity:0;animation:hrt 1.9s ease-out forwards;text-shadow:0 1px 4px #0005}@keyframes hrt{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-22vh) rotate(14deg) scale(1.1)}}.lk .wr{flex-wrap:wrap}.lk .wr span{flex:0 0 100%;text-align:center}.lk .ow{width:auto!important;text-align:left;padding:0 14px;border-radius:12px;font-weight:800;color:#fff;text-shadow:0 1px 3px #0009}#card .lk .roma{background:linear-gradient(100deg,#131316 70%,#8e1220 70% 79%,#e39a1c 79% 88%,#131316 88%)!important}#card .lk .rosa{background:linear-gradient(100deg,#df2486 70%,#fbf4f4 70% 74%,#df2486 74% 84%,#fbf4f4 84% 88%,#df2486 88%)!important}.lk .ow[aria-pressed=true]{outline:3px solid var(--teal);outline-offset:1px}.lk .rd{flex:1;min-height:40px;padding:6px 8px}.lk .ex{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lk .ex button{min-height:38px;padding:5px 8px;font-size:15px}#card .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:none}#pan .lk .ex button[aria-pressed=true]{background:var(--teal);color:#fff}.gar #card>p{font-size:14px;line-height:1.35;margin-bottom:10px}/* upright phone: the garage is there to look at the Vespa, so the card keeps to what one chooses */@media(max-width:760px) and (orientation:portrait){.gar #card{padding:12px 14px}.gar #card>h2,.gar #card>p{display:none}.gar #card .nin{min-height:40px;font-size:16px;padding:5px 12px;margin-bottom:8px}.gar #card>.row:last-child button{min-height:46px;padding:8px 14px;font-size:16px}.gar .lk{margin-bottom:8px;gap:5px}/* what is being chosen needs the room more than the name does */.gar #card:has(.lk.t1,.lk.t2,.lk.t3) .nin{display:none}.gar .lk .ar{min-height:33px}.gar .lk .ow{height:33px}.gar .lk .ex button{min-height:34px}}
 .lk .ln span{min-width:52px}
-/* sideways: the card on the right, the Vespa on the left */@media(orientation:landscape) and (max-height:520px){.gar #box{left:auto;right:0;width:min(50vw,430px)}.gar #card{max-height:calc(100vh - 20px);padding:9px 12px}.gar #card>h2,.gar #card>p{display:none}.gar #card .nin{min-height:36px;font-size:15px;padding:4px 12px;margin-bottom:6px}.gar .lk{gap:5px;margin-bottom:6px}.gar .lk .sw{width:33px;height:33px}.gar .lk .cg{grid-template-columns:repeat(6,33px);gap:6px;padding:2px 0}.gar #card>.row:last-child button{min-height:40px;padding:6px 12px;font-size:15px}}
+/* sideways: the card on the right, the Vespa on the left */@media(orientation:landscape) and (max-height:520px){.gar #box{left:auto;right:0;width:min(50vw,430px)}.gar #card{max-height:calc(100vh - 20px);padding:9px 12px}.gar #card>h2,.gar #card>p{display:none}.gar #card .nin{min-height:36px;font-size:15px;padding:4px 12px;margin-bottom:6px}.gar .lk{gap:5px;margin-bottom:6px}.gar #card:has(.lk.t1,.lk.t2,.lk.t3) .nin{display:none}.gar .lk .ar{min-height:32px}.gar .lk .ex button{min-height:31px;font-size:14px;padding:3px 8px}.gar .lk .sw{width:33px;height:33px}.gar .lk .cg{grid-template-columns:repeat(6,33px);gap:6px;padding:2px 0}.gar #card>.row:last-child button{min-height:40px;padding:6px 12px;font-size:15px}}
 </style></head><body>
 <canvas id="cv" aria-label="3D tour of Rome"></canvas><div id="vig"></div>
 <div class="bar_ t"></div><div class="bar_ b"></div>
@@ -155,42 +155,43 @@ button.b2{background:var(--paper);color:var(--ink)}
 <div id="pan" hidden></div>
 <div id="alb" hidden><h2 id="ah"></h2><p id="ap"></p><div id="pics"></div><button id="again"></button><p id="cred"></p></div>
 <script>performance.setResourceTimingBufferSize&&performance.setResourceTimingBufferSize(600)</script><script src="lib/three.min.js"></script>
-<script src="src/render/lean.js?v=1805130000"></script><script src="film.js?v=1805130000"></script>
-<script src="assets.js?v=1805130000"></script>
-<script src="core.js?v=1805130000"></script>
-<script src="src/core/AssetLoader.js?v=1805130000"></script>
-<script src="src/environment/road.js?v=1805130000"></script>
-<script src="src/render/sky.js?v=1805130000"></script>
-<script src="world.js?v=1805130000"></script>
-<script src="src/environment/real.js?v=1805130000"></script>
-<script src="src/environment/RealCity.js?v=1805130000"></script>
-<script src="src/environment/EnvironmentSpawner.js?v=1805130000"></script>
-<script src="detail.js?v=1805130000"></script>
-<script src="src/environment/Roma.js?v=1805130000"></script>
-<script src="people.js?v=1805130000"></script>
-<script src="actors.js?v=1805130000"></script>
-<script src="src/entities/BikePhysics.js?v=1805130000"></script>
-<script src="src/entities/Scarf.js?v=1805130000"></script>
-<script src="src/entities/Looks.js?v=1805130000"></script>
-<script src="src/entities/Us.js?v=1805130000"></script>
-<script src="src/entities/Traffic.js?v=1805130000"></script>
-<script src="src/render/shade.js?v=1805130000"></script>
-<script src="src/render/mirror.js?v=1805130000"></script><script src="src/render/warm.js?v=1805130000"></script>
-<script src="src/effects/particles.js?v=1805130000"></script>
-<script src="src/effects/contact.js?v=1805130000"></script>
-<script src="src/effects/glow.js?v=1805130000"></script>
-<script src="src/effects/PostProcessing.js?v=1805130000"></script>
-<script src="src/audio/melody.js?v=1805130000"></script>
-<script src="src/audio/Engine.js?v=1805130000"></script>
-<script src="src/audio/Voice.js?v=1805130000"></script>
-<script src="src/audio/Cries.js?v=1805130000"></script>
-<script src="src/physics/bodies.js?v=1805130000"></script>
-<script src="src/environment/street.js?v=1805130000"></script>
-<script src="src/ui/Powers.js?v=1805130000"></script>
-<script src="src/multiplayer/Social.js?v=1805130000"></script>
+<script src="src/render/lean.js?v=1805140000"></script><script src="film.js?v=1805140000"></script>
+<script src="assets.js?v=1805140000"></script>
+<script src="core.js?v=1805140000"></script>
+<script src="src/core/AssetLoader.js?v=1805140000"></script>
+<script src="src/environment/road.js?v=1805140000"></script>
+<script src="src/render/sky.js?v=1805140000"></script>
+<script src="world.js?v=1805140000"></script>
+<script src="src/environment/real.js?v=1805140000"></script>
+<script src="src/environment/RealCity.js?v=1805140000"></script>
+<script src="src/environment/EnvironmentSpawner.js?v=1805140000"></script>
+<script src="detail.js?v=1805140000"></script>
+<script src="src/environment/Roma.js?v=1805140000"></script>
+<script src="people.js?v=1805140000"></script>
+<script src="actors.js?v=1805140000"></script>
+<script src="src/entities/BikePhysics.js?v=1805140000"></script>
+<script src="src/entities/Own.js?v=1805140000"></script>
+<script src="src/entities/Scarf.js?v=1805140000"></script>
+<script src="src/entities/Looks.js?v=1805140000"></script>
+<script src="src/entities/Us.js?v=1805140000"></script>
+<script src="src/entities/Traffic.js?v=1805140000"></script>
+<script src="src/render/shade.js?v=1805140000"></script>
+<script src="src/render/mirror.js?v=1805140000"></script><script src="src/render/warm.js?v=1805140000"></script>
+<script src="src/effects/particles.js?v=1805140000"></script>
+<script src="src/effects/contact.js?v=1805140000"></script>
+<script src="src/effects/glow.js?v=1805140000"></script>
+<script src="src/effects/PostProcessing.js?v=1805140000"></script>
+<script src="src/audio/melody.js?v=1805140000"></script>
+<script src="src/audio/Engine.js?v=1805140000"></script>
+<script src="src/audio/Voice.js?v=1805140000"></script>
+<script src="src/audio/Cries.js?v=1805140000"></script>
+<script src="src/physics/bodies.js?v=1805140000"></script>
+<script src="src/environment/street.js?v=1805140000"></script>
+<script src="src/ui/Powers.js?v=1805140000"></script>
+<script src="src/multiplayer/Social.js?v=1805140000"></script>
 <script src="lib/mqtt.min.js"></script>
-<script src="net.js?v=1805130000"></script>
-<script src="game.js?v=1805130000"></script>
+<script src="net.js?v=1805140000"></script>
+<script src="game.js?v=1805140000"></script>
 <script>
 /* sw.js keeps the files for the next start. SW=0 takes it away again */
 {const SW=1,q=new URLSearchParams(location.search),sw=navigator.serviceWorker;if(sw&&(location.protocol=='https:'||q.has('sw'))){if(!SW||q.has('nosw'))sw.getRegistrations().then(l=>l.forEach(r=>r.active&&/\/sw\.js$/.test(r.active.scriptURL)&&r.unregister())).catch(()=>{});

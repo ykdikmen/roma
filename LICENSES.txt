@@ -44,3 +44,5 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Lettering of the street signs and the finish banner (a/words.webp, a/banner.webp): drawn with the fonts Cinzel (The Cinzel Project Authors) and Barlow Condensed (The Barlow Project Authors), SIL Open Font License 1.1. The fonts themselves are not part of this repository.
+
+Even-edged heart shape in src/entities/Own.js: distance function by Inigo Quilez, MIT License. Copyright (c) 2021 Inigo Quilez. The permission notice printed above under "Microsoft Rocketbox" applies in the same words.
