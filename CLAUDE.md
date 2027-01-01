@@ -649,8 +649,9 @@ above before considering it done.
   runs per frame (reading those made up half of the game's step).
   In the report `m` after a stutter means the game's own thread stood still too;
   without it the graphics chip was busy. Settings also hold a **smoothness test**
-  (`tsGo()`, `TS`): four streets, each twice in a row, through the camera in use.
-  It showed what the freezes were: the same street stopped the phone twelve times on
+  (`tsGo()`, `TS`): since v51510 the same street with and without one thing (new light, shadows, half sharpness), turn and turn
+  about, then what one picture costs the graphics chip (`tsMs()`: as it is / no light / no shadows / half sharpness). `tune()` rests meanwhile.
+  The older form (four streets, each twice) showed what the freezes were: the same street stopped the phone twelve times on
   the first pass and never again on the next nine: see "Few programs" for why. `WARM.all()` draws indexed shapes
   whole. `+n` in the report is how many pieces had just come into sight. The
   last line of the report says where the quality changed (`FR.k`); during a ride `DET`
@@ -923,3 +924,7 @@ from one, belongs in this repository**. Everything is modelled and painted by `t
   Points must lie above the road: in Trastevere the road is 22 cm higher than the terrain, and points below it made dark patches.
 - **Golden hour and sunset (`HOUR` in `sky.js`).** From the Aventine on the sun is gold and strong, the shade stays shade (that contrast is what makes it glow).
   The disc touches the hills on the Via dei Fori Imperiali (`hour()` bends the last step, so the gold lasts and the sun then goes quickly); the finish lies in the afterglow with the lamps on. The owner asked for exactly this.
+- **First report from the owner's iPhone (v51500, one ride): 121 stops of 0.1-0.24 s, 4 of them in the first half, 117 in the second**, 17 ms pictures in
+  between, the game's own thread awake. Ruled out on the computer: programs (77 as Kerem, none built again), the tiles of the light (the eight
+  worst stops lie nowhere near where tiles are loaded), triangles, calls and buffer writes (as in v51000 and v51400), time per picture (the same in
+  all three). Not known: whether v51100-v51400 stopped too (no report), and what the light costs on that chip. The new smoothness test is there to tell.
