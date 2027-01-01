@@ -928,3 +928,14 @@ from one, belongs in this repository**. Everything is modelled and painted by `t
   between, the game's own thread awake. Ruled out on the computer: programs (77 as Kerem, none built again), the tiles of the light (the eight
   worst stops lie nowhere near where tiles are loaded), triangles, calls and buffer writes (as in v51000 and v51400), time per picture (the same in
   all three). Not known: whether v51100-v51400 stopped too (no report), and what the light costs on that chip. The new smoothness test is there to tell.
+
+## Since v51600 (the owner's second report: a phone at its limit)
+
+- **What the comparison test said (v51510, iPhone 14, 488x996):** 14.8 ms a picture as it is, 14.3 without the new light, 14.5 without new shadows,
+  8.5 at half sharpness; 16.7 is all there is. So the light is not it, the dots are; a warm phone slips over the edge (82 pictures of 41-69 ms in 266 s).
+- **Shadows are read only where the sun could reach** (`lights_fragment_begin` in `film.js`: surfaces turned away skip 13 readings, same picture), and leaves
+  read once instead of 13 times (`LEAF`). On the computer 2-10 % per picture at the size of a phone.
+- **The scenes of the guided tour (`CIN`, `t` in `a/pvs.json`, `PVS.tour`, `tools/pvs/tour.js`).** While the camera looked at a monument the whole city was
+  drawn, up to a million triangles for as long as one stood there. Now only what that camera can see. After `bake.js` or a change to `CIN` run `tour.js` too.
+- `QL` has a fifth step on iPhones, 1.1, for a phone that keeps halting at 1.25; two clean rides give 1.25 back.
+- Not explained: now and then one picture with about 500 calls more (the standing shadows drawn all at once, by the numbers); never seen on the computer.
