@@ -89,6 +89,7 @@ src/environment/road.js   the route spline (RP/PS/at/sNear/hw/narrow), the heigh
 src/environment/real.js   baked data only: real building outlines, trees and walls (OpenStreetMap via Overture, ODbL) — see "Real streets" below
 src/environment/RealCity.js  realTown(B): builds the city from that data, plus the landmarks of the real stretch
 src/render/sky.js         hour-of-day sky dome shader, HOUR keyframe table, distance-fog ShaderChunk patch
+src/render/light.js       light of the streets worked out beforehand (tools/light/bake.js), read by every film() material
 world.js             monuments, houses, street rows, trees/plants, buildWorld() generator that assembles the whole city
 src/environment/EnvironmentSpawner.js  NEW: the small-object population pass of buildWorld() — far-city filler, tree
                      scatter, street lamps, parked vehicles, crowd NPCs, the Colosseum-square terrace dressing
@@ -907,3 +908,18 @@ from one, belongs in this repository**. Everything is modelled and painted by `t
 - **Garage camera (`look_()`, `GF`, `foc()` in `game.js`).** It goes to what is being chosen and centres it in the space the card leaves free (measured every
   12 pictures). Pinch or wheel comes closer. In the garage, and only there, the picture is as sharp as the screen, twice at most (`gsz`, `size()`).
 - **One's own eyes**: `shapes()` leaves out neck and collar, and asks only for groups an outfit has (Kerem has no fur: v51300 stopped with an error there).
+
+## Since v51500 (light worked out beforehand, a real sunset)
+
+- **The light of the place (`src/render/light.js`, `tools/light/bake.js`, `a/light.webp` + `a/light.json`).** The flat light in the shade
+  (one hemisphere for the whole city) is gone. For points along the road (every 1.5 m, six heights, 46 m to each side) the bake traces 48 rays:
+  how much sky is open and on which side, what sunlit walls send back, what street lamps, lanterns, shop windows and lit rooms give.
+  Every `film()` material reads it (`lA`, `lB` in `film.js`), so houses, Vespas and people stand in the same light. It costs two texture reads;
+  a first version with more sums made the picture 4-8 % slower, so keep those lines short.
+- **Only 288 m around the camera are on the graphics chip** (12 x 12 tiles that wrap round, 1.2 MB). `LIGHT.tick()` swaps the tiles at the far rim,
+  two a picture; the light fades to "open sky" (`LIGHT.D`) from 92 to 125 m. Flying over the city switches it off.
+- **Run the bake again** after changing buildings, trees, lamps, the route, or the height of the sun in `HOUR`; how to is at the top of the file (about four minutes,
+  in an ordinary browser, no Node). Then bump `V` in `light.js`. Brightness and colour (`lgK`, `lgM`) need no new bake.
+  Points must lie above the road: in Trastevere the road is 22 cm higher than the terrain, and points below it made dark patches.
+- **Golden hour and sunset (`HOUR` in `sky.js`).** From the Aventine on the sun is gold and strong, the shade stays shade (that contrast is what makes it glow).
+  The disc touches the hills on the Via dei Fori Imperiali (`hour()` bends the last step, so the gold lasts and the sun then goes quickly); the finish lies in the afterglow with the lamps on. The owner asked for exactly this.
